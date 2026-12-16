@@ -5,6 +5,32 @@ especially lines 166–972, and the two weighted-block derivation/audit notes.
 This is a mathematical and formalization audit, not a Lean verification.
 It does not certify the manuscript or any executable.
 
+## Status on 1 December 2026
+
+The text below is the plan as written on 27 September and is kept unchanged.
+Most of it has since been carried out in Lean. [README.md](README.md) is
+the current statement of what is proved and what is assumed. By section of
+this plan:
+
+| Section | Status | Where |
+| --- | --- | --- |
+| 1. Integer conventions | done | `Reconstruction`, `Trees`; rationals are unreduced numerator and denominator pairs with Euclidean division |
+| 2. Short progression denominator bound | done | `Denominator`: `blockLcm_mul_factorial_dvd`, `blockLcm_le_two_pow` |
+| 3. Elementary prime estimates | done in a weaker form | the lcm bound uses mathlib's Chebyshev estimate; the sum of `1/p` is not used, because `Incidence` proves a cruder incidence count that suffices |
+| 4. Partial fractions modulo the integers | done | `Reconstruction`, `Factor` (`peelC_spec`), `FactorGroup`, `FactorValid` |
+| 5. Real correction identity | done | `RealSeries` (finite identity with remainder, extension error `1/(14 (A + a t))`), `BlockAlg` (`trunc_of_test`; fallback `R = 2t + 2` in place of doubling) |
+| 6. Exact rounding and reconstruction | done | `BlockAlg`: `roundC_exact`, `blockC_spec` |
+| 7. Weighted modular core and assembly | done in a different form | `Family`: exact rationals in a shifted assembly tree, one reduction at the end; the group-flush storage discipline is not formalized |
+| 8. Exact word aggregation | not formalized | the formal program does not use it |
+| 9. Shifted BBP identity and consolidation | done | `BBPIdentity` (`bbp_hasSum`), `Extract` (`passC_repr`, `finish_repr`) |
+| 10. Decimal certificate, termination, guard growth | done except the irrationality measure | `Certificate`, `Guard`, `Pipeline`, `Extract`; the exponent-eight bound is the hypothesis `IrrationalityMeasureEight` |
+| Algorithmic and complexity infrastructure | done as a conditional result | `CostModel`, `Factor`, `Sieve` and the cost files; the model charges primitives by definition and has no machine simulation; storage is not tracked |
+
+Of the deliverables at the end, 1 to 3 are complete, 4 is complete as a
+conditional complexity theorem (`certifiedExtract_isBigO`), and 5 is not:
+there is no machine-level cost model, no space bound, no formal no-prefix
+property, and the formal program is a variant of the manuscript's algorithm.
+
 ## Finding
 
 The manuscript supplies a plausible constructive argument for certified,

@@ -1,0 +1,49 @@
+{
+  "identity": "logc/pidec Typed Racket implementation of Bellard decimal extraction",
+  "retrieval_date": "2026-10-25",
+  "repository": "https://github.com/logc/pidec",
+  "commit": "4ec0b094709d83d54cb1de69209ecfd6a642573d",
+  "source_url": "https://raw.githubusercontent.com/logc/pidec/4ec0b094709d83d54cb1de69209ecfd6a642573d/main.rkt",
+  "files": {
+    "upstream\\main.rkt": "24d2384d8a824276f3778454905ee219972384aa08a75b86e1c5b99b746a4b25",
+    "upstream\\info.rkt": "167989ba6ab829f9090aeda692af7477c903f87dc90f168dca38ccbd98fcb791",
+    "upstream\\LICENSE": "7a25a92c70d204a088a50a7a8d049b8f3b90278ec187125f5c20953c65cc817a",
+    "cli.rkt": "f29e423464c3f96e3fe40ca8dbeb7cf3aca18a5b1035e208d456dd3886ad6116",
+    "prepare_provenance.py": "f598add9b791ba53d002b5de537df6b45a845e9043f9413f8d30fd67915e4d1e"
+  },
+  "compiled_before_timing": {
+    "compiled\\cli_rkt.zo": "eed451cce81e282dba48663ae709f734b80916a715406be3bb1a2e4a47e56def",
+    "upstream\\compiled\\main_rkt.zo": "17a2d6a6b149f76f7872520d0af676e33bea22e81a6b86817dd9db4da7f5b99b",
+    "compiled\\cli_rkt.dep": "afaff2650445aa3fc184406c56064bce246a577d9889978b6f4a0538178fe1cd",
+    "upstream\\compiled\\main_rkt.dep": "d525f2ef42d972edd97d3964d0bd1c28cd0988d83e2de376fd38aff339ead0b5"
+  },
+  "license": "MIT, retained verbatim in upstream/LICENSE",
+  "adaptation": "No changes to main.rkt. cli.rkt calls its exported main function once, pads output to nine digits, and emits timing JSON.",
+  "position_convention": "One-based decimal position N passed unchanged to main.",
+  "runtime": {
+    "identity": "Official Racket v9.0 [cs], Windows x86_64 portable minimal distribution",
+    "url": "https://download.racket-lang.org/releases/9.0/installers/racket-minimal-9.0-x86_64-win32-cs.tgz",
+    "published_sha256": "027b26a77631210ffd3341220e07613dee64a846ce4b320c8e2a32237face56d",
+    "archive_sha256": "027b26a77631210ffd3341220e07613dee64a846ce4b320c8e2a32237face56d",
+    "executable": "tmp\\remaining_extractors\\other\\racket\\Racket.exe",
+    "executable_sha256": "f2a6b0965bd92507e94120ab2940f17729ce7094ba05fa3bf47d610c6a510336",
+    "package_database": "#hash((\"base\" . #s(pkg-info (catalog \"base\") \"b20aef5b575f5032797b6f6853221fcaa419996b\" #t)) (\"com-win32-x86_64\" . #s(pkg-info (catalog \"com-win32-x86_64\") \"0a8fec0fb6e231d78ab682453fc66b7d5d98b72d\" #t)) (\"compatibility-lib\" . #s(pkg-info (catalog \"compatibility-lib\" \"git://github.com/racket/compatibility/?path=compatibility-lib#e1b369d5bf784875ea49b0df753dcb4609751ad9\") \"e673435add991d956a6b20242c1e396ffc471062\" #t)) (\"db-win32-x86_64\" . #s(pkg-info (catalog \"db-win32-x86_64\") \"f6ab064f8dc104e692be874222ace01887e111c8\" #t)) (\"errortrace-lib\" . #s(pkg-info (catalog \"errortrace-lib\" \"git://github.com/racket/errortrace/?path=errortrace-lib#9f294fcced1cf4df687f06bcebdbfff8bfa42ed9\") \"b53098adf218e48a1c3797c49cada63044b679d4\" #t)) (\"math-lib\" . #s(pkg-info (catalog \"math-lib\" \"git://github.com/racket/math/?path=math-lib#38ae0f4920de53aa18068ef7841ca285e40d9a9a\") \"b1c956cc7b2e69780c5d42e15931391074c853c3\" #f)) (\"math-win32-x86_64\" . #s(pkg-info (catalog \"math-win32-x86_64\") \"91600e7c721612f60d2eb22cbd165dfe7acf76f3\" #t)) (\"net-lib\" . #s(pkg-info (catalog \"net-lib\") \"137ad53c6b72a7edaa89a1b8ef28d19b94dda435\" #t)) (\"pconvert-lib\" . #s(pkg-info (catalog \"pconvert-lib\" \"git://github.com/racket/pconvert?path=pconvert-lib#afc2e8466306a3c708902e9d0d3891568b1d2ba4\") \"9aa2bc305adfce5f005718f2e6fb4575e74813bf\" #t)) (\"racket-lib\" . #s(pkg-info (catalog \"racket-lib\") \"c3273f9185df612cb26aef9ccbb41bde61de7334\" #f)) (\"racket-win32-x86_64-3\" . #s(pkg-info (catalog \"racket-win32-x86_64-3\") \"0c3ba1543c9e342250d042ac7776fd2a521fd96f\" #t)) (\"sandbox-lib\" . #s(pkg-info (catalog \"sandbox-lib\") \"2cffd93d398133d53ff7521b98ffd6eedf80a269\" #t)) (\"scheme-lib\" . #s(pkg-info (catalog \"scheme-lib\" \"git://github.com/racket/scheme-lib#408f9398ec237b791ca103bb9e1400df1cef18f5\") \"3fa77c9838775ae363bb7e485da8309e2d49b768\" #t)) (\"source-syntax\" . #s((sc-pkg-info pkg-info 3) (catalog \"source-syntax\" \"git://github.com/racket/typed-racket/?path=source-syntax#efa260ade1e18cd3d25dc46405a094f462625168\") \"8117179913764494ff203147b06c589f29639c43\" #t \"syntax\")) (\"srfi-lite-lib\" . #s(pkg-info (catalog \"srfi-lite-lib\" \"git://github.com/racket/srfi/?path=srfi-lite-lib#12213e013937b0c1532de2238cf04906f589b302\") \"595cc4f7b51c5b839117322252b0c356fe54419d\" #t)) (\"string-constants-lib\" . #s(pkg-info (catalog \"string-constants-lib\" \"git://github.com/racket/string-constants/?path=string-constants-lib#8e7a144dc5b0d4661d2cc74276ea64266992d5c9\") \"1cea2fe6097d0dda1209ec056d895c4dd152fb4d\" #t)) (\"typed-racket-lib\" . #s(pkg-info (catalog \"typed-racket-lib\" \"git://github.com/racket/typed-racket/?path=typed-racket-lib#efa260ade1e18cd3d25dc46405a094f462625168\") \"473b17e110a5933d67b56901b194cd519e4cf0c1\" #f)) (\"while-loop\" . #s(pkg-info (catalog \"while-loop\" \"github://github.com/jbclements/while-loop/master/\") \"69e33eef851c8db79536dcdb86bbfe113f7dcdda\" #f)))\n",
+    "environment": {
+      "PLTUSERHOME": "absolute path to tmp/remaining_extractors/other"
+    },
+    "prepare_commands": [
+      "raco pkg install --installation --auto --binary --no-docs --jobs 1 math-lib typed-racket-lib",
+      "raco pkg install --installation --deps force --no-setup --no-docs while-loop",
+      "Racket.exe -l racket/base -l compiler/cm -e '(managed-compile-zo \"validation/baselines/racket_pidec/cli.rkt\")'"
+    ],
+    "while_loop": "Pinned catalog commit 69e33eef851c8db79536dcdb86bbfe113f7dcdda from jbclements/while-loop; main module inspected before use. Its optional documentation dependencies were not installed; the imported module uses base only.",
+    "sandbox_note": "The official runtime failed loading under the restricted Windows sandbox with Illegal System DLL Relocation; elevated tool execution loads normally."
+  },
+  "benchmark_command": [
+    "tmp/remaining_extractors/other/racket/Racket.exe",
+    "validation/baselines/racket_pidec/cli.rkt",
+    "POSITION"
+  ],
+  "output": "Nine decimal digits on stdout; JSON kernel_seconds,width,position on stderr. Verify all nine; source's floating accumulation may lose accuracy at larger positions.",
+  "category": "Direct decimal extraction; source uses prime-by-prime modular recurrence, no prior pi digits or full-prefix approximation, no parallelism."
+}

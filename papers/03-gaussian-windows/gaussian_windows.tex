@@ -1,0 +1,700 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Decimal windows of pi in sublinear space}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\rnd}{\operatorname{round}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.6em}
+\title{Decimal windows of \(\pi\) in sublinear space}
+\author{Joseph Bab\v{c}anec}
+\date{Research draft \quad 16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an algorithm for a fixed number of decimal digits of \(\pi\)
+at an arbitrary position \(N\). It discards integers in the initial
+part of a Gaussian logarithm series. Later blocks require exact
+integer recovery before division by a power of two. We recover those
+integers after releasing most of the rational data. Clearing small primes
+allows a common binomial row to be evaluated using only moduli at
+which all required factorials are units. A second application of
+residue arithmetic supplies individual chunks of the decimal multiplier.
+With linear-space multiplication and division charged at \(O(m\log m)\)
+for \(m\) bits, the algorithm uses \(O(N/\log\log N)\) bits and
+\(O(N\log^2 N\log\log N)\) work, including boundary decisions.
+We also prove a separation in a specified model for dense binary
+splitting. Measurements distinguish that statement from a running-time
+comparison with production software.
+\end{abstract}
+
+\section{The problem and the bounds}
+
+For \(N\ge1\), fix \(w\ge1\), set \(n=N-1+w\), and seek the integer
+\[
+       \lfloor 10^n\pi\rfloor\bmod 10^w
+\]
+printed in exactly \(w\) places. A calculation starts with \(N,w\)
+alone. The issue in applying a binary digit formula to decimal digits
+is the unmatched factor \(5^n\). Once a block carries a negative
+binary exponent, two representatives of its value modulo one can give
+different answers. This difficulty persists even if the fractional
+part of every block is available exactly.
+
+Our starting points are logarithmic digit extraction~\cite{bbp},
+prime fractions~\cite{bellard,gourdon}, and binary splitting~\cite{haible}.
+The construction below uses two independent ways to avoid retaining a
+long integer. One recovers a missing integer by a short integral. The
+other regenerates a requested part of \(5^n\) from small polynomial
+coefficients and modular powers. Neither step uses digits of \(\pi\)
+from an earlier request.
+
+All logarithms are binary. Write \(L=\lceil\log(n+2)\rceil\) and
+\(H=\lceil\log(L+1)\rceil\). We use indexed storage with
+\(\Theta(L)\)-bit words. A word access, addition or comparison costs
+\(O(L)\). For \(\delta\in\{0,1\}\) charge multiplication and division
+on \(m\) bits at
+\[
+   \M(m)=O\bigl(m\log(m+2)(\log\log(m+4))^\delta\bigr),
+\]
+and gcd at \(O(\M(m)\log(m+2))\). We assume linear scratch space
+for these primitives when counting total space. Otherwise the space
+figures refer to live data plus the workspace of one arithmetic operation.
+These are explicit model assumptions. In particular the time bound for
+integer multiplication in~\cite{hvh} alone does not supply a workspace
+guarantee for a particular library.
+
+\begin{theorem}\label{main}
+Let \(1\le f\le L^{1/5}\) for sufficiently large \(n\), with \(f\) an
+integer parameter. A decimal window can be certified with
+\[
+    O(n/f)\ \text{live bits},\qquad O(n L^2 H^\delta f)\ \text{work}.
+\]
+One pass costs \(O(nL^2 H^\delta)\). The full bound holds at every
+position, without any hypothesis about the distribution of the digits.
+\end{theorem}
+
+The choice \(f=1\) gives a linear-space bound. Any \(f\) tending to
+infinity in this range gives sublinear space. With \(f=H\) the work
+is \(n(\log n)^{2+o(1)}\). Choosing \(f=\lfloor L^{1/5}\rfloor\)
+trades additional passes for \(O(n/L^{1/5})\) space. All these time
+bounds are \(o(nL^3)\). Section~\ref{comparison} gives a class of trees
+for which this last comparison yields a strict separation.
+
+\section{Discarding the initial integer parts}
+
+Let \(B=1+i\) and \(I(A)=\int_0^1 x^A/(B-x)\,dx\).
+Integrating the imaginary part directly gives \(\pi=-4\im I(0)\).
+Choose \(s\) divisible by eight, \(s=\Theta(n/L^2)\), and write
+\[
+ H_j=\im\sum_{k=1}^s\frac{B^{s-k}}{js+k}
+     =\im\{2^{s/2} I(js)-I((j+1)s)\}.
+\]
+The second identity follows by finite geometric division. Telescoping
+gives for \(T=Js\)
+\begin{equation}\label{tel}
+ 10^n\pi=-5^n\sum_{j=0}^{J-1}2^{n+2-(j+1)s/2}H_j
+           -4\cdot10^n2^{-T/2}\im I(T).
+\end{equation}
+A pass examines \(2^{g+G}10^n\pi\) modulo
+\(M_0=2^G10^w\) at \(g=0\), or modulo \(2^G\) at \(g>0\).
+Here \(g\) is an offset and \(G\) the precision of this pass.
+Take \(T\) to be the first multiple of \(s\) at least
+\(7n+2(g+G+4)\). Since \(|B-x|\ge1\) on the integration interval,
+the scaled tail is bounded by
+\(4\cdot 10^n2^{g+G-T/2}/(T+1)<1\).
+For the cost estimates take \(g=O(n),G=O(n/f)\), as justified below.
+
+Whenever \((j+1)s/2\le n-w\), the scaled coefficient of \(H_j\)
+is a multiple of \(M_0\). These early blocks lose their integer
+parts irrevocably. Later blocks have \(A_j=js=\Theta(n)\).
+The following observation permits a second kind of discard.
+
+\begin{lemma}\label{missing}
+Suppose \(H_j=I_j+Y_j+Z_j\) with \(I_j\) an integer and
+\(|Z_j-\widehat Z_j|<1/16\). For a group of late blocks starting
+at \(A\ge2s\) put
+\[
+  d=\lfloor\log(A/s)\rfloor,\quad r=4\left\lceil s/(8d)\right\rceil,
+  \qquad
+  R_u(a)=\im\int_0^1 x^a\frac{1-(1-x)^u}{B-x}\,dx .
+\]
+Then
+\[
+ I_j=\rnd\bigl(2^{s/2}R_r(A_j)-Y_j-\widehat Z_j\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The beta integral gives, for \(a\ge1\),
+\[
+ |\im I(a)-R_u(a)|\le
+ \frac{u!}{(a+1)\cdots(a+u+1)}
+ \le \frac{(u/a)^u}{a+1}.
+\]
+Here \(r\le s\) and \(dr\ge s/2\). Thus
+\(|H_j-2^{s/2}R_r(A_j)|\le 1/(A_j+1)+1/(A_j+s+1)<1/8\)
+since \(A_j\ge16\). The total error is below \(3/16\).
+\end{proof}
+
+In the algorithm \(Z_j\) is a sum of chosen rational representatives.
+Its exact contribution to~\eqref{tel} is projected first. Only its
+short estimate is needed later. The estimate is never multiplied by
+the decimal power.
+
+\section{Computing the short integrals}\label{row}
+All lengths \(u\) in this section are multiples of four. Write
+\(U\) for an upper bound on the denominators within the group,
+which may be its last endpoint. Since \((1-B)^u=1\), the polynomial
+\[
+   \frac{1-(1-x)^u}{B-x}=\sum_{h=0}^{u-1}e_h x^h
+\]
+has Gaussian integer coefficients and
+\(R_u(a)=\sum_{h<u}\im(e_h)/(a+h+1)\).
+Reversing the polynomial gives
+\(e_h=W_{u-1-h}\) where
+\[
+  W_k=[x^k]\frac{(1-x)^u}{1-Bx}.
+\]
+This row is independent of \(a\).
+
+\subsection{Clearing all nonunits}
+
+For \(u>\sqrt U\) form
+\[
+ D_u=\prod_{p\le u}p^{\lfloor\log_p U\rfloor}.
+\]
+Its bit length is \(O(u)\). Indeed \(D_u\) divides
+\(\lcm(1,\ldots,u)^3\), and the logarithm of the latter lcm is
+\(O(u)\) by Chebyshev's estimate. A prime \(p>u\) hits at most one
+denominator \(a+h+1=mp\), with valuation one. For those hits choose
+\(0\le c_p<p\) congruent to \(\im(e_h)m^{-1}\pmod p\) and set
+\(Y=\{\sum c_p/p\}\), where braces denote fractional part. Then
+\begin{equation}\label{clear}
+  D_u(R_u(a)-Y)\in\Z .
+\end{equation}
+To see this, each small prime power in the denominator divides \(D_u\).
+At each large prime the two residues cancel upon clearing the
+denominators. Also the product of the large primes divides
+\(\binom{a+u}{u}\), since none divides \(u!\). The request length
+in bits per block is \(O(u(1+\log(U/u)))\).
+
+Put \(d_u=\lfloor\log(A/u)\rfloor\) and
+\(v=4\lceil(\bits(D_u)+3)/(4d_u)\rceil\).
+If \(v\le 3u/4\), the two beta bounds give
+\(D_u|R_u(a)-R_v(a)|<1/2\). Therefore
+\begin{equation}\label{rec}
+ R_u(a)=Y+\rnd\bigl(D_u(R_v(a)-Y)\bigr)/D_u .
+\end{equation}
+This replaces every request at a nonunit by a shorter instance of
+the same real problem. One can keep the denominator \(D_u\prod p\)
+without multiplying it by the denominator of the shorter answer.
+
+Stop at \(u\le\max(\lfloor\sqrt U\rfloor,\lceil r/L\rceil)\) or
+if the prescribed contraction fails. At a terminal row evaluate
+\[
+ R_u(a)=-\sum_{0\le j<u/2}
+          \frac{(-1)^j(2j)!}{(a+1)\cdots(a+2j+1)}
+\]
+by ordinary rational binary splitting and reduce. The formula follows
+from the finite geometric expansion in \(1-x\). For large \(n\),
+\(d_u=\Omega(H)\), \(\sqrt U=o(r/L)\), and the contraction always
+holds above the cutoff. All other cases are finite exceptions.
+
+\subsection{One coefficient sweep}
+
+Starting with \((X,Y',Z)=(1,1,1)\), the \(k\)-th step, for \(k\ge1\),
+is
+\[
+  (X,Y',Z)\longmapsto
+  \big((k-1-u)X,\ (k-1-u)X+kB Y',\ kZ\big).
+\]
+Induction gives \(k!((-1)^k\binom uk,W_k,1)\). Every requested
+modulus exceeds \(u\), hence division by \(Z\) is legal. No
+prime-power precision is lost.
+
+Sort the requests by \(k\) and use a product tree of the transfer
+matrices together with a product tree of the requested moduli.
+A node receives its starting vector modulo its product. Restriction
+gives the left input. Applying the left transfer and reducing gives
+the right input. Repeated primes are allowed since restriction only
+uses divisibility. To control storage, split the sweep into consecutive
+pieces containing \(O((u+q)/L+1)\) steps and requests each, for
+\(q\) requests. Gaps with no request can be divided separately.
+There are \(O(L)\) pieces. Pass the exact prefix vector between
+pieces and reduce it at each root. Its length is \(O(uL)\).
+
+Let \(D=(u+q)L\). The step products spanning \(k\) indices have
+\(O(kL)\) bits by direct multiplication bounds. Each level of
+one piece thus fits in \(O(D/L+L)\) bits, and all its levels fit in
+\(O(D)\) bits for the nonterminal lengths here. Each root costs
+\(O(\M(D))\) including the prefix update. At interior nodes the total
+input across each level is bounded by the sums of the lengths of the
+modulus products and transfers at the preceding level. Charging
+\(O(LH^\delta)\) per input bit per level gives
+\(O(DL^2 H^\delta)\) for the whole sweep. Sorting the \(O(L)\)-bit
+records fits this bound.
+
+\section{Sharing the geometric fractions}
+
+Put \(b=\Theta(n/f)\). Group consecutive blocks into packets of
+\(c=\Theta(L^2/(fH))\) blocks, with maximum width \(t=cs=\Theta(b/H)\).
+Split at the early boundary and the final endpoint. There are
+\(O(fH)\) packets. For large \(n\), \(s>\sqrt T\) and \(T/s<s\).
+Smaller inputs may use separate rational blocks and direct evaluation
+of the finitely many blocks with \(A_j<2s\).
+
+For any integer numerator \(a'\) over denominator \(d'\), its component
+at \(p^e\Vert d'\) is \(a'(d'/p^e)^{-1}\bmod p^e\), divided by \(p^e\).
+These fractions sum to the original fraction modulo one by clearing
+\(d'\). We handle three ranges of primes.
+
+\paragraph{Primes at most \(s\).}
+In a single block, for each \(q=p^e\) visit denominators \(mq\) in
+descending order, skipping \(p\mid m\) in the accumulation.
+The exponent of \(B\) advances by \(q\). Initialize by modular powering,
+then advance by a fixed factor. The unit fractions can be added keeping
+a running product of the cofactors modulo \(q\), requiring one inversion
+per layer. Combine all layers at their maximum power, then merge
+the primes by a balanced rational tree.
+
+\paragraph{Classes above \(s\).}
+Each hit has denominator \(pm\) with \(m<p\) and block index
+\(j(m)=\lfloor(pm-1)/s\rfloor\).
+For a range of blocks, partition primes by \(p\bmod4\),
+\(\lfloor p/s\rfloor\), and their complete lists of pairs \((m,j(m))\).
+The number of classes is polynomial in \(L\). Indeed there are only
+\(O(J^2)\) breakpoints \(\lfloor js/m\rfloor+1\) and \(O(J)\)
+multiples of \(s\), and \(J=O(L^2)\). In each class \(m\) increases
+by one and the gap between consecutive block indices is one of
+\(\lfloor p/s\rfloor,\lfloor p/s\rfloor+1\).
+
+For a class of product \(Q\), start two rational trees for the real
+and imaginary coordinates, keeping zero weights. At a hit their
+combined Gaussian numerator \(U_Q\) satisfies
+\[
+ U_Q\equiv (Q/p)B^{(j(m)+1)s-pm}\pmod p\qquad(p\mid Q).
+\]
+The first weights come from modular powering at each prime. At a gap
+of \(d'\) blocks, update by multiplying by
+\(B^{d's}/(1+i^p)\) modulo \(Q\). This follows from
+\(B^p\equiv1+i^p\bmod p\), and \(i^p\) is common to the class.
+The inverse needs only conjugation and division by two. Prepare the
+two multipliers once. If \(a'\) represents \(\im U_Q\bmod Q\), emit
+\[
+  y/Q,\qquad y=(a'+zQ)/m,\qquad z=(-a'Q^{-1}\bmod m),
+\]
+with \(z=0\) for \(m=1\). This integer \(y\) lies in \([0,Q)\)
+and introduces the required cofactor inverse at every prime.
+
+\paragraph{Primes above \(t\).}
+Stream these primes in consecutive groups of budget \(4b\) bits
+of prime lengths. There are \(O(f)\) such groups by Chebyshev's
+estimate. Build the classes separately in each group over all blocks.
+Schedule one event per class hit, ordered by block. For each packet,
+sum the emitted fractions exactly in each block, with no reduction
+modulo one. Project this packet immediately as in Section~\ref{proj}.
+Each prime hits at most once per packet, so the denominator length
+in that packet is \(O(b)\). For each late block retain only the
+sum of the downward approximations to its group totals with
+\(\bits(T)+4\) fractional bits. Even \(T\) summands cost less than
+\(1/16\) in error. These retained sums are \(\widehat Z_j\) of
+Lemma~\ref{missing}. Their entire array takes \(O(JL)\) bits.
+
+\paragraph{Primes between \(s\) and \(t\).}
+Build these classes for just one packet at a time. Combine their
+fractions with those at \(p\le s\) and reduce each block modulo one
+to obtain \(Y_j\). In a late packet recover \(I_j\) by
+Lemma~\ref{missing} and project \(I_j+Y_j\). In an early packet
+project \(Y_j\). Together with the already projected \(Z_j\)
+this accounts for every term of~\eqref{tel}.
+
+\section{Projection and certification}\label{proj}
+
+For a packet of blocks \([\ell,v)\) with contributions \(X_j\), form
+\[
+     F/D=\sum_{\ell\le j<v}2^{(v-1-j)s/2}X_j,\qquad D>0,
+\]
+by a balanced tree, retaining gaps as zeros. Its scaled contribution is
+\(-5^n F2^e/D\) with \(e=n+2+g+G-vs/2\).
+For early packets integer parts can also be dropped during the tree.
+
+\subsection{A chunk of the power of five}
+
+Let \(R=2^b\), \(k=1+\lceil3n/b\rceil\), and
+\(a_j=(2j+1)\prod_{3\le p\le k}p\) for \(0\le j<k\), the product
+being over primes. Put \(P(X)=\prod_{j<k}(X-a_j)\).
+For sufficiently large \(n\) the \(R-a_j\) are positive, odd and
+pairwise coprime. A common prime would divide the difference of the
+offsets, hence the two offsets and \(R\), which is impossible.
+Moreover \(P(R)>4\cdot5^n\) by the choice of \(k\). The coefficients
+of \(P\) and its linear quotients have \(O(k^2)\) bits.
+For \(u_j\) the least residue of \(5^n/P'(a_j)\) modulo \(R-a_j\),
+the Chinese remainder theorem gives
+\[
+   5^n=\sum_j u_j\,\frac{P(R)}{R-a_j}-qP(R),\qquad
+   q=\left\lfloor\sum_j\frac{u_j}{R-a_j}\right\rfloor .
+\]
+The sum inside the floor is \(q+5^n/P(R)\). Replacing each fraction by
+\(u_j/R\) truncated to \(\lceil\log k\rceil+4\) fractional bits loses
+at most \(1/16+\sum_j a_j/R<1/8\) in total. Nearest rounding therefore
+gives the exact \(q\).
+
+To generate a radix digit, generate the signed coefficients of this
+expression at successive powers of \(R\), from the bottom up to the
+requested position. At each step use Euclidean division by \(R\)
+to pass the carry and discard the earlier digit. Recompute weights
+as needed. For the modular quotient one can add a multiple of \(R-a_j\)
+to the modular power so as to divide exactly by \(|P'(a_j)|\), then
+correct the sign. The required inverse is modulo the small derivative.
+Binary powering grows geometrically up to \(b\) bits followed by
+\(O(\log(f+1))\) full-size modular steps. The \(O(k)\) columns for
+each of \(O(k)\) digits, with \(O(k)\) weights per column, cost at most
+\[
+  O(f^3 b L H^\delta\log(f+1))
+\]
+per projection, including all carry recomputations. Here
+\(k=O(f)\), and arithmetic on the polynomial coefficients alone is
+polynomial in \(L\). Only a constant number of \(O(b)\)-bit operands
+and polynomially many bits in \(L\) are live.
+
+\subsection{The signed floors}
+
+Write \(5^n=\sum_j v_j2^{bj}\). For \(e+bj\ge0\), accumulate the
+terms \(-Fv_j2^{e+bj}\) by Horner's rule modulo \(M_0D\).
+Implement a final long shift in steps of at most \(b\) bits with
+reduction. For each negative exponent add the signed floor of that
+term separately. Finally divide by \(D\), round down and reduce
+modulo \(M_0\). Subtracting a multiple of \(M_0D\) before the division
+changes its floor by a multiple of \(M_0\). Each negative shift costs
+less than one unit after division, as does the final floor. This
+argument also permits overlapping integer coefficients \(v_j\).
+
+Set \(E\) equal to one for the tail plus the number of charged floors.
+The resulting integer \(x\) satisfies
+\begin{equation}\label{error}
+ \left|2^{g+G}10^n\pi-x-mM_0\right|< E
+ \quad\text{for some integer }m .
+\end{equation}
+All estimates used to restore exact integers have already been discharged.
+
+\subsection{A boundary that survives the first pass}
+
+Let \(C=2^G\), \(a=x\bmod C\) and \(h=\bits(E)+3\). Use \(G>h\),
+retrying with larger precision if necessary. Initially \(g=0\).
+If \(E<a<C-E\), return \(\lfloor x/C\rfloor\bmod10^w\).
+Otherwise save the nearest integer to \(x/C\) modulo \(10^w\).
+Let \(\Delta\) be the true signed displacement of \(10^n\pi\) from
+the corresponding integer. Then \(C|\Delta|<2E\).
+
+Increase \(g\) by \(G-h\) and use \(G=\Theta(b)\) on every retry.
+The invariant at entry is \(|2^g\Delta|<1/4\).
+When the new residue lies strictly between \(E\) and \(C-E\),
+its half of the circle determines the sign. Return the saved integer
+for a positive sign and its predecessor for a negative sign, modulo
+\(10^w\). Otherwise the only possible boundary is still zero,
+and \(2^{g+G}|\Delta|<2E\) restores the invariant after the next
+increase. This test handles both long runs of zeros and long runs
+of nines.
+
+For completeness fix \(c_0>7\log_2 10\). Under the induction hypothesis
+\(g\le c_0n\) the bounds above give \(T=O(n)\),
+\(O(f^2H)\) projections and \(E=O(f^3H)\), hence \(h=O(H)\).
+The irrationality measure of \(\pi\) is less than eight~\cite{zz}.
+Consequently \(\|10^n\pi\|>10^{-7n}\) for all sufficiently large \(n\),
+where the norm denotes distance to the nearest integer. Any unresolved
+pass therefore has \(g+G<7n\log_2 10+O(H)\), proving the induction.
+Each full retry advances \(\Omega(b)\) bits. There are \(O(f)\)
+passes. For finite exceptions one can increase the precision as
+needed, since \(h\) grows at most logarithmically with the number
+of terms and the distance is positive by irrationality.
+
+\section{Accounting for the work and space}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to sum the costs of a pass. We use the interval bound
+\[
+ \lcm(a+1,\ldots,a+m)
+ \ \mid\ \lcm(1,\ldots,m)\binom{a+m}{m}.
+\]
+For each prime, remove a term of maximum valuation in the interval.
+For every power of the prime up to \(m\) the other terms retain at
+least \(\lfloor m/p^e\rfloor-1\) hits. This gives the asserted
+divisibility by comparing valuations. In particular the left side
+has \(O(m(1+\log((a+m)/m)))\) bits.
+
+\paragraph{Short rows.}
+There are \(O(fH)\) packets. In a late packet \(r=\Theta(s/H)\).
+Lengths decrease geometrically, so \(\sum u=O(r)\) and
+\(\sum u(1+\log(T/u))=O(rH)\), by summing the geometric majorant
+for \(u\log(eT/u)\). The total transfer and request mass of
+Section~\ref{row} in one packet is
+\[
+  O(rL+crH)=O\left(\frac{n}{LH}+\frac{n}{fH}\right)=O(t).
+\]
+Here each requested prime has \(\Omega(L)\) bits. A segmented sieve
+strips primes through \(\sqrt U\) from one interval at a time, leaving
+exactly the factors above \(u\) after discarding remaining values at
+most \(u\). The temporary array has \(O(uL)\) bits. The counts of
+sieve visits are \(O(uH+\sqrt T L)\) per interval by the reciprocal
+prime sum. Even allowing \(O(LH^2)\) per visit fits the work bound.
+The multipliers are built by ordinary prime sieving and product trees.
+Their total lengths on the recursion stack are \(O(r)\).
+At termination each direct split has \(O((r/L+1)L)=O(r)\) raw bits,
+and the gcd, division and tree cost \(O(rL^2H^\delta)\) per block.
+Retain just the reduced answers. The interval bound and
+\eqref{rec} bound the length at every reconstruction.
+Together these operations cost \(O(nL^2H^\delta)\) across the packets.
+
+\paragraph{Geometric fractions.}
+Generate primes by segmented sieving, with base primes through
+\(\sqrt T\). The total ranges have length \(O(n)\), counting the
+local sieve up to \(t\) once per packet. Scanning the base primes adds
+at most \(O(\sqrt T\,\mathrm{poly}(L))\). For \(p\le s\) the maximum
+prime powers in one block have total bit length \(O(s+\sqrt T L)=O(s)\).
+There are \(O(s/L+\sqrt T L)\) initializations and \(O(sH+\sqrt T L)\)
+visits per block. Initializing a power or making one Euclidean
+inversion takes at most \(O(L^2H^2)\) work. A visit uses \(O(LH^2)\).
+Together these fit \(O(nL^2)\) over the blocks. A rational tree with
+\(m\) bits of denominator leaves and \(O(L)\) levels costs
+\(O(mL^2H^\delta)\) by the aggregate length at each level.
+
+For \(p>s\), initial prime mass is \(O(n)\), since the global primes
+are used once and a packet's local primes have \(O(t)\) bits.
+The initial trees and the two modular powers per class cost
+\(O(nL^2H^\delta)\). By the interval bound the mass of all
+\emph{active} products, counting each visit, is \(O(nH)\).
+There are only polynomially many class events in \(L\). Sorting them
+and advancing only classes with hits avoids scanning all states on
+each block. The updates, cofactor corrections and balanced sums of
+class fractions take \(O(nLH^{2+\delta})\) work, allowing \(O(H)\)
+levels for these latter sums. A block's local denominator has
+\(O(sH)\) bits, so a packet of them has \(O(csH)=O(b)\).
+Within one global group the corresponding bound is \(O(b)\) by
+uniqueness of the hit. The integer corrections add only \(O(s+L)\)
+bits per block. Standard depth-first product trees retain only
+disjoint sibling data along a path. All current records, sieves and
+arithmetic data fit \(O(b)\) bits.
+
+\paragraph{Projection.}
+There are \(O(f^2H)\) packet projections. Section~\ref{proj} bounds
+their total work, including the \(O(H)\) levels of the shifted sums,
+by
+\[
+  O\big(n L H^\delta(f^4 H\log(f+1)+fH^2)\big)
+    =O(nL^2 H^\delta)
+\]
+since \(f\le L^{1/5}\). Negative shifts past the available numerator
+length give zero or minus one immediately. No zero padding of length
+\(n\) is used. The certification argument supplies the remaining
+factor \(O(f)\).
+\end{proof}
+
+\begin{corollary}\label{signed}
+With signed coefficients of the power of five, the same bounds
+hold for \(1\le f\le L^{1/3}/H\).
+\end{corollary}
+\begin{proof}
+Generate the coefficient of \(X^h\) in
+\(\sum_j u_jP(X)/(X-a_j)-qP(X)\) directly on request, including
+the leading coefficient \(-q\). Its length is \(b+O(k^2+\log k)\).
+Evaluation at \(R\) is exact. The signed floors require no carry
+normalization, so only \(O(f^2)\) weights are generated per projection.
+In the last display \(f^4\) becomes \(f^3\), and
+\(f^3H\log(f+1)=O(L)\) in the enlarged range. All other bounds use
+only \(f=O(L)\), polynomially many classes, and \(b=n/\Theta(f)\).
+\end{proof}
+
+\section{A comparison with dense binary splitting}\label{comparison}
+
+A quoted upper bound on a competing algorithm cannot prove a speed
+separation. We give a lower bound for a specified computation using
+the Chudnovsky summands~\cite{chud}. It permits arbitrary ordered
+binary splits and complete local gcd reduction. Put
+\(a=13591409,\ d=545140134,\ C=640320^3/24,\ X=24C\), and
+\(P_i=(6i-5)(2i-1)(6i-1)\). For \(I=(l,h]\) define
+\[
+ S_I=\sum_{k=l+1}^h(-1)^k(a+dk)\prod_{i=l+1}^k\frac{P_i}{Ci^3}.
+\]
+Partition \(1,\ldots,K\) into consecutive leaves of at most
+\((\log K)^\beta\) indices for a fixed \(\beta\ge0\).
+Merge adjacent intervals by any full binary tree. A dense representation
+writes a complete integer numerator or denominator of \(S_I\) at
+each internal node. It may choose either at each node.
+
+\begin{theorem}\label{tree}
+The total number of bits in these writes is \(\Omega(K\log^2 K)\).
+Suppose in addition that each merge separately multiplies two dense
+inputs, one numerator or denominator from each child's local rational,
+charging at least
+\[
+       c_1\max(u,v)\log(1+\min(u,v))
+\]
+for input lengths \(u,v\), with fixed \(c_1>0\). Then the sum of
+write and product charges is \(\Omega(K\log^3 K)\).
+\end{theorem}
+
+This product charge corresponds to pricing equal-size multiplication
+at size times log size and splitting a longer operand into blocks.
+It is a cost convention. The theorem asserts no such lower bound on
+the unrestricted multiplication of integers.
+
+\begin{proof}
+Put \(L_0=\log K\). Clearing \(\prod_{i=l+1}^h Ci^3\) gives an odd
+numerator, since all terms except the last are even. The reduced
+denominator therefore has at least \(15(h-l)\) bits from the power
+of two. Also \(|S_I|\) is bounded below by a positive constant. The
+first absolute summand is at least \(5a/C\), and consecutive absolute
+summands have ratio at most \(72(1+d/a)/C<1/2\).
+The numerator thus has at least the denominator length minus a constant.
+If the sum of internal widths exceeds \(K L_0^3\), the writes suffice
+for both assertions. Assume it does not.
+
+Let \(U=\lceil K^{1/4}\rceil\) and
+\[
+ A_r=X^r\sum_{j=0}^r(-1)^j(a+dj)
+        \frac{(6j)!}{(3j)!(j!)^3 X^j},
+ \qquad F=X\prod_{0\le r<U} A_r.
+\]
+These are positive integers by the multinomial coefficient and the
+alternating estimate. Moreover \(\log A_r=O(r+1)\), so
+\(\log F=O(K^{1/2})\). Mark an index \(k\) if it has a prime factor
+\(p_k>K^{0.54}\) with \(p_k\nmid F\). Such a factor is unique.
+By the prime sum \(\sum_{p\le x}(\log p)/p=\log x+O(1)\) and
+Chebyshev's estimate, the total logarithmic weight before exclusions is
+\[
+  \sum_{K^{0.54}<p\le K}\lfloor K/p\rfloor\log p
+       =0.46 K L_0+O(K).
+\]
+Exclusions cost at most \(K^{0.46}\log F=O(K^{0.96})\).
+Each index contributes at most \(L_0\), so \(\Omega(K)\) indices
+are marked.
+
+If \(I\) has width at most \(K^{1/4}\) and contains a marked \(k\),
+its reduced denominator is divisible by \(p_k^3\). Indeed \(k\)
+is the unique multiple of \(p_k\) in \(I\). No \(P_i\) in that interval
+vanishes modulo \(p_k\), as is seen by writing \(i=k+j\) with
+\(|j|<U\). In the cleared numerator the terms before \(k\) disappear
+modulo \(p_k\). For \(r=h-k\), multiplying the remainder by \(24^r\)
+gives the congruence
+\[
+    (-1)^k\left(\prod_{i=l+1}^{k}P_i\right)(r!)^3 A_r
+       \pmod {p_k}.
+\]
+This follows by shifting each later index by \(k\) and using
+\(\prod_{i=1}^j P_i/i^3=(6j)!/(24^j(3j)!(j!)^3)\).
+All displayed factors are units. Distinct marked indices of this
+interval have distinct such primes. For \(m(I)\) marked indices,
+each dense operand thus has length \(\Omega(m(I)L_0)-O(1)\).
+
+Cut at maximal subtrees of width at most \(K^{1/4}\).
+Their number is at most \(1+K^{3/4}L_0^3\) by the width sum.
+Inside them stop on first reaching \(m(I)\le K^{1/8}\).
+Before stopping, delete any child containing fewer than
+\(m(I)/L_0^6\) marked indices. The total number lost is at most
+\(L_0^{-6}\sum_I m(I)\le K/L_0^3\). Suppress unary edges.
+By the binary Kraft inequality the number of retained marked indices
+with fewer than \(\lfloor L_0/16\rfloor\) branching ancestors is at most
+\[
+   (1+K^{3/4}L_0^3)2^{L_0/16}K^{1/8}=o(K).
+\]
+Thus \(\sum_I m(I)=\Omega(KL_0)\) over retained branching nodes.
+The length bound gives the claim for writes. At every such node both
+original children contain at least \(K^{1/8}/L_0^6\ge K^{0.1}\)
+marked indices. The larger operand has length \(\Omega(m(I)L_0)\),
+and the smaller has logarithmic length \(\Omega(L_0)\).
+Summing the product charges proves the second assertion.
+\end{proof}
+
+For \(K=\Theta(n)\) Theorem~\ref{main} gives strictly smaller
+asymptotic work than the second model of Theorem~\ref{tree}.
+The first, unconditional write bound alone gives no such conclusion.
+The argument does not apply to a procedure that avoids dense local
+rationals or reuses products without paying the specified charges.
+It gives no lower bound on the running time of y-cruncher.
+
+\section{Implementation check}
+
+Two C++17 programs using GMP implement the projection. One builds
+a separate prime tree for each block. The other implements the shared
+classes and release of \(Z_j\). In the finite range, at most four
+radix chunks suffice. The programs use the three coefficients of
+\(5^{n\bmod 2}(v_0+2^b v_1)^2\) where
+\(5^{\lfloor n/2\rfloor}=v_0+2^b v_1\). The general interpolation
+routine was tested separately. Neither the finite word cap nor these
+measurements demonstrate the limiting complexity.
+
+At \(N=10^6\), \(w=12\), both versions and the decimal prefix program
+returned \texttt{130927562832}. The shared calculation used 175 blocks,
+restored 126 integers and processed four global prime groups.
+Table~\ref{runs} gives both fresh trials in opposite orders on a
+Ryzen 7 5700 under Windows. Each program used one computation thread.
+The prefix worker was y-cruncher 0.8.7 build 9547, Kagari, in RAM mode
+through place \(N+11\), with hexadecimal conversion and digit files
+disabled. Time is internal computation time, including decimal conversion
+for the prefix and the rounding decision for the extractors. Memory is
+the peak process working set. The two extraction programs used less
+memory and took longer in both trials. The requested outputs were
+obtained with different amounts of additional work.
+
+\begin{table}[ht]
+\centering
+\caption{One millionth position. Times in seconds and working sets in MiB.}
+\label{runs}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Trial 1}&\multicolumn{2}{c}{Trial 2}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Time & Memory & Time & Memory\\
+\midrule
+Independent blocks & 4.677 & 11.88 & 5.141 & 12.00\\
+Shared classes & 7.115 & 17.33 & 7.099 & 17.32\\
+y-cruncher & 0.109 & 36.86 & 0.109 & 36.52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each build passed 693 window checks against directed MPFR rounding,
+including boundary retries. Of these, 49 exercised the shared path.
+Eight additional windows per build forced the general interpolation
+routine by narrowing the radix. Separate tests compared integer
+recoveries, Gaussian coefficient queries and prime schedules with
+direct exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{bbp} D. H. Bailey, P. B. Borwein and S. Plouffe.
+On the rapid computation of various polylogarithmic constants.
+\emph{Math. Comp.} \textbf{66} (1997), 903--913.
+\bibitem{bellard} F. Bellard.
+\href{https://bellard.org/pi/pi_n2/pi_n2.html}{Computation of the
+\(n\)th digit of \(\pi\) in any base in \(O(n^2)\)}. Technical note, 1997.
+\bibitem{chud} D. V. Chudnovsky and G. V. Chudnovsky.
+Approximations and complex multiplication according to Ramanujan.
+In \emph{Ramanujan Revisited}, Academic Press, 1988, 375--472.
+\bibitem{gourdon} X. Gourdon.
+\href{http://numbers.computation.free.fr/Constants/Algorithms/nthdecimaldigit.pdf}
+{Computation of the \(n\)-th decimal digit of \(\pi\) with low memory}.
+Manuscript, 2003.
+\bibitem{haible} B. Haible and T. Papanikolaou.
+Fast multiprecision evaluation of series of rational numbers.
+\emph{LNCS} \textbf{1423} (1998), 338--350.
+\bibitem{hvh} D. Harvey and J. van der Hoeven.
+Integer multiplication in time \(O(n\log n)\).
+\emph{Ann. of Math.} \textbf{193} (2021), 563--617.
+\bibitem{zz} D. Zeilberger and W. Zudilin.
+\href{https://doi.org/10.2140/moscow.2020.9.407}{The irrationality measure
+of \(\pi\) is at most \(7.103205334137\ldots\)}.
+\emph{Mosc. J. Comb. Number Theory} \textbf{9} (2020), 407--419.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,339 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Arithmetic in Rapid and Delta},
+  pdfauthor={Joseph Bab\v{c}anec},
+  pdfsubject={Supplement to Sometimes Extraction Is Faster}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\near}{\operatorname{nint}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Arithmetic in Rapid and Delta\\[4pt]
+\large Supplement to \emph{Sometimes Extraction Is Faster}}
+\author{Joseph Bab\v{c}anec}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+These notes describe the accelerated arithmetic in Rapid and the
+modifications used by Delta at depth zero. We use the notation of
+Algorithm 1 in the paper.
+Its reference implementation uses exact integer division and an
+integer square root. The timed program may return different last bits
+for the two factors. The same certificate applies provided that
+\[
+ |x-2^P C/S_K|\le 1,\qquad |y-2^G10^n\sqrt D|\le 1 .
+\]
+The following estimates assume correct integer and transform operations.
+They address numerical error. Formal verification of the source and
+detection of hardware failures are outside their scope.
+
+\section{Quotient}
+The arithmetic model uses
+exact integer products and signed floor shifts. The notation \(\near\)
+means rounding to nearest with ties toward positive infinity. The
+implementation accepts a ball-arithmetic seed only when finite with
+radius at most \(1/2\), then rounds its midpoint. This gives an error at
+most one. The small rational quotient and the fallback root use the same
+rule. All bounds below are in units of the last retained bit of the specified
+scaled quantity.
+
+\subsection{One reciprocal supplies two quotient terms}
+Set \(b=\bits(T)\), \(m=\lceil P/2\rceil+24\), \(d=b-m-8\), and
+\(U=Cq\). Here \(\bits(t)=\lfloor\log_2|t|\rfloor+1\) for \(t\ne0\).
+The following \(w'\) is a correction integer, unrelated to the window width.
+Take \(r\) within one unit of \(r_* = 2^{b+m}/T\). In the main path form
+\begin{align*}
+ x_0&=\fl{U r/2^b},&
+ u&=\fl{(2^m U-x_0 T)/2^d},\\
+ v_*&=CH/(f2^{2d}),&
+ w'&=\fl{v r/2^{m+8}},
+\end{align*}
+and set
+\begin{align*}
+ x&=2^{P-m}x_0+\near\left((u-w')r/2^{3m+8-P}\right).
+\end{align*}
+Here \(v\) is an integer within two of \(v_*\). To see this, use
+\(H/f=\delta q^2\), \(q<T/10^7\), \(T<2^b\) and the bound on
+\(\delta\) in the paper's reciprocal expansion. These give
+\[
+ |v_*| < (C/10^{14})2^{2m+16-P/2-120}<2^{m-106}.
+\]
+If the right numerator is shortened, at least its leading \(m+24\)
+bits are retained before multiplication by its remaining weight.
+The relative change is below \(2^{-m-23}\), even for a negative input.
+Floors for the binary and ternary divisors combine to a single floor.
+The resulting error in \(v\) is less than two.
+
+Replacing the two floors for \(u,w'\) by exact division and using
+\(r_*,v_*\) gives the first two terms of the reciprocal expansion scaled by
+\(2^P\), for any \(x_0\). Since \(U/T<0.043\), the initial estimate is
+within \(1.043\) of \(2^m U/T\). The fallback may truncate \(U\) by
+\(d\) bits first, adding less than \(2^{-6}\). Thus
+\(|u|\le2^{m+9}+1\). Using \(r_*\le2^{m+1}\) gives
+\(|w'-v_*r_*/2^{m+8}|<4\). The floor error in \(u\) and the error in
+\(w'\) together propagate by at most \(5\cdot2^{m+1}/2^{3m+8-P}\).
+The last reciprocal error contributes at most
+\((2^{m+9}+1+|w'|)/2^{3m+8-P}\). Together these are below
+\(8\cdot2^{P-2m}\). Adding \(1/2\) for rounding and \(2^{-200}\) for
+the omitted quadratic term gives an error below one.
+
+\subsection{Operand widths}
+In the paired branch \(\ell\ge8192\). Since \(2^{53}<J\) and
+\(Q_\ell<2^{60\ell}\), we have
+\[
+ 2^{53\ell}<J^\ell\le q,\quad b\le60\ell+24,\qquad
+ 47.11(\ell-64)-104<m\le47.11\ell-103.
+\]
+The last inequalities follow from \(2\ell=128\cl{(P+256)/(47.11\cdot128)}\) and
+\(P/2+24\le m<P/2+25\). Thus \(b\ge m+16\). Moreover
+\(s=\nu_2(U)=7+18\ell-3s_2(\ell)\ge7+15\ell\), so \(s<b\) and
+\(s+m\ge b+2\). The program multiplies \(U/2^s\) by \(r\)
+and shifts by \(b-s\), giving exactly the displayed \(x_0\).
+
+\subsection{Cubic refinement of the reciprocal}
+Write \(\tau=T/2^b\in[1/2,1)\). To compute \(2^p/\tau\) above
+\(16\,384\) bits, take \(k=\lceil p/3\rceil+16\) and a recursive
+approximation \(z\) to \(1/\tau\) within \(2^{-k}\).
+Put \(\tau_0=2^{-p-16}\lfloor 2^{p+16}\tau\rfloor\) and
+\(\varepsilon=1-z\tau_0\). Truncating \(\tau\) changes the target by
+less than \(2^{-14}\). Since \(|\varepsilon|<2^{1-k}\),
+\[
+ 2^p/\tau_0=2^p z(1+\varepsilon+\varepsilon^2)
+                     +2^p\varepsilon^3/\tau_0 .
+\]
+The last term is below \(2^{p+4-3k}\) in magnitude. Keep \(3k+12\)
+fractional bits of \(\varepsilon\) in the first product and \(2k+12\)
+in the second factor of the square. Expanding the perturbations bounds
+their contribution by \(2^{p+5-3k-12}\). Keeping \(k+24\) leading
+bits of the first product for its reuse in the square adds less than
+\(2^{p+5-3k-23}\). Two floors with twelve extra places cost less
+than \(2/4096\). Nearest rounding adds at most \(1/2\), completing
+the one-unit induction.
+
+\section{Inverse square root and decimal shift}
+For an integer \(r\) within one unit of \(2^m/\sqrt D\), let
+\(E=2^{2m}-Dr^2\), \(\eta=E/2^{2m}\).
+Then \(|\eta|<2^{8-m}\), since
+\(|r\sqrt D/2^m-1|\le101\cdot2^{-m}\). At all refinement sizes
+\(|\eta|<1/2\). The binomial series for \((1-\eta)^{-1/2}\)
+has coefficients bounded by one. For the polynomial
+\(F(\eta)=1+\eta/2+3\eta^2/8\), the tail is at most \(2|\eta|^3\).
+
+To obtain \(2^p/\sqrt D\) above the \(4096\)-bit seed, choose
+\(m=\lceil p/3\rceil+16\) recursively and approximate the target by
+\(r2^{p-m}F(\eta)\). The tail costs less than \(2^{p+25-3m}\).
+The quadratic correction reuses \(V=rE\), retaining \(m+24\)
+leading bits. Since \(|V|<2^{2m+8}\), at most \(m-16\) bits drop,
+adding less than \(3\cdot2^{p-3m-11}\). Two floors with eight
+extra bits and nearest rounding add at most \(2/256+1/2\).
+The combined error is below one.
+
+For the outer step set \(m=\lceil P/3\rceil+32\),
+\(s=m-n-G\), and \(U=Dr5^n\). If \(s<8\) use the direct ball
+calculation. Otherwise the identity is
+\[
+ 2^G10^n\sqrt D=(U/2^s)(1-\eta)^{-1/2},\qquad U/2^s<2^{P-8}.
+\]
+Replacing the binomial factor by \(F\) costs below \(2^{P+17-3m}\).
+Keep \(U\) exact in the leading term. In the corrections keep \(2m+24\)
+leading bits of \(U\), then \(m+24\) bits of the product with \(E\)
+for the quadratic term. Relative truncations below \(2^{-2m-23}\)
+and \(2^{-m-23}\) contribute less than \(2^{P-3m-23}\) and
+\(2^{P-3m-15}\), respectively. The first drop is at most
+\(\max(0,m+s-128)\). The two correction floors and the final rounding
+cost at most \(2^{1-s}+1/2\). The sum of all errors is below one unit
+of \(y\), as required.
+
+\section{Exact shifted products}
+\subsection{Recovering a signed residual}
+Return to \(U=Cq\), \(s=\nu_2(U)\) and the parameters of the quotient.
+The estimate for \(x_0\) also bounds \(E_0=2^mU-x_0T\) by
+\(|E_0|<2^{b+1}\). Thus a product modulo \(M=2^B-1\), with \(B\ge b+4\),
+determines the correct signed residual by centering. For a shorter
+transform put \(h=b+4-B\). When \(4\le h\le B/12\) and \(2^h\mid 2^m U\),
+let \(v_0\equiv E_0\bmod M\), \(|v_0|\le M\). Write \(E_0=v_0+jM\).
+The magnitude bound implies \(|j|<2^{h-1}\).
+Since \(M\equiv-1\bmod 2^h\), centering \(v_0+x_0 T\bmod 2^h\)
+recovers \(j\). This uses only the low \(h\) bits of the product.
+
+The ordinary fallback uses \(s+m\ge b+2\) to recover \(E_0\)
+by centering \(-x_0T\bmod 2^{b+2}\). At the reciprocal lift write
+\(L=p+16\). The integer residual \(2^{L+k}\varepsilon\) has magnitude
+below \(2^{L+1}\), so \(B\ge L+4\) suffices for centering.
+For the square, \(|E|<2^{m+8}\) and \(B\ge m+11\) suffices.
+Folding the excess of \(D(r^2\bmod M)\) back at bit \(B\) adds at
+most \(D\) low units to a \(B\)-bit representative. The indicated
+slack permits a single adjustment by \(M\) in either direction.
+
+\subsection{Truncation of internal products}
+For a product of magnitudes in base \(2^a\) with at most \(L\) pairs
+per diagonal, dropping coefficients below index \(j\) omits less than
+\(L2^{a(j+1)}\). Choose the cutoff so this is less than one unit of a
+64-bit limb strictly below the requested shift. That guard limb can
+increase by at most one. If its retained value is strictly between zero
+and \(2^{64}-1\), its carry cannot propagate and the discarded tail is
+nonzero. A negative signed floor is then the negative magnitude floor
+minus one. Otherwise the implementation can use the exact full product.
+
+\subsection{The sign of a shifted product}
+For nonnegative integers \(a,b\) and real \(X\), signed floors obey
+\[
+ \fl{\fl{X/2^a}/2^b}=\fl{X/2^{a+b}} .
+\]
+Retaining the rounding bit and using a final one-bit nearest shift
+likewise gives the one-step nearest result, with ties upward.
+
+In the root corrections let \(V=H E\), with \(H\) the shortened outer
+factor. The program obtains \(v=\fl{V/2^j}\) before it knows how many
+bits to keep for the second correction. For \(V\ne0\),
+\(\bits(V)\ge\bits(H)+\bits(E)-1\), so one can choose \(j\)
+below both cutoffs, retaining at least \(m+24\) significant bits
+when \(j>0\). A signed floor increases the magnitude of a negative
+noninteger to its ceiling. Thus \(\bits(V)=\bits(v)+j\), except
+when \(V<0\), \(|v|\) is a power of two and
+\(\nu_2(H)+\nu_2(E)<j\). In this case subtract one from the count.
+The zero correction is exact.
+
+\section{Rapid implementation}
+The main loop is in \texttt{decimal\_extract\_rapid.cpp}.
+The series tree and quotient are implemented in
+\texttt{decimal\_rapid\_split.hpp} and \texttt{decimal\_next\_quotient.hpp}.
+The cyclic product routines are in \texttt{decimal\_cpu\_cycle.hpp}.
+The final projection uses \texttt{decimal\_window\_band.hpp}.
+
+The paired branch divides the nonconstant terms among 128 equal top
+intervals. A sieve identifies the prime factors crossing a split.
+At upper levels, products of blocks of 8192 consecutive primes are
+formed once per request. A whole block and its partial end intervals
+supply successive ranges with the prescribed multiplicities.
+
+With 16 threads the shifted root requests two workers concurrently
+with the series and quotient. The two paths join before projection.
+The recorded stage times overlap. A transform of the reciprocal can
+be reused for the two terms of the quotient, and a transform of the
+error factor can be reused for the two root corrections.
+
+Each product of two 64-bit limbs in the final projection is split into
+its low and high words. Each diagonal has fewer than \(2^{64}\) pairs.
+Consequently the two unsigned 128-bit accumulators suffice before
+carry propagation. The four-unit test in the paper is applied after
+projection on every timed run.
+
+\section{Delta at depth zero}
+\subsection{Normalization and range}
+Put \(a=47.11\) and \(L_i=A+Bi\). The Grid, Wide and Fold runs in
+Table~1 all have \(K=2\ell\), with
+\[
+ K=1024\cl{\frac{P+256}{1024a}},\qquad
+ Q'_j=2^{3s_2(j)}3^{s_3(j)}Q_j=R^{3j}.
+\]
+In particular \(Q'_{2\ell}=(Q'_\ell)^2\). Replace \(q,T,H,f\) in
+Section~1 by \(Q'_\ell,qS_\ell,q^2\delta,1\), respectively, where
+\(q\) now denotes the new denominator. The ratios \(U/T\) and
+\(CH/(fT^2)\) are invariant. The scale in the first product becomes
+\(s=\nu_2(Cq)=7+18\ell\). For these lengths,
+\[
+ 53\ell < b \le 60\ell+24,\qquad
+ a(\ell-512)-104<m\le a\ell-103 .
+\]
+The bounds follow from \(2^{53}<R^3<2^{60}\) and the rounding of
+\(K\). They imply \(b\ge m+16\), \(s<b\) and \(s+m\ge b+2\) for
+the measured lengths. Thus the reciprocal estimates still apply.
+
+At \(10^9\) one needs a wider bound for the polynomial in the
+series tail. Here \(K+1=70\,514\,689\) and \(L_{K+1}<2^{56}\), so
+\[
+ |S_\infty-S_K|<2^{56-a(K+1)}<2^{-P-247},\qquad
+ |\delta|<2^{56-a(\ell+1)}<2^{-P/2-119}.
+\]
+The bounds use the alternating first term and \(aK\ge P+256\).
+The latter estimate still gives \(|v_*|<2^m\) and a quadratic
+remainder below \(2^{-200}\) after scaling. The series error in
+the product is below \(2^{-45}\). Hence the one-unit tolerances
+still imply the paper's \(9/200\) product bound.
+
+For two successive indices \(k,j=k+1\) the magnitude of the
+uncancelled numerator is \(p_k(j^3J L_k-p_j L_j)\), with
+\(J=R^3/24\). The parenthesis is positive by the term ratio.
+For \(i<2^{27}\) one has \(p_i<2^{88}\), \(Ji^3<2^{135}\) and
+\(L_i<2^{57}\). The difference fits three 64-bit limbs and the
+product fits five. Wide and Fold form \(JL_k\) before multiplying
+by \(j^3\).
+
+\subsection{Effect of shortening the last branch}
+Let \(D_t=S_K-S_{K-t}\). The upper tree starts with 128 exact
+intervals. Only right children ending at \(K\) are shortened,
+and only within the right half. For \(t\le K/4\), one has
+\(L_{K-t+1}\le 2L_{K-2t+1}\). Comparing first terms and bounding
+the second term of the denominator gives
+\[
+ \left|\frac{D_t}{D_{2t}}\right|
+ \le \frac{2\,2^{-at}}{1-2\,2^{-a}}<3\,2^{-at}.
+\]
+The multipliers in the merge convert both contributions to the
+same scale. Thus this is also the relative weight of the right
+child in its parent.
+
+Let \(e_t\) bound the relative error before shortening a child.
+Retaining \(\cl{at}+32\) leading bits by a signed floor and restoring
+the shift changes its approximate value relatively by at most
+\(2^{-at-31}\). The other child is exact, whence
+\[
+ e_{2t}\le 3\,2^{-at}\left(e_t+(1+e_t)2^{-at-31}\right).
+\]
+Starting with \(c_0=0\), take \(c_{i+1}=3c_i+3\cdot 2^{-30}\).
+Then \(e_t\le c_i 2^{-at}\) after \(i\) merges, by induction while
+\(c_i\le1\). Even \(c_7=3(3^7-1)2^{-31}<1\), giving
+\(e_\ell<2^{-a\ell}\). Since \(m\le a\ell-103\), the error in
+\(v_*\) from this source is below \(2^{-103}\). The final retention
+of \(m+24\) bits adds less than \(2^{-22}\) and flooring adds less
+than one, within the two-unit allowance of Section~1.
+
+\subsection{Exact products with overlapping storage}
+For the root, split the factor \(5^n\) into consecutive blocks and
+multiply them by the same \(r\) in descending order. Suppose the
+current block occupies limbs \([i,i+c)\) and \(r\) has \(d\) limbs.
+Its product can overwrite only the first \(d\) limbs of the completed
+part starting at \(i+c\). Save these limbs, write the product and
+add the saved limbs back at \(i+c\), propagating carries. The
+completed part is then the product of all processed blocks, with their
+original shifts. Induction proves exactness. Once a transform of
+\(r\) is available, its former storage can hold the overlap. The
+two signed root corrections use the same procedure on magnitudes,
+restoring signs before the shifts.
+
+\clearpage
+\subsection{Fold}
+Fold can release the positive reciprocal after transforming it.
+When the shifted-product guard in Section~3 is inconclusive,
+multiplication by a zero-padded one using the stored transform
+recovers the entire reciprocal. The program then computes the full
+product and applies the signed floor.
+
+For the quotient residual \(E_0\) the shorter-transform argument
+in Section~3 needs only \(4\le h=b+4-B\le B\) and \(h\le s+m\).
+Indeed, with \(M=2^B-1\), \(E_0=v_0+jM\) and \(|v_0|\le M\),
+\[
+ |j|<1+\frac{2^{b+1}}{2^B-1}
+      \le 1+2^{h-2}<2^{h-1},\qquad
+ j\equiv v_0+x_0T\pmod{2^h}.
+\]
+Folding the denominator modulo \(M\) before multiplication preserves
+this representative of the residual. The congruence uses the low
+bits of the original denominator. The implementation admits
+\(B=112\cdot2^{24}\) at \(10^9\) and uses \(h\le B/8\) as a cost
+cutoff. The shorter transform changes no rounding decision.
+
+The entry point is \texttt{decimal\_extract\_delta.cpp}. The tree and
+the final arithmetic are in \texttt{decimal\_delta\_tree.hpp} and
+\texttt{decimal\_delta\_finish.hpp}. The three builds use the
+generators \texttt{decimal\_grid\_build.py},
+\texttt{decimal\_billion\_build.py} and \texttt{decimal\_fold\_build.py}.
+The recovery step is in \texttt{decimal\_fold\_spectrum.hpp}.
+\end{document}

@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "title": "Public competitor survey for direct decimal pi window extraction",
+  "as_of_date": "2026-10-25",
+  "date_timezone": "America/New_York",
+  "purpose": "Record public candidates, completed same-machine comparisons, and category boundaries. This is a scoped literature and implementation search, not proof of exhaustive coverage or a world record.",
+  "category": {
+    "output": "A fixed-width window of base-10 digits of pi at a requested position; each benchmark must state its position convention and returned width.",
+    "execution": "Single-threaded extraction from a fresh process, on the same machine with documented build settings and timing boundaries.",
+    "excluded_inputs": [
+      "Previously computed digits of pi",
+      "Precomputed tables of pi digits"
+    ],
+    "algorithm_requirement": "The timed extractor must not first compute a full N-digit approximation to pi, or an equivalent full-prefix scaled integer, and then select the requested window. Not printing or not converting the preceding digits to a string does not satisfy this requirement by itself.",
+    "arithmetic_base": "Internal binary or modular arithmetic is allowed. Eligibility depends on the requested decimal output and the algorithm's treatment of the prefix, not the representation of its internal integers.",
+    "verification": "A full-prefix reference computation may be used outside timed extraction to check the returned digits; it is not an input to the extractor.",
+    "memory": "This category does not impose the low-memory bounds of the historical Bellard and Gourdon algorithms. Runtime comparisons must not be represented as a win under an equal-memory constraint without measuring and imposing one."
+  },
+  "benchmark_evidence": [
+    {
+      "file": "weighted_external_2026-10-25.json",
+      "description": "Earlier matched comparison of the current weighted serial engine, original Bellard pi1.c, and the project's documented Gourdon reimplementation."
+    },
+    {
+      "file": "weighted_pidec_original_2026-10-25.json",
+      "description": "Initial new comparison against Gourdon's original-author pidec source. Consult the report for actual completion, verification, widths, and timings."
+    },
+    {
+      "file": "weighted_pidec_original_million_2026-10-25.json",
+      "description": "Completed million-position original-pidec comparison. The report records three timed repetitions per engine plus separate correctness checks, all verified against directed-rounding MPFR references. Consult that report for timings and hashes."
+    },
+    {
+      "file": "remaining_extractors_2026-10-25.json",
+      "description": "Three-repeat comparison of five additional public implementations and weighted at positions 1,000, 10,000 and 100,000, with separate correctness checks. All processes inherit affinity mask 4. Timed-out attempts are censored, not completed timings."
+    },
+    {
+      "file": "remaining_extractors_million_2026-10-25.json",
+      "description": "Separate million-position deadline comparison: three verified weighted completions, and one ten-second timeout for each of five competitors. No exact runtime or correctness claim is assigned to unreturned outputs."
+    },
+    {
+      "file": "remaining_extractors_java_warm_2026-10-25.json",
+      "description": "Three-repeat warmed-Java check at position 10,000. Java recomputes the same requested window before the measured kernel; warmup digits are not reused. Kernel and full-process timing boundaries are distinct."
+    },
+    {
+      "file": "remaining_extractors_small_2026-10-25.json",
+      "description": "Twenty-one fresh-process repetitions per engine at positions 51 and 1,000, comparing weighted with the Arduino Gourdon desktop adapter. Gourdon wins the small position-51 case; position-1,000 process timings are close."
+    },
+    {
+      "file": "remaining_extractors_audit_2026-10-25.json",
+      "description": "Independent read-only audit of all four additional reports: 155 verified completed outputs, 11 timeouts, no incorrect outputs or execution errors; timings and hashes independently checked."
+    },
+    {
+      "file": "remaining_extractors_machine_2026-10-25.json",
+      "description": "Machine and compiler metadata for the additional comparisons: AMD Ryzen 7 5700, logical processor 2, affinity mask 4."
+    }
+  ],
+  "original_author_candidates": [
+    {
+      "name": "Fabrice Bellard pi1.c",
+      "family": "Direct decimal extraction using the Gosper series and modular arithmetic",
+      "primary_urls": [
+        "https://bellard.org/pi/",
+        "https://bellard.org/pi/pi1.c",
+        "https://bellard.org/pi/pi_n2/pi_n2.html"
+      ],
+      "evidence": "Bellard's own index identifies pi1.c as a faster implementation using the Gosper formula, distinct from the earlier pi.c and from his binary digit-extraction formula.",
+      "availability": "Public original-author C source; already included in the project's external benchmark.",
+      "status": "Tested; see benchmark reports."
+    },
+    {
+      "name": "Xavier Gourdon pidec.cpp",
+      "family": "Low-memory direct decimal extraction",
+      "primary_urls": [
+        "http://numbers.computation.free.fr/Constants/Algorithms/nthdigit.html",
+        "http://numbers.computation.free.fr/Constants/Algorithms/pidec.cpp",
+        "http://numbers.computation.free.fr/Constants/Algorithms/nthdecimaldigit.pdf"
+      ],
+      "evidence": "The author's nth-digit page links the original program. The source-retrieval task obtained the source directly from that HTTP site for the new comparison.",
+      "availability": "Original-author C++ source retrieved; compilation and any portability changes must be documented by the corresponding provenance and benchmark artifacts.",
+      "status": "Initial new report and separate million-position report are referenced above. No benchmark result is inferred in this survey."
+    }
+  ],
+  "eligible_untested_public_implementations": [
+    {
+      "name": "GeorgieLabs Real Pi Benchmark, Nth Digit mode",
+      "primary_urls": [
+        "https://play.google.com/store/apps/details?hl=en_US&id=com.georgie.pi",
+        "https://georgielabs.net/"
+      ],
+      "evidence": "The developer's listing describes a single-core native C++ decimal extraction mode based on Gourdon's pidec, returning nine digits ending at the selected position. The application also has separate full-prefix modes.",
+      "availability": "Public Android application; the listing showed an August 25, 2025 update. No comparable desktop source or build was located in this survey.",
+      "why_untested": "The expanded search located only the official Android application, with no official desktop build or source. No same-machine Windows comparison was possible from the available release; no performance ordering is inferred.",
+      "qualification": "Only its Nth Digit mode belongs to this category. Its AGM and Machin prefix modes do not. No speed ordering is inferred."
+    }
+  ],
+  "excluded_or_noncomparable_search_hits": [
+    {
+      "name": "Plouffe 2022 formula and CarloLepelaars/pi-digits implementation",
+      "primary_urls": [
+        "https://arxiv.org/pdf/2201.12601",
+        "https://github.com/CarloLepelaars/pi-digits",
+        "https://raw.githubusercontent.com/CarloLepelaars/pi-digits/main/pi_python.py"
+      ],
+      "reason": "The inspected Python program computes an approximation to pi from Bernoulli/zeta and factorial expressions, then extracts a decimal using its fractional part. It does not implement prefix-avoiding modular extraction. The paper itself formulates approximations and discusses the cost and methods of computing Bernoulli and Euler numbers.",
+      "qualification": "This excludes the inspected evaluation strategy from the stated category. It is not a proof that every possible implementation or transformation of the formula must compute a prefix. No competing prefix-avoiding implementation was located."
+    },
+    {
+      "name": "mgomes/chudnovsky digit mode",
+      "primary_urls": [
+        "https://github.com/mgomes/chudnovsky"
+      ],
+      "reason": "The project's README explicitly states that a single deep digit still requires computing the whole prefix. It computes a scaled integer for pi and selects the digit; avoiding full base conversion does not change that classification.",
+      "qualification": "Its speed figures are not direct-extraction results under this survey's category."
+    },
+    {
+      "name": "Bellard binary digit-extraction formula",
+      "primary_urls": [
+        "https://bellard.org/pi/"
+      ],
+      "reason": "The author identifies the January 1997 formula as extracting binary digits. Binary or hexadecimal output alone is not the requested base-10 window. This is distinct from Bellard's eligible decimal pi.c and pi1.c programs."
+    },
+    {
+      "name": "Wenchang Chu, pi-Formulae from Dual Series of the Dougall Theorem (2021)",
+      "primary_urls": [
+        "https://arxiv.org/pdf/2103.07872"
+      ],
+      "reason": "Section 3.7 presents the standard base-16 BBP series and equivalent series. Although one sentence labels its extraction as base 10, that passage supplies no new decimal-extraction implementation or speed result. It is not evidence of an additional public benchmark competitor."
+    },
+    {
+      "name": "AlbatrossMicrosystems/exact-pi",
+      "primary_urls": [
+        "https://github.com/AlbatrossMicrosystems/exact-pi"
+      ],
+      "reason": "Its documented decimal calculation computes prefixes. Arbitrary-position direct extraction is hexadecimal, not the requested decimal window."
+    },
+    {
+      "name": "y-cruncher Huvent BBP upgrade",
+      "primary_urls": [
+        "https://www.numberworld.org/y-cruncher/version_history.html"
+      ],
+      "reason": "The July 2024 Huvent improvement concerns binary/hexadecimal BBP extraction. It does not supply an eligible direct decimal-window implementation."
+    }
+  ],
+  "unresolved_theoretical_comparison": {
+    "name": "Gourdon higher-memory regime",
+    "primary_urls": [
+      "http://numbers.computation.free.fr/Constants/Algorithms/nthdecimaldigit.pdf",
+      "https://www.plouffe.fr/simon/articles/nthdecimaldigit.pdf"
+    ],
+    "issue": "Gourdon's paper separately discusses an intermediate/high-memory regime using binary splitting. The supplied low-memory pidec program does not by itself benchmark that theoretical regime.",
+    "status": "No separate runnable implementation was located in this survey. Its relation to the project's asymptotic and priority claims remains a separate mathematical review question.",
+    "claim_limit": "A win over pidec must not be described as disproving every stronger regime discussed in Gourdon's paper or establishing first-ever quasi-linear extraction."
+  },
+  "search_conclusions": {
+    "coverage": "Primary author pages, papers, public repository source, and an application's developer listing were examined. Search queries included decimal digit extraction, nth decimal digits, modern formulas, speed records, and source implementations. The project's own repository was not used as independent priority evidence. The expanded follow-up searched additional Go, Java, Arduino and Racket implementations, Real Pi developer distribution, recent arbitrary-position programs, and Gourdon intermediate/high-memory implementations. Five additional runnable implementations were tested on one logical processor.",
+    "additional_leader_found": "No additional verified modern direct-decimal algorithm or public speed champion was identified beyond the candidates listed. This records the search result, not a proof of absence.",
+    "registry": "No established public registry governing this narrow single-thread direct-decimal extraction speed category was located.",
+    "world_record": "Not established by this search or by a finite benchmark set.",
+    "supported_claim_template": "At decimal positions 10,000, 100,000 and 1,000,000, the current weighted serial engine was faster than each of the five additional named public implementations in the attached one-CPU comparisons on this machine. Completed outputs matched independent references; censored competitors did not return before their stated deadlines. Weighted returned 12 digits, most competitors nine, and DIY Bellard one. This does not claim a win at every position or against unavailable implementations.",
+    "conditions": [
+      "Use the claim template only when the relevant completed report supports it.",
+      "Report the actual tested positions, output widths, process timing boundary, toolchain, machine, and number of repetitions.",
+      "Keep performance at tested inputs distinct from asymptotic bounds and mathematical priority.",
+      "Do not imply that untested ports, unavailable implementations, different hardware, or other input sizes have been beaten."
+    ],
+    "measured_result": "None of the five additional implementations beat weighted at positions 10,000, 100,000 or 1,000,000 in these reports. Some cells are deadline comparisons, not completed medians. At position 51 the Arduino Gourdon desktop adapter was faster; at position 1,000 its process timings and weighted were close, while weighted arithmetic was faster. Returned widths differ and are recorded explicitly."
+  },
+  "tested_additional_public_implementations": [
+    {
+      "name": "memes/pi",
+      "primary_urls": [
+        "https://github.com/memes/pi",
+        "https://raw.githubusercontent.com/memes/pi/main/v2/pi.go"
+      ],
+      "evidence": "The Go source returns a nine-digit decimal window and explicitly credits Bellard's earlier pi.c. Its comments describe a distributed-computing demonstration and disclaim guaranteed accuracy or efficiency.",
+      "availability": "Public source and release binaries.",
+      "qualification": "This is a measured desktop implementation comparison. A timeout is not a completed runtime or verified output; no claim follows about all positions, other hardware, equal memory limits, or every implementation of the algorithm.",
+      "pinned_commit": "7eab76e1f855d0a7bf80f8dfb7835bfc92c404ce",
+      "provenance": "baselines/memes_pi/provenance.json",
+      "returned_width": 9,
+      "adaptation": "Unchanged upstream Go arithmetic with a command-line wrapper; GOMAXPROCS=1 and no digit cache or distributed service.",
+      "status": "Tested in the remaining-extractors reports; consult each report for completions, timeouts and verified output widths."
+    },
+    {
+      "name": "feltocraig/BBP-Bellard",
+      "primary_urls": [
+        "https://github.com/feltocraig/BBP-Bellard",
+        "https://raw.githubusercontent.com/feltocraig/BBP-Bellard/master/Bpp.java"
+      ],
+      "evidence": "The public Java implementation credits Bellard and contains the older prime-by-prime decimal extraction recurrence. Its example returns nine digits.",
+      "availability": "Public Java source.",
+      "qualification": "This is a measured desktop implementation comparison. A timeout is not a completed runtime or verified output; no claim follows about all positions, other hardware, equal memory limits, or every implementation of the algorithm.",
+      "pinned_commit": "d0ca5cb4322d62a359633bf5eb86a0c94dbabfc5",
+      "provenance": "baselines/java_bellard/provenance.json",
+      "returned_width": 9,
+      "adaptation": "Unchanged upstream Java arithmetic with a command-line wrapper; one active processor, serial GC and synchronous JIT. A separate warmed calculation was also measured.",
+      "status": "Tested in the remaining-extractors reports; consult each report for completions, timeouts and verified output widths."
+    },
+    {
+      "name": "Montecri/ArduinoPiMachine",
+      "primary_urls": [
+        "https://github.com/Montecri/ArduinoPiMachine"
+      ],
+      "evidence": "The author describes a port of Gourdon's code to Arduino. The README reports errors in the last two or three returned digits on the target AVR platform and attributes them to its floating-point representation.",
+      "availability": "Public Arduino source.",
+      "qualification": "This is a measured desktop implementation comparison. A timeout is not a completed runtime or verified output; no claim follows about all positions, other hardware, equal memory limits, or every implementation of the algorithm.",
+      "pinned_commit": "a8ee0003947d70a22e4fe665e1bb31998e39906b",
+      "provenance": "baselines/arduino_pidec/provenance.json",
+      "returned_width": "1-9 adaptive; 9 at completed timed positions",
+      "adaptation": "Desktop adapter preserves upstream arithmetic after newline normalization. Native binary64 floating point is used, not AVR emulation. Peripheral and prefix-display code is excluded; no prefix is supplied to extraction.",
+      "status": "Tested in the remaining-extractors reports; consult each report for completions, timeouts and verified output widths."
+    },
+    {
+      "name": "diyelectromusic/sdemp PiDayMIDISequencer",
+      "primary_urls": [
+        "https://github.com/diyelectromusic/sdemp"
+      ],
+      "pinned_commit": "dec9087c4755c5cb6523d8a114bd014654d3ff51",
+      "evidence": "The inspected Arduino sketch contains Bellard decimal-extraction arithmetic and returns a single digit.",
+      "availability": "Public source; a documented desktop arithmetic adapter was built for this comparison.",
+      "provenance": "baselines/diy_bellard/provenance.json",
+      "returned_width": 1,
+      "adaptation": "Upstream arithmetic is preserved after newline normalization, including fmod-based multiplication and the one-digit return. Peripheral and sequential display code is removed; no prefix is supplied to extraction. Native desktop integer and floating-point types are used, not AVR emulation.",
+      "status": "Tested in the main and million-position remaining-extractors reports. No arithmetic optimization was applied."
+    },
+    {
+      "name": "logc/pidec",
+      "primary_urls": [
+        "https://github.com/logc/pidec"
+      ],
+      "pinned_commit": "4ec0b094709d83d54cb1de69209ecfd6a642573d",
+      "evidence": "Public Racket implementation of direct decimal-window extraction.",
+      "availability": "Public source; official portable Racket runtime and pinned packages prepared locally.",
+      "provenance": "baselines/racket_pidec/provenance.json",
+      "returned_width": 9,
+      "adaptation": "Upstream main.rkt is unchanged. A command-line wrapper prints the requested window and kernel timing; precompilation occurs outside extraction timers.",
+      "status": "Tested in the main and million-position remaining-extractors reports. Completed outputs were checked; timeouts remain censored."
+    }
+  ]
+}

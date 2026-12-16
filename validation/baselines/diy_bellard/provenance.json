@@ -1,0 +1,30 @@
+{
+  "identity": "diyelectromusic PiDayMIDISequencer Bellard port, desktop adaptation",
+  "retrieval_date": "2026-10-25",
+  "repository": "https://github.com/diyelectromusic/sdemp",
+  "commit": "dec9087c4755c5cb6523d8a114bd014654d3ff51",
+  "source_url": "https://raw.githubusercontent.com/diyelectromusic/sdemp/dec9087c4755c5cb6523d8a114bd014654d3ff51/src/SDEMP/PiDayMIDISequencer/PiDayMIDISequencer.ino",
+  "files": {
+    "upstream\\PiDayMIDISequencer.ino": "148f4be4af82a934a482b7ebf805e60837c908f241d1fbf848208aee967bbe4d",
+    "upstream\\LICENSE": "7a831473de787f4c2b962ae394be4ecfda617ab73a326f43b1d70b50c88ccf91",
+    "desktop.cpp": "0ce56dd5947dab48c85b7d02f3e1c2d02d418a1a789f1ab3efc38af1ffbc74de",
+    "prepare.py": "1f77efef64d589bdc649eee6ef7cae15952858f7b2c870da778c5fe20842762b"
+  },
+  "license": "MIT; copyright notice retained in desktop.cpp and upstream/LICENSE",
+  "adaptation": [
+    "Remove Arduino peripherals, setup and sequential display scheduling; copy calcPi and all arithmetic support routines verbatim after newline normalization.",
+    "Add one-shot CLI and nonintrusive steady-clock timing; no algorithmic changes.",
+    "Use desktop 32-bit int and IEEE binary64 double, matching the mathematical source comments; no AVR emulation.",
+    "Retain original fmod modular multiplication and original one-digit return (sum*10.0)."
+  ],
+  "compiler_flags": [
+    "-O3",
+    "-march=native",
+    "-fwrapv",
+    "-ffp-contract=off",
+    "-std=c++17"
+  ],
+  "position_convention": "CLI one-based decimal position N, passed unchanged to calcPi.",
+  "output": "One digit on stdout; JSON kernel_seconds,width,position on stderr.",
+  "category": "Direct decimal extraction, single thread, no prior digit inputs or prefix computation."
+}

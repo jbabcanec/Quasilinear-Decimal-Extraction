@@ -1,0 +1,68 @@
+{
+  "name": "feltocraig/BBP-Bellard Java decimal extractor",
+  "retrieved_date": "2026-10-25",
+  "date_timezone": "America/New_York",
+  "repository": "https://github.com/feltocraig/BBP-Bellard",
+  "commit": "d0ca5cb4322d62a359633bf5eb86a0c94dbabfc5",
+  "tree_api": "https://api.github.com/repos/feltocraig/BBP-Bellard/git/trees/d0ca5cb4322d62a359633bf5eb86a0c94dbabfc5",
+  "source": {
+    "file": "Bpp.java",
+    "url": "https://raw.githubusercontent.com/feltocraig/BBP-Bellard/d0ca5cb4322d62a359633bf5eb86a0c94dbabfc5/Bpp.java",
+    "git_blob": "873692e746b02d06ac087d035b8e7032afe86116",
+    "sha256": "0a793f8c46eb6c01f43b6399e596bcf8c6fc6e239b7f9013bfb94b98f9d67fc9",
+    "bytes": 3163,
+    "changes": []
+  },
+  "upstream_readme": {
+    "file": "README.upstream.md",
+    "url": "https://raw.githubusercontent.com/feltocraig/BBP-Bellard/d0ca5cb4322d62a359633bf5eb86a0c94dbabfc5/README.md",
+    "git_blob": "dd4de97d0155cc4b665ea1804f65a3fa096b8b01",
+    "sha256": "64bc5c32c61a4990ff5be28788af164c5994b4246af8710314eba31a1e738694"
+  },
+  "license_note": "The pinned upstream tree contains only Bpp.java and README.md, with no explicit license file. Original author attribution is retained; no relicensing is asserted.",
+  "adapter": {
+    "file": "BppCli.java",
+    "sha256": "8d7860e88b7d8147f519fe87b2f379d9de6a093972b6d58dab199a16f6278a4d",
+    "changes": [
+      "Accept the one-based fractional decimal position on the command line instead of upstream's fixed NUM=990 example.",
+      "Print the returned int as exactly nine zero-padded decimal digits.",
+      "Measure the final getDecimal call with System.nanoTime and emit JSON timing metadata to stderr.",
+      "Optionally call the unchanged method a stated number of times at a separately stated warmup position. Results are discarded except a reported checksum; no data is reused by the final extraction.",
+      "Reject positions outside the conservative benchmark scope 1..1000000 and warmup counts outside 0..10000."
+    ],
+    "arithmetic_changes": []
+  },
+  "toolchain": {
+    "compiler": "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+    "runtime": "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+    "compiler_version": "javac 11.0.16.1",
+    "runtime_version": "openjdk version 11.0.16.1 2022-08-12 LTS; OpenJDK Runtime Environment Microsoft-40648 (build 11.0.16.1+1-LTS); OpenJDK 64-Bit Server VM Microsoft-40648 (build 11.0.16.1+1-LTS, mixed mode)",
+    "acquisition": "Existing system installation; no download or system changes.",
+    "compiler_flags": ["-encoding", "UTF-8", "-d", "BUILD/classes"],
+    "source_arguments": ["validation/baselines/java_bellard/Bpp.java", "validation/baselines/java_bellard/BppCli.java"],
+    "runtime_arguments_template": ["-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-Xbatch", "-cp", "BUILD/classes", "BppCli", "POSITION"],
+    "optional_runtime_arguments": ["--warmup=COUNT", "--warmup-position=POSITION"]
+  },
+  "semantics": {
+    "position_convention": "One-based position after the decimal point: 1 returns 141592653.",
+    "width": 9,
+    "kernel": "Original Bpp.getDecimal(long), older prime-by-prime Bellard decimal recurrence.",
+    "prior_digits_computed": false,
+    "prefix_approximation_computed": false,
+    "pi_digit_cache": false,
+    "arithmetic_threads": 1,
+    "stdout": "Exactly nine zero-padded decimal digits followed by a newline.",
+    "stderr": "One JSON record with kernel_seconds, position, width, warmup_count, warmup_position, and warmup_checksum."
+  },
+  "limits": {
+    "minimum_position": 1,
+    "maximum_position": 1000000,
+    "range_reason": "Conservative benchmark bound, not a maximal upstream input domain. At the maximum position, series length is 3321994 and prime-power moduli are at most 6643988. Modular products stay below 4.42e13 and signed 64-bit intermediates fit.",
+    "accuracy": "Upstream double accumulation has no certified error bound. Every benchmark output must be independently checked; integer-range analysis alone is not a correctness proof."
+  },
+  "preparation_smoke_checks": [
+    {"position": 1, "digits": "141592653", "reference": "Upstream README example", "warmup_count": 0, "passed": true},
+    {"position": 990, "digits": "921642019", "reference": "Upstream README example", "warmup_count": 2, "warmup_position": 1000, "passed": true}
+  ],
+  "timing_note": "No benchmark was run during preparation. Fresh-process timing must include JVM startup and any requested warmup. The optional kernel timer excludes the explicitly reported warmup and must be labeled separately. The root benchmark pins the process tree to one logical CPU."
+}

@@ -1,0 +1,18 @@
+position 400: window 433057270365 expected 433057270365 OK
+   arg(5+i): word terms   200  core terms   102  core denominator   1023 bits = 2-part 0, 5-part 474, other 550   (2.56 N)
+   arg(41+i): word terms   120  core terms    98  core denominator    712 bits = 2-part 325, 5-part 0, other 387   (1.78 N)
+   arg(99+i): word terms   150  core terms    21  core denominator    254 bits = 2-part 0, 5-part 128, other 126   (0.64 N)
+   Machin 239 core: terms    89  denominator   1631 bits (4.08 N)
+   total core denominators: three-term 4.97 N bits; Machin (5 and 239) 6.63 N bits
+position 1500: window 532116534498 expected 532116534498 OK
+   arg(5+i): word terms   750  core terms   338  core denominator   3442 bits = 2-part 0, 5-part 1574, other 1868   (2.29 N)
+   arg(41+i): word terms   450  core terms   336  core denominator   2508 bits = 2-part 1117, 5-part 0, other 1391   (1.67 N)
+   arg(99+i): word terms   562  core terms    55  core denominator    680 bits = 2-part 0, 5-part 337, other 343   (0.45 N)
+   Machin 239 core: terms   320  denominator   5931 bits (3.95 N)
+   total core denominators: three-term 4.42 N bits; Machin (5 and 239) 6.25 N bits
+position 4000: window 666557309254 expected 666557309254 OK
+   arg(5+i): word terms  2000  core terms   876  core denominator   9083 bits = 2-part 0, 5-part 4068, other 5015   (2.27 N)
+   arg(41+i): word terms  1200  core terms   877  core denominator   6593 bits = 2-part 2922, 5-part 0, other 3671   (1.65 N)
+   arg(99+i): word terms  1500  core terms   130  core denominator   1662 bits = 2-part 0, 5-part 806, other 856   (0.42 N)
+   Machin 239 core: terms   846  denominator  15772 bits (3.94 N)
+   total core denominators: three-term 4.33 N bits; Machin (5 and 239) 6.21 N bits

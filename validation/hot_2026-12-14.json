@@ -1,0 +1,646 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "protocol": "Fresh process per request. Peak working set and peak pagefile usage from GetProcessMemoryInfo on the retained process handle. File cache was not flushed. Wall time covers process launch through exit. Query includes open, read, validation and computation. The existing native report provides independent direct reference windows.",
+  "sha256": {
+    "extract_hot.exe": "E823A4A243A5B0C8396D16AB2A45D1CFC762532E4AECC0044F0A36FD380677AD",
+    "extract_hot_build.exe": "052265A94E151E66067C66F6D88A06E4ADF64C0C41DF64AA69C52B1E5F347185",
+    "extract_beta_blocks.exe": "8F7F4D91FEDA8A1CE081E43D4A99C239BFB4B9DE4E83EA2911CB3E0B63167D7D",
+    "extract_fused_flint.exe": "D43FFD89066819DEE9B8D6A7706130829E1D46CDD277F718CE80C16BFEFDE415",
+    "decimal_extract_hot.cpp": "FE32737B534EA174E2B73EC68DC1BD31CEFE049CD34CE18CB2D753918FCD7F31",
+    "decimal_extract_hot_build.cpp": "24A8193E01EE81048C8CB25655AE48973543F09E646EB705403500950B162C89",
+    "decimal_extract_hot_format.hpp": "34201947FC6F63B0D9013512B320282A5640DAC78E8834C0BFDB8DD29F1B9487",
+    "decimal_extract_beta_blocks.cpp": "7A9AB8973CE8E62BDAC4C40084CA974858696EA501F34E51F89D800E3DF8CA88",
+    "decimal_extract_beta_low.hpp": "D2A04E8B0CD19F86108E57D0BBCAB852FB460EB9C9587BEED148D3337B5532A3",
+    "decimal_extract_beta_high.hpp": "D5C3190C3616D1EAAB3C8EA2888D6C9EB004934617F26F7E5BA7AB108F5C8676",
+    "decimal_extract_beta_small.hpp": "4419AB9063CAC077ADF87920752C757CB1F079BEEA67393A93064EC3B9850549",
+    "decimal_extract_workers.hpp": "AD18BBF279B1BD27853F992D5079427C5C718BEA4DB730DF87991A8F0179AA0F",
+    "validation/compare_hot.ps1": "B3FD9E4BE1E7AE2745A249991F25F55542B3D2905EE7ACEF4C73820C86412F32",
+    "validation/beta_native_2026-12-14.json": "929E55D8BE5A4EA057B2D5D7C1949AACB4F4A2FE118F2EA4C3FFD33076C2E087"
+  },
+  "runs": [
+    {
+      "top": 1000000,
+      "builder": {
+        "bin": ".\\extract_hot_build.exe",
+        "params": [
+          "1000000",
+          "tmp\\hot\\pi-1m.pir"
+        ],
+        "exit": 0,
+        "wall_ms": 1512.2488,
+        "peak_MiB": 14.56640625,
+        "commit_MiB": 10.1640625,
+        "stdout": "",
+        "stderr": "{\"top\":1000004,\"first\":664409,\"v\":1328816,\"tile\":32768,\"threads\":2,\"records\":193793,\"tree_s\":0.332224,\"project_s\":0.857676,\"carry_s\":0.211699,\"build_s\":1.4732}"
+      },
+      "file_bytes": 1573184,
+      "sha256": "CB7AA29E29D973E112C06F7D54A3E974926EA3FDA99D3F848F1D3BF7D845179A",
+      "fresh": [
+        {
+          "N": 1000000,
+          "digits": "130927562832",
+          "query_ms": 2.0145,
+          "wall_ms": 41.218,
+          "peak_MiB": 6.51171875,
+          "commit_MiB": 2.12109375
+        },
+        {
+          "N": 670000,
+          "digits": "959461254950",
+          "query_ms": 2.0254,
+          "wall_ms": 38.074,
+          "peak_MiB": 6.63671875,
+          "commit_MiB": 2.2421875
+        },
+        {
+          "N": 800037,
+          "digits": "605812279660",
+          "query_ms": 2.3034,
+          "wall_ms": 39.1604,
+          "peak_MiB": 6.5,
+          "commit_MiB": 2.0859375
+        },
+        {
+          "N": 930074,
+          "digits": "018343792808",
+          "query_ms": 2.0562,
+          "wall_ms": 36.7409,
+          "peak_MiB": 6.51171875,
+          "commit_MiB": 2.09765625
+        },
+        {
+          "N": 750111,
+          "digits": "956621953145",
+          "query_ms": 1.862,
+          "wall_ms": 36.1299,
+          "peak_MiB": 6.36328125,
+          "commit_MiB": 1.98046875
+        },
+        {
+          "N": 880148,
+          "digits": "648590916868",
+          "query_ms": 1.9012,
+          "wall_ms": 35.4545,
+          "peak_MiB": 6.3984375,
+          "commit_MiB": 2.01953125
+        },
+        {
+          "N": 700185,
+          "digits": "323320090426",
+          "query_ms": 1.9732,
+          "wall_ms": 33.6643,
+          "peak_MiB": 6.62109375,
+          "commit_MiB": 2.23828125
+        },
+        {
+          "N": 830222,
+          "digits": "072008841839",
+          "query_ms": 2.4817,
+          "wall_ms": 34.3472,
+          "peak_MiB": 6.453125,
+          "commit_MiB": 2.109375
+        },
+        {
+          "N": 960259,
+          "digits": "704393480054",
+          "query_ms": 2.3845,
+          "wall_ms": 35.2915,
+          "peak_MiB": 6.3671875,
+          "commit_MiB": 1.9609375
+        },
+        {
+          "N": 780296,
+          "digits": "961446403902",
+          "query_ms": 1.8157,
+          "wall_ms": 37.0927,
+          "peak_MiB": 6.29296875,
+          "commit_MiB": 1.91015625
+        },
+        {
+          "N": 910333,
+          "digits": "294907246105",
+          "query_ms": 2.1079,
+          "wall_ms": 38.3446,
+          "peak_MiB": 6.5,
+          "commit_MiB": 2.125
+        },
+        {
+          "N": 730370,
+          "digits": "275789006884",
+          "query_ms": 1.8661,
+          "wall_ms": 35.3787,
+          "peak_MiB": 6.42578125,
+          "commit_MiB": 2.0625
+        },
+        {
+          "N": 860407,
+          "digits": "404159609558",
+          "query_ms": 2.3319,
+          "wall_ms": 34.0408,
+          "peak_MiB": 6.61328125,
+          "commit_MiB": 2.23828125
+        },
+        {
+          "N": 680444,
+          "digits": "706824864146",
+          "query_ms": 1.9095,
+          "wall_ms": 35.758,
+          "peak_MiB": 6.60546875,
+          "commit_MiB": 2.24609375
+        },
+        {
+          "N": 810481,
+          "digits": "935768321975",
+          "query_ms": 1.7328,
+          "wall_ms": 35.876,
+          "peak_MiB": 6.56640625,
+          "commit_MiB": 2.171875
+        },
+        {
+          "N": 940518,
+          "digits": "883177146897",
+          "query_ms": 1.8128,
+          "wall_ms": 33.7251,
+          "peak_MiB": 6.51171875,
+          "commit_MiB": 2.1171875
+        },
+        {
+          "N": 760555,
+          "digits": "675550338852",
+          "query_ms": 2.0751,
+          "wall_ms": 34.4615,
+          "peak_MiB": 6.4453125,
+          "commit_MiB": 2.05859375
+        },
+        {
+          "N": 890592,
+          "digits": "728583402007",
+          "query_ms": 1.9528,
+          "wall_ms": 34.0009,
+          "peak_MiB": 6.5078125,
+          "commit_MiB": 2.15234375
+        },
+        {
+          "N": 710629,
+          "digits": "071913988126",
+          "query_ms": 1.8334,
+          "wall_ms": 32.0555,
+          "peak_MiB": 6.5390625,
+          "commit_MiB": 2.140625
+        },
+        {
+          "N": 840666,
+          "digits": "464040239924",
+          "query_ms": 1.8524,
+          "wall_ms": 34.0403,
+          "peak_MiB": 6.53125,
+          "commit_MiB": 2.16796875
+        },
+        {
+          "N": 970703,
+          "digits": "676475330103",
+          "query_ms": 2.2464,
+          "wall_ms": 37.5514,
+          "peak_MiB": 6.66796875,
+          "commit_MiB": 2.3125
+        },
+        {
+          "N": 790740,
+          "digits": "637841381860",
+          "query_ms": 1.9147,
+          "wall_ms": 35.0048,
+          "peak_MiB": 6.546875,
+          "commit_MiB": 2.15234375
+        },
+        {
+          "N": 920777,
+          "digits": "570563411576",
+          "query_ms": 1.8397,
+          "wall_ms": 34.7672,
+          "peak_MiB": 6.6640625,
+          "commit_MiB": 2.27734375
+        },
+        {
+          "N": 740814,
+          "digits": "336732020915",
+          "query_ms": 1.9945,
+          "wall_ms": 35.3586,
+          "peak_MiB": 6.55859375,
+          "commit_MiB": 2.19140625
+        },
+        {
+          "N": 870851,
+          "digits": "208633855782",
+          "query_ms": 2.2723,
+          "wall_ms": 36.308,
+          "peak_MiB": 6.6328125,
+          "commit_MiB": 2.23828125
+        },
+        {
+          "N": 690888,
+          "digits": "057282009457",
+          "query_ms": 2.2674,
+          "wall_ms": 37.5703,
+          "peak_MiB": 6.60546875,
+          "commit_MiB": 2.24609375
+        },
+        {
+          "N": 820925,
+          "digits": "416122528772",
+          "query_ms": 1.6534,
+          "wall_ms": 35.0042,
+          "peak_MiB": 6.6328125,
+          "commit_MiB": 2.25
+        },
+        {
+          "N": 950962,
+          "digits": "497446698060",
+          "query_ms": 1.9693,
+          "wall_ms": 33.7349,
+          "peak_MiB": 6.453125,
+          "commit_MiB": 2.05859375
+        },
+        {
+          "N": 770999,
+          "digits": "384013730036",
+          "query_ms": 2.1211,
+          "wall_ms": 33.6118,
+          "peak_MiB": 6.45703125,
+          "commit_MiB": 2.078125
+        },
+        {
+          "N": 901036,
+          "digits": "246396992453",
+          "query_ms": 2.0285,
+          "wall_ms": 36.3759,
+          "peak_MiB": 6.41015625,
+          "commit_MiB": 2.00390625
+        },
+        {
+          "N": 721073,
+          "digits": "300082989115",
+          "query_ms": 2.1835,
+          "wall_ms": 37.8024,
+          "peak_MiB": 6.54296875,
+          "commit_MiB": 2.1640625
+        },
+        {
+          "N": 851110,
+          "digits": "114878220482",
+          "query_ms": 1.8614,
+          "wall_ms": 35.9649,
+          "peak_MiB": 6.38671875,
+          "commit_MiB": 2.01171875
+        }
+      ],
+      "checks": {
+        "scalar": 32,
+        "endpoints": [
+          {
+            "digits": "720745827165",
+            "N": 664409
+          },
+          {
+            "digits": "275628320845",
+            "N": 1000004
+          }
+        ],
+        "range_rejections": 2,
+        "truncation_rejected": true,
+        "corruption_rejected": true
+      },
+      "summary": {
+        "top": 1000000,
+        "median_ms": 1.98385,
+        "median_wall_ms": 35.4166,
+        "max_peak_MiB": 6.66796875,
+        "max_commit_MiB": 2.3125
+      },
+      "no_file": {
+        "bin": ".\\extract_beta_blocks.exe",
+        "params": [
+          "1000000",
+          "--timing"
+        ],
+        "exit": 0,
+        "wall_ms": 1250.8962,
+        "peak_MiB": 12.11328125,
+        "commit_MiB": 7.95703125,
+        "stdout": "130927562832",
+        "stderr": "{\"engine\":\"beta-blocks\",\"N\":1000000,\"terms\":1328840,\"block\":166105,\"blocks\":8,\"leaf\":128,\"guard\":96,\"attempts\":1,\"sieve\":0.0019094,\"splitting\":0.792401,\"reduction\":0.41735,\"total\":1.21188,\"peak_bytes\":12701696,\"certified\":true}"
+      }
+    },
+    {
+      "top": 10000000,
+      "builder": {
+        "bin": ".\\extract_hot_build.exe",
+        "params": [
+          "10000000",
+          "tmp\\hot\\pi-10m.pir"
+        ],
+        "exit": 0,
+        "wall_ms": 45460.7917,
+        "peak_MiB": 28.140625,
+        "commit_MiB": 26.28515625,
+        "stdout": "",
+        "stderr": "{\"top\":10000001,\"first\":6643881,\"v\":13287760,\"tile\":32768,\"threads\":2,\"records\":1658246,\"tree_s\":3.70066,\"project_s\":28.7031,\"carry_s\":12.0057,\"build_s\":45.3772}"
+      },
+      "file_bytes": 13306276,
+      "sha256": "9B342282D85A7A56CD5BBB53A40E6F580AEA1DFC75DEFB8C4A35966516DAC9E0",
+      "fresh": [
+        {
+          "N": 10000000,
+          "digits": "725915133612",
+          "query_ms": 4.1044,
+          "wall_ms": 36.9933,
+          "peak_MiB": 6.796875,
+          "commit_MiB": 2.43359375
+        },
+        {
+          "N": 6700000,
+          "digits": "002061207255",
+          "query_ms": 3.5338,
+          "wall_ms": 33.4988,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 8000037,
+          "digits": "199476119014",
+          "query_ms": 3.5274,
+          "wall_ms": 35.0958,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.421875
+        },
+        {
+          "N": 9300074,
+          "digits": "881046564265",
+          "query_ms": 3.5437,
+          "wall_ms": 34.5265,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.421875
+        },
+        {
+          "N": 7500111,
+          "digits": "024153041421",
+          "query_ms": 4.0557,
+          "wall_ms": 34.0818,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.4296875
+        },
+        {
+          "N": 8800148,
+          "digits": "675044784358",
+          "query_ms": 3.7562,
+          "wall_ms": 33.7496,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.421875
+        },
+        {
+          "N": 7000185,
+          "digits": "388698818162",
+          "query_ms": 4.0963,
+          "wall_ms": 34.5393,
+          "peak_MiB": 6.82421875,
+          "commit_MiB": 2.46875
+        },
+        {
+          "N": 8300222,
+          "digits": "477651500170",
+          "query_ms": 3.9625,
+          "wall_ms": 34.9404,
+          "peak_MiB": 6.796875,
+          "commit_MiB": 2.4296875
+        },
+        {
+          "N": 9600259,
+          "digits": "829274711408",
+          "query_ms": 4.0937,
+          "wall_ms": 40.6031,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 7800296,
+          "digits": "946784000017",
+          "query_ms": 3.9671,
+          "wall_ms": 40.995,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 9100333,
+          "digits": "867287033831",
+          "query_ms": 9.4815,
+          "wall_ms": 52.0356,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.4296875
+        },
+        {
+          "N": 7300370,
+          "digits": "587823231712",
+          "query_ms": 5.5349,
+          "wall_ms": 52.4582,
+          "peak_MiB": 6.45703125,
+          "commit_MiB": 2.08203125
+        },
+        {
+          "N": 8600407,
+          "digits": "108362639209",
+          "query_ms": 5.8533,
+          "wall_ms": 49.0444,
+          "peak_MiB": 6.76171875,
+          "commit_MiB": 2.43359375
+        },
+        {
+          "N": 6800444,
+          "digits": "311015575726",
+          "query_ms": 4.0499,
+          "wall_ms": 39.1112,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 8100481,
+          "digits": "875703000397",
+          "query_ms": 3.7236,
+          "wall_ms": 36.4867,
+          "peak_MiB": 6.80078125,
+          "commit_MiB": 2.44921875
+        },
+        {
+          "N": 9400518,
+          "digits": "488574176342",
+          "query_ms": 3.9304,
+          "wall_ms": 36.6269,
+          "peak_MiB": 6.796875,
+          "commit_MiB": 2.4296875
+        },
+        {
+          "N": 7600555,
+          "digits": "569861916000",
+          "query_ms": 4.1258,
+          "wall_ms": 39.2789,
+          "peak_MiB": 6.79296875,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 8900592,
+          "digits": "892353525842",
+          "query_ms": 4.2201,
+          "wall_ms": 40.352,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.4140625
+        },
+        {
+          "N": 7100629,
+          "digits": "970353278263",
+          "query_ms": 3.9171,
+          "wall_ms": 36.2283,
+          "peak_MiB": 6.79296875,
+          "commit_MiB": 2.4296875
+        },
+        {
+          "N": 8400666,
+          "digits": "548705584145",
+          "query_ms": 3.9891,
+          "wall_ms": 36.4018,
+          "peak_MiB": 6.78125,
+          "commit_MiB": 2.41796875
+        },
+        {
+          "N": 9700703,
+          "digits": "351427654174",
+          "query_ms": 3.8536,
+          "wall_ms": 35.9586,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 7900740,
+          "digits": "690628707821",
+          "query_ms": 4.141,
+          "wall_ms": 36.4021,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.421875
+        },
+        {
+          "N": 9200777,
+          "digits": "241855841465",
+          "query_ms": 3.6389,
+          "wall_ms": 37.0234,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 7400814,
+          "digits": "095744815412",
+          "query_ms": 3.605,
+          "wall_ms": 35.946,
+          "peak_MiB": 6.8125,
+          "commit_MiB": 2.4453125
+        },
+        {
+          "N": 8700851,
+          "digits": "780480492050",
+          "query_ms": 4.6437,
+          "wall_ms": 35.6807,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.4140625
+        },
+        {
+          "N": 6900888,
+          "digits": "937732813477",
+          "query_ms": 4.3299,
+          "wall_ms": 36.4247,
+          "peak_MiB": 6.79296875,
+          "commit_MiB": 2.43359375
+        },
+        {
+          "N": 8200925,
+          "digits": "553053580961",
+          "query_ms": 4.1259,
+          "wall_ms": 39.0808,
+          "peak_MiB": 6.78125,
+          "commit_MiB": 2.4140625
+        },
+        {
+          "N": 9500962,
+          "digits": "436914716699",
+          "query_ms": 3.8117,
+          "wall_ms": 38.6273,
+          "peak_MiB": 6.78125,
+          "commit_MiB": 2.41796875
+        },
+        {
+          "N": 7700999,
+          "digits": "203629047085",
+          "query_ms": 3.629,
+          "wall_ms": 35.9839,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.42578125
+        },
+        {
+          "N": 9001036,
+          "digits": "678995254877",
+          "query_ms": 3.7534,
+          "wall_ms": 33.978,
+          "peak_MiB": 6.7890625,
+          "commit_MiB": 2.421875
+        },
+        {
+          "N": 7201073,
+          "digits": "817911996410",
+          "query_ms": 3.6929,
+          "wall_ms": 35.2204,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.4140625
+        },
+        {
+          "N": 8501110,
+          "digits": "261108047304",
+          "query_ms": 4.0849,
+          "wall_ms": 36.1331,
+          "peak_MiB": 6.78515625,
+          "commit_MiB": 2.41796875
+        }
+      ],
+      "checks": {
+        "scalar": 32,
+        "endpoints": [
+          {
+            "digits": "049751989497",
+            "N": 6643881
+          },
+          {
+            "digits": "259151336126",
+            "N": 10000001
+          }
+        ],
+        "range_rejections": 2,
+        "truncation_rejected": true,
+        "corruption_rejected": true
+      },
+      "summary": {
+        "top": 10000000,
+        "median_ms": 3.9781,
+        "median_wall_ms": 36.40195,
+        "max_peak_MiB": 6.82421875,
+        "max_commit_MiB": 2.46875
+      },
+      "no_file": {
+        "bin": ".\\extract_beta_blocks.exe",
+        "params": [
+          "10000000",
+          "--timing"
+        ],
+        "exit": 0,
+        "wall_ms": 12995.1981,
+        "peak_MiB": 56.5546875,
+        "commit_MiB": 54.48046875,
+        "stdout": "725915133612",
+        "stderr": "{\"engine\":\"beta-blocks\",\"N\":10000000,\"terms\":13288040,\"block\":1048576,\"blocks\":13,\"leaf\":128,\"guard\":96,\"attempts\":1,\"sieve\":0.0109986,\"splitting\":8.39619,\"reduction\":4.55146,\"total\":12.9592,\"peak_bytes\":59301888,\"certified\":true}"
+      }
+    }
+  ]
+}

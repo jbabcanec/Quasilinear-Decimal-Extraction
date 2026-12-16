@@ -10,7 +10,7 @@ try {
     $mathlib = $manifest.packages | Where-Object { $_.name -eq 'mathlib' }
     $actualRevision = (& git -C '.lake/packages/mathlib' rev-parse HEAD | Out-String).Trim()
     if ($LASTEXITCODE -ne 0 -or $actualRevision -ne $mathlib.rev) {
-        throw 'The installed mathlib revision does not match lake-manifest.json. Run lake update and lake exe cache get.'
+        throw 'The installed mathlib revision does not match lake-manifest.json. Run lake exe cache get.'
     }
     $dependencyChanges = @(& git -C '.lake/packages/mathlib' status --porcelain --untracked-files=no)
     if ($LASTEXITCODE -ne 0 -or $dependencyChanges.Count -gt 0) {
@@ -78,11 +78,11 @@ try {
         axiom_audit_exit_code = $auditExit
         axiom_audit = $auditOutput
         allowed_axioms = @('propext', 'Classical.choice', 'Quot.sound')
-        scope = 'Formal components only. The complete extractor and its machine bit-complexity theorem remain unproved; see README.md.'
+        scope = 'Kernel-checked: certifiedExtract returns the requested decimal digits of pi at every position (certifiedExtract_correct), and its cost is O(N log^(5/2) N) in the bit-cost model of BBP/CostModel.lean and BBP/Factor.lean under the hypothesis IrrationalityMeasureEight (certifiedExtract_isBigO). Not checked: that a Turing machine attains the charges of the model, the irrationality measure of pi, space, and the no-prefix property; see README.md.'
         source_sha256 = $hashesBefore
     }
     $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $ReportPath -Encoding utf8
-    Write-Output "Verified formal components; report: $ReportPath"
+    Write-Output "Build and axiom audit passed; report: $ReportPath"
 }
 finally {
     Pop-Location

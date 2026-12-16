@@ -1,0 +1,1907 @@
+{
+  "graphics": [
+    {
+      "Name": "Parsec Virtual Display Adapter",
+      "DriverVersion": "0.45.0.0"
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 3060",
+      "DriverVersion": "32.0.16.1088"
+    }
+  ],
+  "processor": "AMD Ryzen 7 5700",
+  "omp_num_threads": "1",
+  "rest_seconds_at_100M": 5,
+  "protocol": "Three-way rotation, reversing for rounds 4 to 6, using separate new processes and empty working directories. No saved digits or prime tables, no OS cache flush. Each requests 16 threads. Only the GPU candidate also uses an OpenCL GPU. Its internal time includes initialization and transfers. No driver cache flush. gpu_bytes counts explicit device buffers only. The y-cruncher Kagari worker computes through N+11 using Chudnovsky in RAM including conversion, optional verification off, no hex and no digit files. Verify all 12 digits. Compute and process times in ms, peak working set and private commit in MiB. For N>=100M rest before every timed program, outside the timer.",
+  "files": {
+    "candidate": "./extract_gpu.exe",
+    "decimal": "tmp/ycruncher/y-cruncher v0.8.7.9547b/Binaries/19-ZN2 ~ Kagari.exe",
+    "harness": ".\\validation\\compare_cold.ps1",
+    "decimal_extract_three_term.cpp": "decimal_extract_three_term.cpp",
+    "decimal_extract_euler5.hpp": "decimal_extract_euler5.hpp",
+    "decimal_extract_fused_core.hpp": "decimal_extract_fused_core.hpp",
+    "decimal_extract_radix.hpp": "decimal_extract_radix.hpp",
+    "decimal_extract_workers.hpp": "decimal_extract_workers.hpp",
+    "decimal_extract_direct_words.hpp": "decimal_extract_direct_words.hpp",
+    "halves": "./extract_halves.exe",
+    "comparison": ".\\validation\\compare_gpu.ps1",
+    "decimal_extract_gpu.cpp": "decimal_extract_gpu.cpp",
+    "decimal_gpu.hpp": "decimal_gpu.hpp",
+    "decimal_pipeline.hpp": "decimal_pipeline.hpp",
+    "decimal_prime_products.hpp": "decimal_prime_products.hpp",
+    "decimal_ntt.cl.inc": "decimal_ntt.cl.inc",
+    "decimal_crt.cl.inc": "decimal_crt.cl.inc",
+    "decimal_window_split.hpp": "decimal_window_split.hpp",
+    "decimal_window_edges.hpp": "decimal_window_edges.hpp",
+    "decimal_window_band.hpp": "decimal_window_band.hpp",
+    "decimal_extract_halves.cpp": "decimal_extract_halves.cpp",
+    "decimal_halves_split.hpp": "decimal_halves_split.hpp",
+    "decimal_halves_factors.hpp": "decimal_halves_factors.hpp"
+  },
+  "sha256": {
+    "candidate": "53831B393C3F0F3A00D0179F4917839CE57972A5967BB1078DAE94AC90661C3B",
+    "decimal": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "harness": "FE070FCB8B1190D737DD38C32098840EAF2B963AEC19F6966DDD3875D8AE1676",
+    "decimal_extract_three_term.cpp": "8ADC68C26D44D815C14E10AF1E7E5042D71D1432EB862B216919DBA092B07027",
+    "decimal_extract_euler5.hpp": "6C885EBF20F57A209D99CBA28CC58AC86EF7FB15B82AFBC04C1256B8D85A0C1A",
+    "decimal_extract_fused_core.hpp": "B77CE0A563B6ABDE3C9988C256271F657CC712C13F44DBAD0D05612B533FFE1B",
+    "decimal_extract_radix.hpp": "D561E187B9895ADBA6B22C6622D6CB3D9BD271AB5B5DBA7A39AF724D27020F1B",
+    "decimal_extract_workers.hpp": "AD18BBF279B1BD27853F992D5079427C5C718BEA4DB730DF87991A8F0179AA0F",
+    "decimal_extract_direct_words.hpp": "65ED789F7E6A0BF308E8736583266686C0117033A24421BF4192F479F5786E47",
+    "halves": "998AD490E9ADB3856CD83E1A9C6A27B45536BD168D15081F18EC9AB574E38734",
+    "comparison": "D47476727BA27FAEBFBF915C86C17C2120CD17BCFF6508511F64B51E1101D6C1",
+    "decimal_extract_gpu.cpp": "49C19E2913AD3535B0A59BE3376EF80A5193F9358DF6D938F732177D4629B540",
+    "decimal_gpu.hpp": "E05C92BCDA1F51E9584EE6FE7E565836266211B018BF30AF1C10D390489B06EE",
+    "decimal_pipeline.hpp": "7358472C9BE05C0EF62B1D3BAB4C383076B1355BC61876DBE50105D73CD6C47F",
+    "decimal_prime_products.hpp": "C300E500DEE3317C27D78A37D3222885E1FBDBF4F796C7EB7A3BBD033D79050A",
+    "decimal_ntt.cl.inc": "0E83BC605D0A8FA3963DAFEC43E3E633262D565736DF214E3F74B915A70ED8CC",
+    "decimal_crt.cl.inc": "5B799D56F4C7199ADD9D4237A8CB21396787BBCE89D7E54A8726C5BC86D752BC",
+    "decimal_window_split.hpp": "8F2F48F0AAF1A425CC42518F4A792E47C3D413FA1EDE8C31BFB46A3A577B35A8",
+    "decimal_window_edges.hpp": "8D19CC47193E73AD09B4BB90588D944C22A457CD9ADF47880764E0852A777E99",
+    "decimal_window_band.hpp": "27C5B1E336164D5F7634AAF950C6165E8E85F1C97DDB5B88417704EB3EAFBBBB",
+    "decimal_extract_halves.cpp": "ED250D0529F7FF816A22DCD3EEBD275502895803CA985FEC9AC0743D5E46DBE7",
+    "decimal_halves_split.hpp": "D7C47E2BCB85C485AA987D7534E372E91AA6FB99C3C5A6C2B9037D47F042FB20",
+    "decimal_halves_factors.hpp": "291F5C2A6EBDBDA41CA3518982749F6E1116AF1A78A1197669CE15CA3C3E0C30"
+  },
+  "runs": [
+    {
+      "N": 1000000,
+      "digits": "130927562832",
+      "trials": [
+        {
+          "order": [
+            "gpu",
+            "decimal",
+            "halves"
+          ],
+          "gpu": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 179.374,
+            "process_ms": 275.7021,
+            "peak_MiB": 144.921875,
+            "commit_MiB": 420.92578125,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0195724,
+              "root": 0.1752679,
+              "ratio": 0.00842,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.167467,
+              "gpu_bytes": 3868688,
+              "gpu_root_calls": 7,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 0,
+              "product": 0.0001372,
+              "total": 0.179374
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 30.0,
+            "compute_ms": 34.0,
+            "inside_wall_ms": 99.0,
+            "process_ms": 721.6003,
+            "peak_MiB": 67.765625,
+            "commit_MiB": 58.01953125,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 33.2195,
+            "process_ms": 81.0585,
+            "peak_MiB": 40.71875,
+            "commit_MiB": 180.8984375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0215399,
+              "root": 0.0192335,
+              "ratio": 0.0084765,
+              "product": 0.0001151,
+              "total": 0.0332195
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "halves",
+            "gpu"
+          ],
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 26.0,
+            "compute_ms": 29.0,
+            "inside_wall_ms": 83.0,
+            "process_ms": 684.4657,
+            "peak_MiB": 67.76171875,
+            "commit_MiB": 58.01953125,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 31.145300000000002,
+            "process_ms": 68.4705,
+            "peak_MiB": 41.22265625,
+            "commit_MiB": 181.671875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0198194,
+              "root": 0.0205553,
+              "ratio": 0.0081615,
+              "product": 0.0001016,
+              "total": 0.0311453
+            }
+          },
+          "gpu": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 155.27089999999998,
+            "process_ms": 240.7892,
+            "peak_MiB": 145.94921875,
+            "commit_MiB": 421.11328125,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0194098,
+              "root": 0.1510297,
+              "ratio": 0.0077468,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.1426425,
+              "gpu_bytes": 3868688,
+              "gpu_root_calls": 7,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 0,
+              "product": 0.0001135,
+              "total": 0.1552709
+            }
+          }
+        },
+        {
+          "order": [
+            "halves",
+            "gpu",
+            "decimal"
+          ],
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 34.7106,
+            "process_ms": 79.3198,
+            "peak_MiB": 40.25390625,
+            "commit_MiB": 180.75390625,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0219076,
+              "root": 0.0222989,
+              "ratio": 0.0089055,
+              "product": 0.000126,
+              "total": 0.0347106
+            }
+          },
+          "gpu": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 173.09730000000002,
+            "process_ms": 270.5362,
+            "peak_MiB": 145.19140625,
+            "commit_MiB": 420.6875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0207024,
+              "root": 0.168525,
+              "ratio": 0.0090233,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.1597078,
+              "gpu_bytes": 3868688,
+              "gpu_root_calls": 7,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 0,
+              "product": 0.0001029,
+              "total": 0.1730973
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 24.0,
+            "compute_ms": 28.0,
+            "inside_wall_ms": 86.0,
+            "process_ms": 679.3384,
+            "peak_MiB": 67.80078125,
+            "commit_MiB": 58.02734375,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        },
+        {
+          "order": [
+            "halves",
+            "decimal",
+            "gpu"
+          ],
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 32.6188,
+            "process_ms": 77.7927,
+            "peak_MiB": 41.3984375,
+            "commit_MiB": 181.7890625,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0200629,
+              "root": 0.0212632,
+              "ratio": 0.009283,
+              "product": 0.0001321,
+              "total": 0.0326188
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 26.0,
+            "compute_ms": 29.0,
+            "inside_wall_ms": 91.0,
+            "process_ms": 733.2338,
+            "peak_MiB": 67.80859375,
+            "commit_MiB": 58.046875,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "gpu": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 136.0153,
+            "process_ms": 216.6254,
+            "peak_MiB": 144.73046875,
+            "commit_MiB": 420.828125,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0187832,
+              "root": 0.1321619,
+              "ratio": 0.0074087,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.1251806,
+              "gpu_bytes": 3868688,
+              "gpu_root_calls": 7,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 0,
+              "product": 0.0001211,
+              "total": 0.1360153
+            }
+          }
+        },
+        {
+          "order": [
+            "gpu",
+            "halves",
+            "decimal"
+          ],
+          "gpu": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 159.078,
+            "process_ms": 250.8481,
+            "peak_MiB": 145.1328125,
+            "commit_MiB": 421.13671875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0212997,
+              "root": 0.1548905,
+              "ratio": 0.0083752,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.1473624,
+              "gpu_bytes": 3868688,
+              "gpu_root_calls": 7,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 0,
+              "product": 0.0001046,
+              "total": 0.159078
+            }
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 33.769,
+            "process_ms": 77.9003,
+            "peak_MiB": 41.01171875,
+            "commit_MiB": 180.91796875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0195251,
+              "root": 0.0214748,
+              "ratio": 0.0106057,
+              "product": 0.0001062,
+              "total": 0.033769
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 23.0,
+            "compute_ms": 26.0,
+            "inside_wall_ms": 76.0,
+            "process_ms": 670.7691,
+            "peak_MiB": 67.76171875,
+            "commit_MiB": 57.98828125,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "gpu",
+            "halves"
+          ],
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 27.0,
+            "compute_ms": 30.0,
+            "inside_wall_ms": 86.0,
+            "process_ms": 656.0483,
+            "peak_MiB": 67.73046875,
+            "commit_MiB": 58.02734375,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "gpu": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 157.0959,
+            "process_ms": 235.9578,
+            "peak_MiB": 146.23046875,
+            "commit_MiB": 422.29296875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0201296,
+              "root": 0.1527077,
+              "ratio": 0.0079794,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.1453032,
+              "gpu_bytes": 3868688,
+              "gpu_root_calls": 7,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 0,
+              "product": 0.0001211,
+              "total": 0.1570959
+            }
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 34.300700000000006,
+            "process_ms": 74.031,
+            "peak_MiB": 40.4375,
+            "commit_MiB": 180.59375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0213301,
+              "root": 0.021678,
+              "ratio": 0.0088221,
+              "product": 0.0001239,
+              "total": 0.0343007
+            }
+          }
+        }
+      ],
+      "summary": {
+        "gpu": {
+          "samples": 6,
+          "median_compute_ms": 158.08695,
+          "median_process_ms": 245.81865,
+          "median_peak_MiB": 145.162109375,
+          "max_peak_MiB": 146.23046875,
+          "median_commit_MiB": 421.01953125,
+          "max_commit_MiB": 422.29296875
+        },
+        "decimal": {
+          "samples": 6,
+          "median_compute_ms": 29.0,
+          "median_process_ms": 681.9020499999999,
+          "median_peak_MiB": 67.763671875,
+          "max_peak_MiB": 67.80859375,
+          "median_commit_MiB": 58.0234375,
+          "max_commit_MiB": 58.046875,
+          "median_inside_wall_ms": 86.0,
+          "median_pi_ms": 26.0
+        },
+        "halves": {
+          "samples": 6,
+          "median_compute_ms": 33.494249999999994,
+          "median_process_ms": 77.84649999999999,
+          "median_peak_MiB": 40.865234375,
+          "max_peak_MiB": 41.3984375,
+          "median_commit_MiB": 180.908203125,
+          "max_commit_MiB": 181.7890625
+        }
+      }
+    },
+    {
+      "N": 10000000,
+      "digits": "725915133612",
+      "trials": [
+        {
+          "order": [
+            "gpu",
+            "decimal",
+            "halves"
+          ],
+          "gpu": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 325.6226,
+            "process_ms": 422.1508,
+            "peak_MiB": 240.3984375,
+            "commit_MiB": 588.39453125,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.2422413,
+              "root": 0.3041406,
+              "ratio": 0.0787001,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2423176,
+              "gpu_bytes": 58949768,
+              "gpu_root_calls": 17,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 1,
+              "product": 0.0004674,
+              "total": 0.3256226
+            }
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 295.0,
+            "compute_ms": 325.0,
+            "inside_wall_ms": 397.0,
+            "process_ms": 1049.236,
+            "peak_MiB": 136.29296875,
+            "commit_MiB": 126.41796875,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 382.7636,
+            "process_ms": 441.5288,
+            "peak_MiB": 216.92578125,
+            "commit_MiB": 352.18359375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.2804604,
+              "root": 0.2857586,
+              "ratio": 0.0979384,
+              "product": 0.0004195,
+              "total": 0.3827636
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "halves",
+            "gpu"
+          ],
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 268.0,
+            "compute_ms": 294.0,
+            "inside_wall_ms": 377.0,
+            "process_ms": 1060.8136,
+            "peak_MiB": 136.421875,
+            "commit_MiB": 127.05078125,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 472.4729,
+            "process_ms": 553.0902,
+            "peak_MiB": 202.703125,
+            "commit_MiB": 336.65234375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3395467,
+              "root": 0.3000125,
+              "ratio": 0.123548,
+              "product": 0.00119,
+              "total": 0.4724729
+            }
+          },
+          "gpu": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 408.2647,
+            "process_ms": 561.6744,
+            "peak_MiB": 242.2890625,
+            "commit_MiB": 593.23046875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3094989,
+              "root": 0.3568771,
+              "ratio": 0.0857108,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2821186,
+              "gpu_bytes": 58949768,
+              "gpu_root_calls": 17,
+              "gpu_tree_calls": 6,
+              "gpu_ratio_calls": 3,
+              "product": 0.0007196,
+              "total": 0.4082647
+            }
+          }
+        },
+        {
+          "order": [
+            "halves",
+            "gpu",
+            "decimal"
+          ],
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 575.1157000000001,
+            "process_ms": 685.6652,
+            "peak_MiB": 205.9375,
+            "commit_MiB": 338.67578125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3979647,
+              "root": 0.3262032,
+              "ratio": 0.1407764,
+              "product": 0.0004188,
+              "total": 0.5751157
+            }
+          },
+          "gpu": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 413.5949,
+            "process_ms": 561.0626,
+            "peak_MiB": 219.58203125,
+            "commit_MiB": 565.8671875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3231938,
+              "root": 0.3223358,
+              "ratio": 0.0688251,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2623043,
+              "gpu_bytes": 58949768,
+              "gpu_root_calls": 17,
+              "gpu_tree_calls": 12,
+              "gpu_ratio_calls": 6,
+              "product": 0.0004575,
+              "total": 0.4135949
+            }
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 426.0,
+            "compute_ms": 461.0,
+            "inside_wall_ms": 554.0,
+            "process_ms": 1275.1246,
+            "peak_MiB": 136.34765625,
+            "commit_MiB": 126.3984375,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        },
+        {
+          "order": [
+            "halves",
+            "decimal",
+            "gpu"
+          ],
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 421.1912,
+            "process_ms": 487.0821,
+            "peak_MiB": 210.94140625,
+            "commit_MiB": 344.98828125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3128097,
+              "root": 0.2944858,
+              "ratio": 0.1029139,
+              "product": 0.0003852,
+              "total": 0.4211912
+            }
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 330.0,
+            "compute_ms": 366.0,
+            "inside_wall_ms": 452.0,
+            "process_ms": 1141.6424,
+            "peak_MiB": 136.34375,
+            "commit_MiB": 126.4140625,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "gpu": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 290.7199,
+            "process_ms": 384.2247,
+            "peak_MiB": 241.06640625,
+            "commit_MiB": 589.28125,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.2152877,
+              "root": 0.2591702,
+              "ratio": 0.0710664,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.1950067,
+              "gpu_bytes": 58949768,
+              "gpu_root_calls": 17,
+              "gpu_tree_calls": 4,
+              "gpu_ratio_calls": 3,
+              "product": 0.0003683,
+              "total": 0.2907199
+            }
+          }
+        },
+        {
+          "order": [
+            "gpu",
+            "halves",
+            "decimal"
+          ],
+          "gpu": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 294.6407,
+            "process_ms": 391.9476,
+            "peak_MiB": 237.20703125,
+            "commit_MiB": 587.33203125,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.2112194,
+              "root": 0.286289,
+              "ratio": 0.0791683,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2314792,
+              "gpu_bytes": 58949768,
+              "gpu_root_calls": 17,
+              "gpu_tree_calls": 0,
+              "gpu_ratio_calls": 0,
+              "product": 0.0003553,
+              "total": 0.2946407
+            }
+          },
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 360.075,
+            "process_ms": 420.7063,
+            "peak_MiB": 212.578125,
+            "commit_MiB": 349.3984375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.2555969,
+              "root": 0.2398876,
+              "ratio": 0.1000421,
+              "product": 0.0004824,
+              "total": 0.360075
+            }
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 373.0,
+            "compute_ms": 396.0,
+            "inside_wall_ms": 486.0,
+            "process_ms": 1208.154,
+            "peak_MiB": 136.31640625,
+            "commit_MiB": 126.4375,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "gpu",
+            "halves"
+          ],
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 400.0,
+            "compute_ms": 427.0,
+            "inside_wall_ms": 538.0,
+            "process_ms": 1299.7663,
+            "peak_MiB": 136.3671875,
+            "commit_MiB": 126.4375,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "gpu": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 413.23539999999997,
+            "process_ms": 544.571,
+            "peak_MiB": 240.70703125,
+            "commit_MiB": 571.88671875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3011752,
+              "root": 0.3614002,
+              "ratio": 0.1064863,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2860701,
+              "gpu_bytes": 58949768,
+              "gpu_root_calls": 17,
+              "gpu_tree_calls": 9,
+              "gpu_ratio_calls": 3,
+              "product": 0.0005652,
+              "total": 0.4132354
+            }
+          },
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 453.9877,
+            "process_ms": 511.5207,
+            "peak_MiB": 220.27734375,
+            "commit_MiB": 354.27734375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3223981,
+              "root": 0.3681868,
+              "ratio": 0.1269651,
+              "product": 0.0005399,
+              "total": 0.4539877
+            }
+          }
+        }
+      ],
+      "summary": {
+        "gpu": {
+          "samples": 6,
+          "median_compute_ms": 366.94365,
+          "median_process_ms": 483.3609,
+          "median_peak_MiB": 240.552734375,
+          "max_peak_MiB": 242.2890625,
+          "median_commit_MiB": 587.86328125,
+          "max_commit_MiB": 593.23046875
+        },
+        "decimal": {
+          "samples": 6,
+          "median_compute_ms": 381.0,
+          "median_process_ms": 1174.8982,
+          "median_peak_MiB": 136.345703125,
+          "max_peak_MiB": 136.421875,
+          "median_commit_MiB": 126.427734375,
+          "max_commit_MiB": 127.05078125,
+          "median_inside_wall_ms": 469.0,
+          "median_pi_ms": 351.5
+        },
+        "halves": {
+          "samples": 6,
+          "median_compute_ms": 437.58945,
+          "median_process_ms": 499.3014,
+          "median_peak_MiB": 211.759765625,
+          "max_peak_MiB": 220.27734375,
+          "median_commit_MiB": 347.193359375,
+          "max_commit_MiB": 354.27734375
+        }
+      }
+    },
+    {
+      "N": 100000000,
+      "digits": "221505880957",
+      "trials": [
+        {
+          "order": [
+            "gpu",
+            "decimal",
+            "halves"
+          ],
+          "gpu": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 2791.8174,
+            "process_ms": 2903.4971,
+            "peak_MiB": 675.30859375,
+            "commit_MiB": 1587.01171875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 2.1288596,
+              "root": 0.831191,
+              "ratio": 0.6511247,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2805225,
+              "gpu_bytes": 470221832,
+              "gpu_root_calls": 26,
+              "gpu_tree_calls": 250,
+              "gpu_ratio_calls": 20,
+              "product": 0.0029914,
+              "total": 2.7918174
+            }
+          },
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3838.0,
+            "compute_ms": 4159.0,
+            "inside_wall_ms": 4315.0,
+            "process_ms": 4926.1325,
+            "peak_MiB": 513.078125,
+            "commit_MiB": 503.6875,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4706.213199999999,
+            "process_ms": 4814.0565,
+            "peak_MiB": 1720.20703125,
+            "commit_MiB": 1861.0546875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.8069775,
+              "root": 3.0000671,
+              "ratio": 0.8935229,
+              "product": 0.0028252,
+              "total": 4.7062132
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "halves",
+            "gpu"
+          ],
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3509.0,
+            "compute_ms": 3847.0,
+            "inside_wall_ms": 4011.0,
+            "process_ms": 4651.03,
+            "peak_MiB": 513.05859375,
+            "commit_MiB": 503.66796875,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4349.8723,
+            "process_ms": 4447.7808,
+            "peak_MiB": 1752.9296875,
+            "commit_MiB": 1896.30859375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.5766129,
+              "root": 2.6685344,
+              "ratio": 0.7672667,
+              "product": 0.0025054,
+              "total": 4.3498723
+            }
+          },
+          "gpu": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 2543.1454,
+            "process_ms": 2634.9042,
+            "peak_MiB": 681.16015625,
+            "commit_MiB": 1593.03515625,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 1.9962468,
+              "root": 0.7035088,
+              "ratio": 0.5366987,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2669493,
+              "gpu_bytes": 470221832,
+              "gpu_root_calls": 26,
+              "gpu_tree_calls": 275,
+              "gpu_ratio_calls": 20,
+              "product": 0.0028572,
+              "total": 2.5431454
+            }
+          }
+        },
+        {
+          "order": [
+            "halves",
+            "gpu",
+            "decimal"
+          ],
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4481.545,
+            "process_ms": 4588.2372,
+            "peak_MiB": 1743.265625,
+            "commit_MiB": 1889.21875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.6079413,
+              "root": 2.9278416,
+              "ratio": 0.867012,
+              "product": 0.0035932,
+              "total": 4.481545
+            }
+          },
+          "gpu": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 2985.6029999999996,
+            "process_ms": 3108.0614,
+            "peak_MiB": 661.2421875,
+            "commit_MiB": 1571.15625,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 2.4277288,
+              "root": 0.9671149,
+              "ratio": 0.5436252,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.3111828,
+              "gpu_bytes": 470221832,
+              "gpu_root_calls": 26,
+              "gpu_tree_calls": 260,
+              "gpu_ratio_calls": 20,
+              "product": 0.0029014,
+              "total": 2.985603
+            }
+          },
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3347.0,
+            "compute_ms": 3637.0,
+            "inside_wall_ms": 3789.0,
+            "process_ms": 4418.1783,
+            "peak_MiB": 512.98828125,
+            "commit_MiB": 504.29296875,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        },
+        {
+          "order": [
+            "halves",
+            "decimal",
+            "gpu"
+          ],
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4216.6616,
+            "process_ms": 4298.8358,
+            "peak_MiB": 1783.64453125,
+            "commit_MiB": 1927.88671875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.435064,
+              "root": 2.5363941,
+              "ratio": 0.7754974,
+              "product": 0.0029824,
+              "total": 4.2166616
+            }
+          },
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3319.0,
+            "compute_ms": 3605.0,
+            "inside_wall_ms": 3756.0,
+            "process_ms": 4378.9897,
+            "peak_MiB": 512.984375,
+            "commit_MiB": 503.66796875,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "gpu": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 2411.6468,
+            "process_ms": 2506.6549,
+            "peak_MiB": 677.32421875,
+            "commit_MiB": 1583.73046875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 1.9144476,
+              "root": 0.6763921,
+              "ratio": 0.487201,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2657405,
+              "gpu_bytes": 470221832,
+              "gpu_root_calls": 26,
+              "gpu_tree_calls": 276,
+              "gpu_ratio_calls": 20,
+              "product": 0.0027987,
+              "total": 2.4116468
+            }
+          }
+        },
+        {
+          "order": [
+            "gpu",
+            "halves",
+            "decimal"
+          ],
+          "gpu": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 2571.7551,
+            "process_ms": 2664.9693,
+            "peak_MiB": 676.7890625,
+            "commit_MiB": 1592.96875,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 2.039478,
+              "root": 0.7535282,
+              "ratio": 0.5218554,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2572485,
+              "gpu_bytes": 470221832,
+              "gpu_root_calls": 26,
+              "gpu_tree_calls": 265,
+              "gpu_ratio_calls": 20,
+              "product": 0.0026877,
+              "total": 2.5717551
+            }
+          },
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4335.333699999999,
+            "process_ms": 4417.987,
+            "peak_MiB": 1757.72265625,
+            "commit_MiB": 1902.2734375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.5705991,
+              "root": 2.6530478,
+              "ratio": 0.7588434,
+              "product": 0.0028834,
+              "total": 4.3353337
+            }
+          },
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3475.0,
+            "compute_ms": 3776.0,
+            "inside_wall_ms": 3927.0,
+            "process_ms": 4557.785,
+            "peak_MiB": 512.984375,
+            "commit_MiB": 503.6953125,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "gpu",
+            "halves"
+          ],
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3347.0,
+            "compute_ms": 3616.0,
+            "inside_wall_ms": 3766.0,
+            "process_ms": 4399.5065,
+            "peak_MiB": 513.00390625,
+            "commit_MiB": 503.66796875,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "gpu": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 2581.165,
+            "process_ms": 2688.4239,
+            "peak_MiB": 670.01953125,
+            "commit_MiB": 1578.28125,
+            "stats": {
+              "engine": "halves-gpu",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 1.9833243,
+              "root": 0.6937617,
+              "ratio": 0.5867395,
+              "device": "NVIDIA GeForce RTX 3060",
+              "gpu_init": 0.2285654,
+              "gpu_bytes": 470221832,
+              "gpu_root_calls": 26,
+              "gpu_tree_calls": 267,
+              "gpu_ratio_calls": 20,
+              "product": 0.0028275,
+              "total": 2.581165
+            }
+          },
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4399.0791,
+            "process_ms": 4484.4917,
+            "peak_MiB": 1765.23046875,
+            "commit_MiB": 1910.66796875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.5717958,
+              "root": 2.8223761,
+              "ratio": 0.8215219,
+              "product": 0.0030105,
+              "total": 4.3990791
+            }
+          }
+        }
+      ],
+      "summary": {
+        "gpu": {
+          "samples": 6,
+          "median_compute_ms": 2576.4600499999997,
+          "median_process_ms": 2676.6966,
+          "median_peak_MiB": 676.048828125,
+          "max_peak_MiB": 681.16015625,
+          "median_commit_MiB": 1585.37109375,
+          "max_commit_MiB": 1593.03515625
+        },
+        "decimal": {
+          "samples": 6,
+          "median_compute_ms": 3706.5,
+          "median_process_ms": 4487.98165,
+          "median_peak_MiB": 512.99609375,
+          "max_peak_MiB": 513.078125,
+          "median_commit_MiB": 503.677734375,
+          "max_commit_MiB": 504.29296875,
+          "median_inside_wall_ms": 3858.0,
+          "median_pi_ms": 3411.0
+        },
+        "halves": {
+          "samples": 6,
+          "median_compute_ms": 4374.4757,
+          "median_process_ms": 4466.13625,
+          "median_peak_MiB": 1755.326171875,
+          "max_peak_MiB": 1783.64453125,
+          "median_commit_MiB": 1899.291015625,
+          "max_commit_MiB": 1927.88671875
+        }
+      }
+    }
+  ]
+}

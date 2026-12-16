@@ -29,3 +29,9 @@ refs/
 tmp/
 arxiv_submission/
 *.tar.gz
+
+# Pinned comparison inputs retrieved by validation/baselines/prepare_external.py
+/validation/baselines/gourdon_pidec_original.cpp
+/validation/baselines/gourdon_pidec_portable.cpp
+/validation/baselines/java_bellard/Bpp.java
+/validation/baselines/java_bellard/README.upstream.md

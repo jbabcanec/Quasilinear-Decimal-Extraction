@@ -1,0 +1,1537 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "omp_num_threads": "1",
+  "protocol": "Fresh processes and empty working directories. No saved data or OS cache flush. New Jacobi backends and squared means use one thread. CPU equal halves and Kagari use 16. Y uses RAM Chudnovsky through N+11, including decimal conversion, hex, verification and digit file disabled. All twelve digits checked. Compute and process elapsed ms, Windows peak working set and peak commit MiB. The explicit sparse sum runs only through 100000. Short samples are for a mathematical check.",
+  "files": {
+    "candidate": "./extract_theta.exe",
+    "decimal": "tmp/ycruncher/y-cruncher v0.8.7.9547b/Binaries/19-ZN2 ~ Kagari.exe",
+    "harness": ".\\validation\\compare_cold.ps1",
+    "decimal_extract_three_term.cpp": "decimal_extract_three_term.cpp",
+    "decimal_extract_euler5.hpp": "decimal_extract_euler5.hpp",
+    "decimal_extract_fused_core.hpp": "decimal_extract_fused_core.hpp",
+    "decimal_extract_radix.hpp": "decimal_extract_radix.hpp",
+    "decimal_extract_workers.hpp": "decimal_extract_workers.hpp",
+    "decimal_extract_direct_words.hpp": "decimal_extract_direct_words.hpp",
+    "halves": "./extract_halves.exe",
+    "means": "./extract_means.exe",
+    "comparison": ".\\validation\\compare_theta.ps1",
+    "validation/check_theta.cpp": "validation/check_theta.cpp",
+    "validation/check_theta.py": "validation/check_theta.py",
+    "decimal_extract_theta.cpp": "decimal_extract_theta.cpp",
+    "decimal_extract_means.cpp": "decimal_extract_means.cpp",
+    "decimal_window_split.hpp": "decimal_window_split.hpp",
+    "decimal_window_edges.hpp": "decimal_window_edges.hpp",
+    "decimal_window_band.hpp": "decimal_window_band.hpp",
+    "decimal_extract_halves.cpp": "decimal_extract_halves.cpp",
+    "decimal_halves_split.hpp": "decimal_halves_split.hpp",
+    "decimal_halves_factors.hpp": "decimal_halves_factors.hpp"
+  },
+  "sha256": {
+    "candidate": "D4483D90A8C0E2507C33639D6F242800AED1A885B707295BF5D16C682617DF63",
+    "decimal": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "harness": "FE070FCB8B1190D737DD38C32098840EAF2B963AEC19F6966DDD3875D8AE1676",
+    "decimal_extract_three_term.cpp": "8ADC68C26D44D815C14E10AF1E7E5042D71D1432EB862B216919DBA092B07027",
+    "decimal_extract_euler5.hpp": "6C885EBF20F57A209D99CBA28CC58AC86EF7FB15B82AFBC04C1256B8D85A0C1A",
+    "decimal_extract_fused_core.hpp": "B77CE0A563B6ABDE3C9988C256271F657CC712C13F44DBAD0D05612B533FFE1B",
+    "decimal_extract_radix.hpp": "D561E187B9895ADBA6B22C6622D6CB3D9BD271AB5B5DBA7A39AF724D27020F1B",
+    "decimal_extract_workers.hpp": "AD18BBF279B1BD27853F992D5079427C5C718BEA4DB730DF87991A8F0179AA0F",
+    "decimal_extract_direct_words.hpp": "65ED789F7E6A0BF308E8736583266686C0117033A24421BF4192F479F5786E47",
+    "halves": "998AD490E9ADB3856CD83E1A9C6A27B45536BD168D15081F18EC9AB574E38734",
+    "means": "70877D22CA73FD5A40B9AD63E6389EF5F4077710DD759C241D9E0853DFB6DC54",
+    "comparison": "47286E054083071C39058EFA554B41599C2D827AF9521681E6E6D6584C3BEBDD",
+    "validation/check_theta.cpp": "9DDE7775DB702DB5F50182792C490C36E70D52BBA807B550D2635E7E33ABA4DF",
+    "validation/check_theta.py": "DC001E547365EF260D92631C385D7C8023B0B4FC2A57433B8F41E9C721E77AFB",
+    "decimal_extract_theta.cpp": "4835DD83F48CCFAD6665FBE39E57C890341AE3E50E9F28C339E37EDC4344E0D7",
+    "decimal_extract_means.cpp": "3E658F7409FDFB7326E6B00C1826842367E6DD5AA3466418BABD58EC71317897",
+    "decimal_window_split.hpp": "8F2F48F0AAF1A425CC42518F4A792E47C3D413FA1EDE8C31BFB46A3A577B35A8",
+    "decimal_window_edges.hpp": "8D19CC47193E73AD09B4BB90588D944C22A457CD9ADF47880764E0852A777E99",
+    "decimal_window_band.hpp": "27C5B1E336164D5F7634AAF950C6165E8E85F1C97DDB5B88417704EB3EAFBBBB",
+    "decimal_extract_halves.cpp": "ED250D0529F7FF816A22DCD3EEBD275502895803CA985FEC9AC0743D5E46DBE7",
+    "decimal_halves_split.hpp": "D7C47E2BCB85C485AA987D7534E372E91AA6FB99C3C5A6C2B9037D47F042FB20",
+    "decimal_halves_factors.hpp": "291F5C2A6EBDBDA41CA3518982749F6E1116AF1A78A1197669CE15CA3C3E0C30"
+  },
+  "runs": [
+    {
+      "N": 10000,
+      "digits": "856672279661",
+      "trials": [
+        {
+          "order": [
+            "theta",
+            "decimal",
+            "sparse",
+            "means",
+            "halves"
+          ],
+          "theta": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--timing"
+            ],
+            "compute_ms": 2.544,
+            "process_ms": 40.2519,
+            "peak_MiB": 8.16015625,
+            "commit_MiB": 130.7109375,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 14,
+              "evaluations": 15,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 122,
+              "last_depth": 14,
+              "duplication": 0.0020271,
+              "series": 0,
+              "newton": 8.8E-05,
+              "factors": 0.0003918,
+              "product": 7.2E-06,
+              "total": 0.002544
+            }
+          },
+          "decimal": {
+            "digits": "856672279661",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 1.0,
+            "compute_ms": 1.0,
+            "inside_wall_ms": 27.0,
+            "process_ms": 629.9088,
+            "peak_MiB": 36.1875,
+            "commit_MiB": 28.05859375,
+            "spot_check_to": 10000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "sparse": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--sparse",
+              "--timing"
+            ],
+            "compute_ms": 6.6946,
+            "process_ms": 45.7413,
+            "peak_MiB": 8.203125,
+            "commit_MiB": 130.734375,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 12,
+              "evaluations": 13,
+              "terms": 322,
+              "last_terms": 91,
+              "sparse": true,
+              "levels": 0,
+              "last_depth": 0,
+              "duplication": 0,
+              "series": 0.0061456,
+              "newton": 5.42E-05,
+              "factors": 0.0004213,
+              "product": 7.5E-06,
+              "total": 0.0066946
+            }
+          },
+          "means": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 1.4519,
+            "process_ms": 38.5732,
+            "peak_MiB": 7.96875,
+            "commit_MiB": 130.66015625,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 13,
+              "means": 0.0011659,
+              "multiply": 0.0003877,
+              "roots": 0.0005421,
+              "divide": 0.0001786,
+              "product": 8.7E-05,
+              "total": 0.0014519
+            }
+          },
+          "halves": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 3.9713,
+            "process_ms": 42.8151,
+            "peak_MiB": 11.015625,
+            "commit_MiB": 149.3125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": false,
+              "K": 713,
+              "P": 33440,
+              "tree": 0.0006646,
+              "root": 0.0003859,
+              "ratio": 0.0001548,
+              "product": 2.1E-06,
+              "total": 0.0039713
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "sparse",
+            "means",
+            "halves",
+            "theta"
+          ],
+          "decimal": {
+            "digits": "856672279661",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 1.0,
+            "compute_ms": 1.0,
+            "inside_wall_ms": 25.0,
+            "process_ms": 651.4959,
+            "peak_MiB": 37.0703125,
+            "commit_MiB": 28.953125,
+            "spot_check_to": 10000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "sparse": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--sparse",
+              "--timing"
+            ],
+            "compute_ms": 6.854,
+            "process_ms": 42.0968,
+            "peak_MiB": 8.17578125,
+            "commit_MiB": 130.703125,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 12,
+              "evaluations": 13,
+              "terms": 322,
+              "last_terms": 91,
+              "sparse": true,
+              "levels": 0,
+              "last_depth": 0,
+              "duplication": 0,
+              "series": 0.0061342,
+              "newton": 6.69E-05,
+              "factors": 0.0005658,
+              "product": 1.26E-05,
+              "total": 0.006854
+            }
+          },
+          "means": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 1.5867,
+            "process_ms": 38.28,
+            "peak_MiB": 7.984375,
+            "commit_MiB": 130.65625,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 13,
+              "means": 0.0014121,
+              "multiply": 0.0004593,
+              "roots": 0.0006287,
+              "divide": 0.0001019,
+              "product": 5.64E-05,
+              "total": 0.0015867
+            }
+          },
+          "halves": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4.3633,
+            "process_ms": 40.9805,
+            "peak_MiB": 11.0234375,
+            "commit_MiB": 151.34375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": false,
+              "K": 713,
+              "P": 33440,
+              "tree": 0.0006239,
+              "root": 0.0003181,
+              "ratio": 0.0002191,
+              "product": 2E-06,
+              "total": 0.0043633
+            }
+          },
+          "theta": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--timing"
+            ],
+            "compute_ms": 3.2826,
+            "process_ms": 42.8114,
+            "peak_MiB": 8.18359375,
+            "commit_MiB": 130.7421875,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 14,
+              "evaluations": 15,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 122,
+              "last_depth": 14,
+              "duplication": 0.0025316,
+              "series": 0,
+              "newton": 0.0001395,
+              "factors": 0.0005543,
+              "product": 1.26E-05,
+              "total": 0.0032826
+            }
+          }
+        },
+        {
+          "order": [
+            "sparse",
+            "means",
+            "halves",
+            "theta",
+            "decimal"
+          ],
+          "sparse": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--sparse",
+              "--timing"
+            ],
+            "compute_ms": 5.948,
+            "process_ms": 42.0868,
+            "peak_MiB": 8.2109375,
+            "commit_MiB": 130.7421875,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 12,
+              "evaluations": 13,
+              "terms": 322,
+              "last_terms": 91,
+              "sparse": true,
+              "levels": 0,
+              "last_depth": 0,
+              "duplication": 0,
+              "series": 0.0054728,
+              "newton": 4.69E-05,
+              "factors": 0.0003664,
+              "product": 7.8E-06,
+              "total": 0.005948
+            }
+          },
+          "means": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 1.5681,
+            "process_ms": 36.2582,
+            "peak_MiB": 7.9921875,
+            "commit_MiB": 130.66796875,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 13,
+              "means": 0.0013732,
+              "multiply": 0.0004587,
+              "roots": 0.0006413,
+              "divide": 0.0001219,
+              "product": 5.8E-05,
+              "total": 0.0015681
+            }
+          },
+          "halves": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 3.9709999999999996,
+            "process_ms": 37.4108,
+            "peak_MiB": 11.140625,
+            "commit_MiB": 150.51953125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": false,
+              "K": 713,
+              "P": 33440,
+              "tree": 0.0005393,
+              "root": 0.0002715,
+              "ratio": 0.0001618,
+              "product": 2.2E-06,
+              "total": 0.003971
+            }
+          },
+          "theta": {
+            "digits": "856672279661",
+            "args": [
+              "10000",
+              "--timing"
+            ],
+            "compute_ms": 3.9639,
+            "process_ms": 38.4216,
+            "peak_MiB": 8.16796875,
+            "commit_MiB": 130.72265625,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 10000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 33440,
+              "steps": 14,
+              "evaluations": 15,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 122,
+              "last_depth": 14,
+              "duplication": 0.0031586,
+              "series": 0,
+              "newton": 0.0001398,
+              "factors": 0.0006048,
+              "product": 1.24E-05,
+              "total": 0.0039639
+            }
+          },
+          "decimal": {
+            "digits": "856672279661",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 1.0,
+            "compute_ms": 1.0,
+            "inside_wall_ms": 31.0,
+            "process_ms": 644.4468,
+            "peak_MiB": 37.328125,
+            "commit_MiB": 29.33984375,
+            "spot_check_to": 10000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        }
+      ],
+      "summary": {
+        "theta": {
+          "samples": 3,
+          "median_compute_ms": 3.2826,
+          "median_process_ms": 40.2519,
+          "median_peak_MiB": 8.16796875,
+          "max_peak_MiB": 8.18359375,
+          "median_commit_MiB": 130.72265625,
+          "max_commit_MiB": 130.7421875
+        },
+        "decimal": {
+          "samples": 3,
+          "median_compute_ms": 1.0,
+          "median_process_ms": 644.4468,
+          "median_peak_MiB": 37.0703125,
+          "max_peak_MiB": 37.328125,
+          "median_commit_MiB": 28.953125,
+          "max_commit_MiB": 29.33984375,
+          "median_inside_wall_ms": 27.0,
+          "median_pi_ms": 1.0
+        },
+        "sparse": {
+          "samples": 3,
+          "median_compute_ms": 6.6946,
+          "median_process_ms": 42.0968,
+          "median_peak_MiB": 8.203125,
+          "max_peak_MiB": 8.2109375,
+          "median_commit_MiB": 130.734375,
+          "max_commit_MiB": 130.7421875
+        },
+        "means": {
+          "samples": 3,
+          "median_compute_ms": 1.5681,
+          "median_process_ms": 38.28,
+          "median_peak_MiB": 7.984375,
+          "max_peak_MiB": 7.9921875,
+          "median_commit_MiB": 130.66015625,
+          "max_commit_MiB": 130.66796875
+        },
+        "halves": {
+          "samples": 3,
+          "median_compute_ms": 3.9713,
+          "median_process_ms": 40.9805,
+          "median_peak_MiB": 11.0234375,
+          "max_peak_MiB": 11.140625,
+          "median_commit_MiB": 150.51953125,
+          "max_commit_MiB": 151.34375
+        }
+      }
+    },
+    {
+      "N": 100000,
+      "digits": "641260024379",
+      "trials": [
+        {
+          "order": [
+            "theta",
+            "decimal",
+            "sparse",
+            "means",
+            "halves"
+          ],
+          "theta": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--timing"
+            ],
+            "compute_ms": 58.2226,
+            "process_ms": 94.0538,
+            "peak_MiB": 9.203125,
+            "commit_MiB": 132.12890625,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 17,
+              "evaluations": 18,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 171,
+              "last_depth": 17,
+              "duplication": 0.0538318,
+              "series": 0,
+              "newton": 0.001325,
+              "factors": 0.0028486,
+              "product": 1.94E-05,
+              "total": 0.0582226
+            }
+          },
+          "decimal": {
+            "digits": "641260024379",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3.0,
+            "compute_ms": 3.0,
+            "inside_wall_ms": 37.0,
+            "process_ms": 642.1956,
+            "peak_MiB": 37.11328125,
+            "commit_MiB": 28.828125,
+            "spot_check_to": 100000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "sparse": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--sparse",
+              "--timing"
+            ],
+            "compute_ms": 276.5646,
+            "process_ms": 310.617,
+            "peak_MiB": 9.53125,
+            "commit_MiB": 132.40625,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 15,
+              "evaluations": 16,
+              "terms": 992,
+              "last_terms": 288,
+              "sparse": true,
+              "levels": 0,
+              "last_depth": 0,
+              "duplication": 0,
+              "series": 0.271597,
+              "newton": 0.0007538,
+              "factors": 0.0038514,
+              "product": 2.88E-05,
+              "total": 0.2765646
+            }
+          },
+          "means": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 34.3752,
+            "process_ms": 71.6138,
+            "peak_MiB": 9.171875,
+            "commit_MiB": 131.6875,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 16,
+              "means": 0.0317522,
+              "multiply": 0.0067375,
+              "roots": 0.0243308,
+              "divide": 0.0018386,
+              "product": 0.000741,
+              "total": 0.0343752
+            }
+          },
+          "halves": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 7.953500000000001,
+            "process_ms": 43.228,
+            "peak_MiB": 14.16015625,
+            "commit_MiB": 155.44921875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": false,
+              "K": 7072,
+              "P": 332320,
+              "tree": 0.0039834,
+              "root": 0.0026228,
+              "ratio": 0.0012791,
+              "product": 1.1E-05,
+              "total": 0.0079535
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "sparse",
+            "means",
+            "halves",
+            "theta"
+          ],
+          "decimal": {
+            "digits": "641260024379",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 4.0,
+            "compute_ms": 4.0,
+            "inside_wall_ms": 43.0,
+            "process_ms": 657.4432,
+            "peak_MiB": 37.1015625,
+            "commit_MiB": 28.91796875,
+            "spot_check_to": 100000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "sparse": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--sparse",
+              "--timing"
+            ],
+            "compute_ms": 272.4886,
+            "process_ms": 305.373,
+            "peak_MiB": 9.54296875,
+            "commit_MiB": 132.44140625,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 15,
+              "evaluations": 16,
+              "terms": 992,
+              "last_terms": 288,
+              "sparse": true,
+              "levels": 0,
+              "last_depth": 0,
+              "duplication": 0,
+              "series": 0.267444,
+              "newton": 0.0008199,
+              "factors": 0.0038636,
+              "product": 2.59E-05,
+              "total": 0.2724886
+            }
+          },
+          "means": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 26.5741,
+            "process_ms": 58.2932,
+            "peak_MiB": 9.2421875,
+            "commit_MiB": 131.828125,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 16,
+              "means": 0.0246733,
+              "multiply": 0.0054019,
+              "roots": 0.0187932,
+              "divide": 0.0013199,
+              "product": 0.0005543,
+              "total": 0.0265741
+            }
+          },
+          "halves": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 8.1464,
+            "process_ms": 40.7094,
+            "peak_MiB": 14.3671875,
+            "commit_MiB": 155.30078125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": false,
+              "K": 7072,
+              "P": 332320,
+              "tree": 0.0038009,
+              "root": 0.0023471,
+              "ratio": 0.0013951,
+              "product": 1.1E-05,
+              "total": 0.0081464
+            }
+          },
+          "theta": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--timing"
+            ],
+            "compute_ms": 59.5773,
+            "process_ms": 92.546,
+            "peak_MiB": 9.31640625,
+            "commit_MiB": 132.1796875,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 17,
+              "evaluations": 18,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 171,
+              "last_depth": 17,
+              "duplication": 0.0541799,
+              "series": 0,
+              "newton": 0.0012296,
+              "factors": 0.0038576,
+              "product": 2.59E-05,
+              "total": 0.0595773
+            }
+          }
+        },
+        {
+          "order": [
+            "sparse",
+            "means",
+            "halves",
+            "theta",
+            "decimal"
+          ],
+          "sparse": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--sparse",
+              "--timing"
+            ],
+            "compute_ms": 302.0788,
+            "process_ms": 340.7398,
+            "peak_MiB": 9.48046875,
+            "commit_MiB": 132.50390625,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 15,
+              "evaluations": 16,
+              "terms": 992,
+              "last_terms": 288,
+              "sparse": true,
+              "levels": 0,
+              "last_depth": 0,
+              "duplication": 0,
+              "series": 0.2968066,
+              "newton": 0.0011374,
+              "factors": 0.0037585,
+              "product": 2.82E-05,
+              "total": 0.3020788
+            }
+          },
+          "means": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 37.3123,
+            "process_ms": 77.4612,
+            "peak_MiB": 9.21484375,
+            "commit_MiB": 131.6953125,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 16,
+              "means": 0.0346084,
+              "multiply": 0.0071273,
+              "roots": 0.0267665,
+              "divide": 0.0018646,
+              "product": 0.0007955,
+              "total": 0.0373123
+            }
+          },
+          "halves": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 8.7399,
+            "process_ms": 46.2686,
+            "peak_MiB": 14.3515625,
+            "commit_MiB": 155.55078125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": false,
+              "K": 7072,
+              "P": 332320,
+              "tree": 0.004215,
+              "root": 0.0024087,
+              "ratio": 0.0013711,
+              "product": 1.68E-05,
+              "total": 0.0087399
+            }
+          },
+          "theta": {
+            "digits": "641260024379",
+            "args": [
+              "100000",
+              "--timing"
+            ],
+            "compute_ms": 72.8356,
+            "process_ms": 109.7045,
+            "peak_MiB": 9.29296875,
+            "commit_MiB": 132.18359375,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 100000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 332320,
+              "steps": 17,
+              "evaluations": 18,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 171,
+              "last_depth": 17,
+              "duplication": 0.0668527,
+              "series": 0,
+              "newton": 0.0015403,
+              "factors": 0.0041356,
+              "product": 2.73E-05,
+              "total": 0.0728356
+            }
+          },
+          "decimal": {
+            "digits": "641260024379",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3.0,
+            "compute_ms": 3.0,
+            "inside_wall_ms": 42.0,
+            "process_ms": 655.8083,
+            "peak_MiB": 37.08203125,
+            "commit_MiB": 28.8671875,
+            "spot_check_to": 100000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        }
+      ],
+      "summary": {
+        "theta": {
+          "samples": 3,
+          "median_compute_ms": 59.5773,
+          "median_process_ms": 94.0538,
+          "median_peak_MiB": 9.29296875,
+          "max_peak_MiB": 9.31640625,
+          "median_commit_MiB": 132.1796875,
+          "max_commit_MiB": 132.18359375
+        },
+        "decimal": {
+          "samples": 3,
+          "median_compute_ms": 3.0,
+          "median_process_ms": 655.8083,
+          "median_peak_MiB": 37.1015625,
+          "max_peak_MiB": 37.11328125,
+          "median_commit_MiB": 28.8671875,
+          "max_commit_MiB": 28.91796875,
+          "median_inside_wall_ms": 42.0,
+          "median_pi_ms": 3.0
+        },
+        "sparse": {
+          "samples": 3,
+          "median_compute_ms": 276.5646,
+          "median_process_ms": 310.617,
+          "median_peak_MiB": 9.53125,
+          "max_peak_MiB": 9.54296875,
+          "median_commit_MiB": 132.44140625,
+          "max_commit_MiB": 132.50390625
+        },
+        "means": {
+          "samples": 3,
+          "median_compute_ms": 34.3752,
+          "median_process_ms": 71.6138,
+          "median_peak_MiB": 9.21484375,
+          "max_peak_MiB": 9.2421875,
+          "median_commit_MiB": 131.6953125,
+          "max_commit_MiB": 131.828125
+        },
+        "halves": {
+          "samples": 3,
+          "median_compute_ms": 8.1464,
+          "median_process_ms": 43.228,
+          "median_peak_MiB": 14.3515625,
+          "max_peak_MiB": 14.3671875,
+          "median_commit_MiB": 155.44921875,
+          "max_commit_MiB": 155.55078125
+        }
+      }
+    },
+    {
+      "N": 1000000,
+      "digits": "130927562832",
+      "trials": [
+        {
+          "order": [
+            "theta",
+            "decimal",
+            "means",
+            "halves"
+          ],
+          "theta": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--timing"
+            ],
+            "compute_ms": 796.3863,
+            "process_ms": 836.2607,
+            "peak_MiB": 22.3828125,
+            "commit_MiB": 145.41015625,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 1000000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 3322144,
+              "steps": 20,
+              "evaluations": 21,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 229,
+              "last_depth": 20,
+              "duplication": 0.7502942,
+              "series": 0,
+              "newton": 0.0162065,
+              "factors": 0.028418,
+              "product": 0.0001076,
+              "total": 0.7963863
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 25.0,
+            "compute_ms": 29.0,
+            "inside_wall_ms": 90.0,
+            "process_ms": 689.3634,
+            "peak_MiB": 67.74609375,
+            "commit_MiB": 58.0234375,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "means": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 379.59860000000003,
+            "process_ms": 417.4573,
+            "peak_MiB": 17.99609375,
+            "commit_MiB": 141.25390625,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 1000000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 3322144,
+              "steps": 19,
+              "means": 0.3586292,
+              "multiply": 0.0808898,
+              "roots": 0.2688994,
+              "divide": 0.0153246,
+              "product": 0.0055311,
+              "total": 0.3795986
+            }
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 29.406000000000002,
+            "process_ms": 65.9583,
+            "peak_MiB": 42.22265625,
+            "commit_MiB": 182.39453125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0180909,
+              "root": 0.0215723,
+              "ratio": 0.0082643,
+              "product": 0.0001169,
+              "total": 0.029406
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "means",
+            "halves",
+            "theta"
+          ],
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 23.0,
+            "compute_ms": 26.0,
+            "inside_wall_ms": 76.0,
+            "process_ms": 644.4498,
+            "peak_MiB": 67.78125,
+            "commit_MiB": 58,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "means": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 340.3202,
+            "process_ms": 376.2767,
+            "peak_MiB": 17.91796875,
+            "commit_MiB": 141.28125,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 1000000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 3322144,
+              "steps": 19,
+              "means": 0.3171225,
+              "multiply": 0.0700054,
+              "roots": 0.2389419,
+              "divide": 0.0164538,
+              "product": 0.0065529,
+              "total": 0.3403202
+            }
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 33.4634,
+            "process_ms": 70.9031,
+            "peak_MiB": 40.09765625,
+            "commit_MiB": 180.3671875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0213146,
+              "root": 0.0183356,
+              "ratio": 0.0087947,
+              "product": 0.0001214,
+              "total": 0.0334634
+            }
+          },
+          "theta": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--timing"
+            ],
+            "compute_ms": 828.2479000000001,
+            "process_ms": 860.2495,
+            "peak_MiB": 22.02734375,
+            "commit_MiB": 145.55078125,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 1000000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 3322144,
+              "steps": 20,
+              "evaluations": 21,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 229,
+              "last_depth": 20,
+              "duplication": 0.7816718,
+              "series": 0,
+              "newton": 0.0156209,
+              "factors": 0.0296036,
+              "product": 0.0001235,
+              "total": 0.8282479
+            }
+          }
+        },
+        {
+          "order": [
+            "means",
+            "halves",
+            "theta",
+            "decimal"
+          ],
+          "means": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=1",
+              "--timing"
+            ],
+            "compute_ms": 319.4886,
+            "process_ms": 356.0148,
+            "peak_MiB": 17.9296875,
+            "commit_MiB": 141.24609375,
+            "stats": {
+              "engine": "squared-means",
+              "certified": true,
+              "N": 1000000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 3322144,
+              "steps": 19,
+              "means": 0.2998609,
+              "multiply": 0.0673924,
+              "roots": 0.2246954,
+              "divide": 0.0142114,
+              "product": 0.0052927,
+              "total": 0.3194886
+            }
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 29.6909,
+            "process_ms": 66.3366,
+            "peak_MiB": 41.25,
+            "commit_MiB": 181.484375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0196642,
+              "root": 0.0186042,
+              "ratio": 0.0071206,
+              "product": 0.0001023,
+              "total": 0.0296909
+            }
+          },
+          "theta": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--timing"
+            ],
+            "compute_ms": 742.0251,
+            "process_ms": 775.8441,
+            "peak_MiB": 22.03515625,
+            "commit_MiB": 145.34375,
+            "stats": {
+              "engine": "theta-root",
+              "certified": true,
+              "N": 1000000,
+              "threads": 1,
+              "guard": 96,
+              "passes": 1,
+              "P": 3322144,
+              "steps": 20,
+              "evaluations": 21,
+              "terms": 0,
+              "last_terms": 0,
+              "sparse": false,
+              "levels": 229,
+              "last_depth": 20,
+              "duplication": 0.6959278,
+              "series": 0,
+              "newton": 0.0129693,
+              "factors": 0.0316915,
+              "product": 0.0001674,
+              "total": 0.7420251
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 24.0,
+            "compute_ms": 28.0,
+            "inside_wall_ms": 77.0,
+            "process_ms": 663.6343,
+            "peak_MiB": 67.70703125,
+            "commit_MiB": 58.0234375,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        }
+      ],
+      "summary": {
+        "theta": {
+          "samples": 3,
+          "median_compute_ms": 796.3863,
+          "median_process_ms": 836.2607,
+          "median_peak_MiB": 22.03515625,
+          "max_peak_MiB": 22.3828125,
+          "median_commit_MiB": 145.41015625,
+          "max_commit_MiB": 145.55078125
+        },
+        "decimal": {
+          "samples": 3,
+          "median_compute_ms": 28.0,
+          "median_process_ms": 663.6343,
+          "median_peak_MiB": 67.74609375,
+          "max_peak_MiB": 67.78125,
+          "median_commit_MiB": 58.0234375,
+          "max_commit_MiB": 58.0234375,
+          "median_inside_wall_ms": 77.0,
+          "median_pi_ms": 24.0
+        },
+        "means": {
+          "samples": 3,
+          "median_compute_ms": 340.3202,
+          "median_process_ms": 376.2767,
+          "median_peak_MiB": 17.9296875,
+          "max_peak_MiB": 17.99609375,
+          "median_commit_MiB": 141.25390625,
+          "max_commit_MiB": 141.28125
+        },
+        "halves": {
+          "samples": 3,
+          "median_compute_ms": 29.6909,
+          "median_process_ms": 66.3366,
+          "median_peak_MiB": 41.25,
+          "max_peak_MiB": 42.22265625,
+          "median_commit_MiB": 181.484375,
+          "max_commit_MiB": 182.39453125
+        }
+      }
+    }
+  ]
+}

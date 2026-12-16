@@ -1,0 +1,82 @@
+{
+  "atoms_native_100m_2026-12-14.json": {
+    "original": "774d75f656a6c449a325d5e18b8df2aeac5f49914101b951b8a4bb8689dfd985",
+    "portable": "5afee8297b8505eee848974e86579e41adb3718ad46cd0870057a78670d84195"
+  },
+  "band_2026-12-14.json": {
+    "original": "d6e4389b3ab44f98d906e21968b53f9457818efe048801df67597069b47a2019",
+    "portable": "58e127f72b5001b48ee1dab97e53de6cecbaedcd00af944b0c5bf2df92d9c53a"
+  },
+  "cyclotomic_2026-12-14.json": {
+    "original": "bed7d2ee62986d1a39125ef679276777616306d143d49679226315c886511f28",
+    "portable": "30bcd9502f9bec1116f22e09e3b48d88bba94cb64124a19f825884b8f7b8e9b7"
+  },
+  "gpu_2026-12-14.json": {
+    "original": "54300b4399f3654c4c2890fef3b2d8a71c6af3e7eb3114cc061cdad3a2fcb4bb",
+    "portable": "e263ed5b530f3d7379a2074e1ee5cb3ee9aafce152fd2947909175395eede3b4"
+  },
+  "gpu_holdout_2026-12-14.json": {
+    "original": "970fbe95e13c89e459f598334fda475c143d5f027b9df9f009e3f44819929cf5",
+    "portable": "848a2c555048fb9b00ee711922fe30be9503bf16684aa5ee9b5522c92f2b18e7"
+  },
+  "halves_2026-12-14.json": {
+    "original": "c4a114c843d4786b5ce5a9ee196a3333da4790e826a1b9a3eae38400b49faead",
+    "portable": "878c1135902d64be82ea3fe377a423f33307d8cceb448f8a1ac0d767d400397f"
+  },
+  "remaining_extractors_2026-10-25.json": {
+    "original": "db48f8a3fc904868afbe9a2f3eb2532867c39feb8ef2b2f8a63045f7fa9eb4d0",
+    "portable": "a110e8b25be56d0381e1287993ddfe226ae0006c9d6ff426edfb54b87ffd02be"
+  },
+  "remaining_extractors_java_warm_2026-10-25.json": {
+    "original": "b932db2f7bd1b38325b85aa732b7fd64e4bcc47f1b75681707d2fc681c13fd23",
+    "portable": "d0874371b11ff4ba420b232f94913eeb9177c39461e52159f99495960a695209"
+  },
+  "remaining_extractors_million_2026-10-25.json": {
+    "original": "90538669c90c7a4f84024cd4b340669def3f0802a8c212d668bbe79ce0c1c328",
+    "portable": "4ffab37c0db46052e5f4f7f1bae2a91eb5e3cc70906a3f42baaec845d7290664"
+  },
+  "remaining_extractors_small_2026-10-25.json": {
+    "original": "592db3a38f173802a52fd19ae75d617607ddfc1d23ccb0745b8d471e68c35af1",
+    "portable": "7de3ddba53150a3b2ccb57735ed01bcb80401aeb383ea5a6b306acd4e6088011"
+  },
+  "series_free_2026-12-14.json": {
+    "original": "8bbbf026445f85db20540c42926c0e9d283dc1275bf3d08b33dff031c0d971d4",
+    "portable": "16c2fdf7edb6a1b604583e07d1c757a6e4247aacb10f8c0ef202d1f6bfd8e427"
+  },
+  "speed_extraction_2026-12-14.json": {
+    "original": "971e5cec975cf2941cdbd25ad72a80d9e4e69fd926d3b05e4cf25cf101c1b602",
+    "portable": "fc041f56e38a723257a704e5f6504b92151a4c99af23d4d99c521ac0739eed12"
+  },
+  "squares_2026-12-14.json": {
+    "original": "1bec701f0b86588b3a973e308217c571e8ac0a21759a9885deb7398e6aaf0fb0",
+    "portable": "2e98f8d9743e8a591984c33d2a979a6faec3e9d203c9697490a23a2664e0c606"
+  },
+  "theta_root_2026-12-14.json": {
+    "original": "ecc871ddc13ff22733d0fe881abaf60c626213983f66ff5a31e6f0243e2fec7a",
+    "portable": "90e241547c70120958a3083dbdf47669c00319b68d1692ade1eb60e14cd4e2ba"
+  },
+  "trace_extraction_2026-12-14.json": {
+    "original": "8c465f3724e5dc788ae977f0d7226abcf62f790cfef8f8bd8642738ee583a561",
+    "portable": "41b946cdb1afdf3fe6a87bb710b6a29fa2769e39b230f6ff1e25cf85ba4aa034"
+  },
+  "weighted_external_2026-10-25.json": {
+    "original": "1e818d516aa8de36992f8082ca3c50ed21558bf83710c88a48264c33d5907a64",
+    "portable": "c4fc49ee10a33ad6879a5892d525de6b3e36ee18d30d5e2bacbf324070aa1d81"
+  },
+  "weighted_pidec_original_2026-10-25.json": {
+    "original": "33d2b36d4e99c84747eaa638483908ca2b9b516ae90daf23028877de71dca3a1",
+    "portable": "605b63c34b479e2801be7dd31e2afd90d25748b5b2606a7884f0a8901763dc2a"
+  },
+  "weighted_pidec_original_million_2026-10-25.json": {
+    "original": "9d29f02ab101d5196aa9e7996bd4715a158d0c8f288a41f533ae0d6b5bf1e5f1",
+    "portable": "df9fa4d672d03205c9bc756bed33a56ebadc477b3a5a6333cca8a0c3e33f94a4"
+  },
+  "window_race_2026-12-14.json": {
+    "original": "5ec012341542d5a8c6e15d8ee4dbbe2e811a7b81455112ed9e89b17d12670439",
+    "portable": "8eaae242377ae51cf35e0918ddb5cd4746436620a0ae7c0ad75e5c8df66fd70d"
+  },
+  "windows_native_2026-12-14.json": {
+    "original": "6283c6593883d5d153b1c62fc9968a47d26444c86934b59d36d38e1bb298ca32",
+    "portable": "19d8555f3703199191f911eead1c2f800ecba67dc73584459abf657a043e3c6c"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "omp_num_threads": "1",
+  "row_limit": 0,
+  "protocol": "One fresh process each per position, 16 threads requested, empty working directories, no cache flush. Exact decimal match at one-based N against y-cruncher RAM Chudnovsky through N+11 with optional verification, hex and digit-file output disabled. Compute includes decimal conversion. Peak Windows working set and peak private commit in MiB. No prepared data.",
+  "files": {
+    "candidate": "./extract_atoms.exe",
+    "decimal": "tmp/ycruncher/y-cruncher v0.8.7.9547b/Binaries/19-ZN2 ~ Kagari.exe",
+    "harness": ".\\validation\\compare_cold.ps1",
+    "decimal_extract_three_term.cpp": "decimal_extract_three_term.cpp",
+    "decimal_extract_euler5.hpp": "decimal_extract_euler5.hpp",
+    "decimal_extract_fused_core.hpp": "decimal_extract_fused_core.hpp",
+    "decimal_extract_radix.hpp": "decimal_extract_radix.hpp",
+    "decimal_extract_workers.hpp": "decimal_extract_workers.hpp",
+    "decimal_extract_direct_words.hpp": "decimal_extract_direct_words.hpp",
+    "atoms_harness": "validation/compare_atoms.ps1",
+    "decimal_extract_atoms.cpp": "decimal_extract_atoms.cpp",
+    "decimal_atom_groups.hpp": "decimal_atom_groups.hpp",
+    "decimal_atom_corrections.hpp": "decimal_atom_corrections.hpp",
+    "decimal_atom_factorial.hpp": "decimal_atom_factorial.hpp"
+  },
+  "sha256": {
+    "candidate": "F069BF5184FB39A697BA4BEEE45F2A63C596B9FA76CEC26EBE41F1FE31BC2D9C",
+    "decimal": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "harness": "FE070FCB8B1190D737DD38C32098840EAF2B963AEC19F6966DDD3875D8AE1676",
+    "decimal_extract_three_term.cpp": "8ADC68C26D44D815C14E10AF1E7E5042D71D1432EB862B216919DBA092B07027",
+    "decimal_extract_euler5.hpp": "6C885EBF20F57A209D99CBA28CC58AC86EF7FB15B82AFBC04C1256B8D85A0C1A",
+    "decimal_extract_fused_core.hpp": "B77CE0A563B6ABDE3C9988C256271F657CC712C13F44DBAD0D05612B533FFE1B",
+    "decimal_extract_radix.hpp": "D561E187B9895ADBA6B22C6622D6CB3D9BD271AB5B5DBA7A39AF724D27020F1B",
+    "decimal_extract_workers.hpp": "AD18BBF279B1BD27853F992D5079427C5C718BEA4DB730DF87991A8F0179AA0F",
+    "decimal_extract_direct_words.hpp": "65ED789F7E6A0BF308E8736583266686C0117033A24421BF4192F479F5786E47",
+    "atoms_harness": "F70A835C0DA994D20D3495482EFEBFF5ACF12A5CF70EE7DD2CC494D6530E5FAE",
+    "decimal_extract_atoms.cpp": "CC337490862337B28F7EE2D5FE8FFC2A2E6669C41F24DFA6D85FA971F42E9C49",
+    "decimal_atom_groups.hpp": "5CAB8A01C1CF3A548C5F563BB06FEA182D5AED596A920D94EB9C72DE3CEF5FC7",
+    "decimal_atom_corrections.hpp": "9BB72463EE51EA2028B3AFC2B2EAC1AE4FEB5A8A1EC4EFBBFF3A7E43289E33BF",
+    "decimal_atom_factorial.hpp": "3C17B92E356F350361A4C1E8D6036CFD67FBE1555AFA105FAABB491A5A327ABE"
+  },
+  "runs": [
+    {
+      "N": 100000000,
+      "direct": {
+        "digits": "221505880957",
+        "args": [
+          "100000000",
+          "--threads=16",
+          "--row-limit=0",
+          "--timing"
+        ],
+        "compute_ms": 279713.21440000006,
+        "process_ms": 279806.217,
+        "peak_MiB": 2416.734375,
+        "commit_MiB": 3007.34765625,
+        "stats": {
+          "engine": "prime-atoms",
+          "certified": true,
+          "N": 100000000,
+          "total": 279.7132144,
+          "passes": 1,
+          "guard": 96,
+          "threads": 16,
+          "length": 1562500,
+          "primes": 9401004,
+          "sieve": 0.801306,
+          "words": 0.4466136,
+          "core": 278.4619151,
+          "row_limit": 0,
+          "families": [
+            {
+              "series": "5",
+              "start": 1,
+              "stride": 2,
+              "blocks": 14,
+              "rows": 5,
+              "first": 868057,
+              "terminal": 10540,
+              "transitions": 6192,
+              "euler": 84.5402462,
+              "atoms": 17.5233278,
+              "finish": 0.932636
+            },
+            {
+              "series": "41",
+              "start": 1,
+              "stride": 4,
+              "blocks": 5,
+              "rows": 27,
+              "first": 1488096,
+              "terminal": 10862,
+              "transitions": 661,
+              "euler": 273.139675,
+              "atoms": 4.5172886,
+              "finish": 0.7899615
+            },
+            {
+              "series": "41",
+              "start": 1,
+              "stride": 2,
+              "blocks": 5,
+              "rows": 27,
+              "first": 1488096,
+              "terminal": 10862,
+              "transitions": 161,
+              "euler": 252.748432,
+              "atoms": 5.2114921,
+              "finish": 0.998925
+            },
+            {
+              "series": "41",
+              "start": 3,
+              "stride": 4,
+              "blocks": 5,
+              "rows": 27,
+              "first": 1488096,
+              "terminal": 10862,
+              "transitions": 661,
+              "euler": 260.0311078,
+              "atoms": 6.0364609,
+              "finish": 1.054514
+            },
+            {
+              "series": "99",
+              "start": 1,
+              "stride": 4,
+              "blocks": 1,
+              "rows": 28,
+              "first": 1446760,
+              "terminal": 10685,
+              "transitions": 0,
+              "euler": 113.8093376,
+              "atoms": 0.9577129,
+              "finish": 0.2133866
+            },
+            {
+              "series": "99",
+              "start": 1,
+              "stride": 2,
+              "blocks": 1,
+              "rows": 28,
+              "first": 1446760,
+              "terminal": 10685,
+              "transitions": 0,
+              "euler": 107.3430003,
+              "atoms": 1.0698283,
+              "finish": 0.235985
+            },
+            {
+              "series": "99",
+              "start": 3,
+              "stride": 4,
+              "blocks": 1,
+              "rows": 28,
+              "first": 1446760,
+              "terminal": 10685,
+              "transitions": 0,
+              "euler": 113.1343108,
+              "atoms": 0.9059763,
+              "finish": 0.2015037
+            }
+          ]
+        }
+      },
+      "decimal": {
+        "digits": "221505880957",
+        "args": [
+          "pause:-2",
+          "priority:0",
+          "PII:-1",
+          "status:none",
+          "custom",
+          "pi",
+          "-dec:100000011",
+          "-hex:0",
+          "-od:0",
+          "-compress:0",
+          "-verify:0",
+          "-mode:ram",
+          "-TD:16"
+        ],
+        "pi_ms": 3373.0,
+        "compute_ms": 3645.0,
+        "inside_wall_ms": 3847.0,
+        "process_ms": 4524.1265,
+        "peak_MiB": 513.0546875,
+        "commit_MiB": 503.6640625,
+        "spot_check_to": 100000000,
+        "program": "y-cruncher v0.8.7 Build 9547-icx",
+        "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+      }
+    }
+  ]
+}

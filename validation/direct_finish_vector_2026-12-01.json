@@ -1,0 +1,548 @@
+{
+ "date": "2026-12-01",
+ "machine": {
+  "platform": "Windows-10-10.0.26300-SP0",
+  "logical_cpus": 16,
+  "cpu": "AMD Ryzen 7 5700, 8 cores, 16 threads, 31.8 GB"
+ },
+ "protocol": "interleaved runs; wall time reported by each program; minimum and median over repeats",
+ "note": "The GMP Chudnovsky reference is a plain binary splitting written for this test; it has no prime-factor sharing. In the GMP runs threads act at the task level and multiplications stay single-threaded. The FLINT reference is the library's own arb_const_pi and its time excludes cutting out the window. None of these is y-cruncher.",
+ "validation": {
+  "binaries": [
+   "./extract_weighted_machin_direct.exe",
+   "./extract_weighted_machin_direct_flint.exe"
+  ],
+  "independent_digit_checks": 1000,
+  "mismatches": [],
+  "selftest_pass": true
+ },
+ "timings": [
+  {
+   "position": 1000000,
+   "configuration": "chudnovsky, 1 thread",
+   "window": "130927562832",
+   "runs": [
+    0.303,
+    0.2993,
+    0.3019,
+    0.2995,
+    0.2987
+   ],
+   "min": 0.2987,
+   "median": 0.2995
+  },
+  {
+   "position": 1000000,
+   "configuration": "direct, 1 thread",
+   "window": "130927562832",
+   "runs": [
+    0.3964257,
+    0.3976619,
+    0.3971834,
+    0.3960078,
+    0.3969965
+   ],
+   "min": 0.3960078,
+   "median": 0.3969965
+  },
+  {
+   "position": 1000000,
+   "configuration": "original engine path (--legacy), 1 thread",
+   "window": "130927562832",
+   "runs": [
+    0.6930581,
+    0.687478,
+    0.6897217,
+    0.6933264,
+    0.6893423
+   ],
+   "min": 0.687478,
+   "median": 0.6897217
+  },
+  {
+   "position": 1000000,
+   "configuration": "chudnovsky, 16 tasks",
+   "window": "130927562832",
+   "runs": [
+    0.1042,
+    0.1029,
+    0.1043,
+    0.1062,
+    0.1056
+   ],
+   "min": 0.1029,
+   "median": 0.1043
+  },
+  {
+   "position": 1000000,
+   "configuration": "direct, 16 threads, 8 pieces",
+   "window": "130927562832",
+   "runs": [
+    0.0839629,
+    0.0826085,
+    0.0844886,
+    0.0856945,
+    0.0820587
+   ],
+   "min": 0.0820587,
+   "median": 0.0839629
+  },
+  {
+   "position": 1000000,
+   "configuration": "direct, 16 threads, 16 pieces",
+   "window": "130927562832",
+   "runs": [
+    0.1016732,
+    0.0992155,
+    0.1019303,
+    0.1025223,
+    0.1014137
+   ],
+   "min": 0.0992155,
+   "median": 0.1016732
+  },
+  {
+   "position": 1000000,
+   "configuration": "flint pi (arb_const_pi), 1 thread",
+   "window": "130927562832",
+   "runs": [
+    0.1667,
+    0.1646,
+    0.1651,
+    0.1657,
+    0.1629
+   ],
+   "min": 0.1629,
+   "median": 0.1651
+  },
+  {
+   "position": 1000000,
+   "configuration": "direct on flint, 1 thread",
+   "window": "130927562832",
+   "runs": [
+    0.2982149,
+    0.2966401,
+    0.2982835,
+    0.2988307,
+    0.3413918
+   ],
+   "min": 0.2966401,
+   "median": 0.2982835
+  },
+  {
+   "position": 1000000,
+   "configuration": "flint pi (arb_const_pi), 16 threads",
+   "window": "130927562832",
+   "runs": [
+    0.0543,
+    0.0584,
+    0.0649,
+    0.0552,
+    0.0563
+   ],
+   "min": 0.0543,
+   "median": 0.0563
+  },
+  {
+   "position": 1000000,
+   "configuration": "direct on flint, 16 threads, 1 piece",
+   "window": "130927562832",
+   "runs": [
+    0.0725189,
+    0.0732289,
+    0.0751389,
+    0.0750053,
+    0.0888312
+   ],
+   "min": 0.0725189,
+   "median": 0.0750053
+  },
+  {
+   "position": 1000000,
+   "configuration": "direct on flint, 16 threads, 8 pieces",
+   "window": "130927562832",
+   "runs": [
+    0.0649075,
+    0.0655371,
+    0.0652338,
+    0.0659783,
+    0.0700101
+   ],
+   "min": 0.0649075,
+   "median": 0.0655371
+  },
+  {
+   "position": 10000000,
+   "configuration": "chudnovsky, 1 thread",
+   "window": "725915133612",
+   "runs": [
+    5.2506,
+    5.2401,
+    5.2597,
+    5.2699,
+    5.1807
+   ],
+   "min": 5.1807,
+   "median": 5.2506
+  },
+  {
+   "position": 10000000,
+   "configuration": "direct, 1 thread",
+   "window": "725915133612",
+   "runs": [
+    6.1560751,
+    6.1590813,
+    6.1780449,
+    6.2369526,
+    6.2298859
+   ],
+   "min": 6.1560751,
+   "median": 6.1780449
+  },
+  {
+   "position": 10000000,
+   "configuration": "original engine path (--legacy), 1 thread",
+   "window": "725915133612",
+   "runs": [
+    9.9997208,
+    10.0004514,
+    9.9887899,
+    10.0595799,
+    10.0330919
+   ],
+   "min": 9.9887899,
+   "median": 10.0004514
+  },
+  {
+   "position": 10000000,
+   "configuration": "chudnovsky, 16 tasks",
+   "window": "725915133612",
+   "runs": [
+    1.5959,
+    1.6235,
+    1.6401,
+    1.621,
+    1.569
+   ],
+   "min": 1.569,
+   "median": 1.621
+  },
+  {
+   "position": 10000000,
+   "configuration": "direct, 16 threads, 8 pieces",
+   "window": "725915133612",
+   "runs": [
+    1.1568533,
+    1.164657,
+    1.2570195,
+    1.2194452,
+    1.1193474
+   ],
+   "min": 1.1193474,
+   "median": 1.164657
+  },
+  {
+   "position": 10000000,
+   "configuration": "direct, 16 threads, 16 pieces",
+   "window": "725915133612",
+   "runs": [
+    1.184255,
+    1.2842031,
+    1.1806566,
+    1.197028,
+    1.1530664
+   ],
+   "min": 1.1530664,
+   "median": 1.184255
+  },
+  {
+   "position": 10000000,
+   "configuration": "flint pi (arb_const_pi), 1 thread",
+   "window": "725915133612",
+   "runs": [
+    2.2176,
+    2.4126,
+    2.2303,
+    2.2516,
+    2.2152
+   ],
+   "min": 2.2152,
+   "median": 2.2303
+  },
+  {
+   "position": 10000000,
+   "configuration": "direct on flint, 1 thread",
+   "window": "725915133612",
+   "runs": [
+    3.8631744,
+    3.7992706,
+    3.8044286,
+    3.7656801,
+    3.7375465
+   ],
+   "min": 3.7375465,
+   "median": 3.7992706
+  },
+  {
+   "position": 10000000,
+   "configuration": "flint pi (arb_const_pi), 16 threads",
+   "window": "725915133612",
+   "runs": [
+    0.6867,
+    0.558,
+    0.6359,
+    0.6794,
+    0.5928
+   ],
+   "min": 0.558,
+   "median": 0.6359
+  },
+  {
+   "position": 10000000,
+   "configuration": "direct on flint, 16 threads, 1 piece",
+   "window": "725915133612",
+   "runs": [
+    0.8246843,
+    0.797317,
+    0.825163,
+    0.7721677,
+    0.7691599
+   ],
+   "min": 0.7691599,
+   "median": 0.797317
+  },
+  {
+   "position": 10000000,
+   "configuration": "direct on flint, 16 threads, 8 pieces",
+   "window": "725915133612",
+   "runs": [
+    0.7573747,
+    0.761377,
+    0.7657346,
+    0.7396189,
+    0.7375653
+   ],
+   "min": 0.7375653,
+   "median": 0.7573747
+  },
+  {
+   "position": 100000000,
+   "configuration": "chudnovsky, 1 thread",
+   "window": "221505880957",
+   "runs": [
+    87.5028
+   ],
+   "min": 87.5028,
+   "median": 87.5028
+  },
+  {
+   "position": 100000000,
+   "configuration": "direct, 1 thread",
+   "window": "221505880957",
+   "runs": [
+    95.7327541
+   ],
+   "min": 95.7327541,
+   "median": 95.7327541
+  },
+  {
+   "position": 100000000,
+   "configuration": "chudnovsky, 16 tasks",
+   "window": "221505880957",
+   "runs": [
+    25.3077
+   ],
+   "min": 25.3077,
+   "median": 25.3077
+  },
+  {
+   "position": 100000000,
+   "configuration": "direct, 16 threads, 8 pieces",
+   "window": "221505880957",
+   "runs": [
+    19.5772298
+   ],
+   "min": 19.5772298,
+   "median": 19.5772298
+  },
+  {
+   "position": 100000000,
+   "configuration": "direct, 16 threads, 16 pieces",
+   "window": "221505880957",
+   "runs": [
+    20.7838428
+   ],
+   "min": 20.7838428,
+   "median": 20.7838428
+  },
+  {
+   "position": 100000000,
+   "configuration": "flint pi (arb_const_pi), 1 thread",
+   "window": "221505880957",
+   "runs": [
+    33.0748
+   ],
+   "min": 33.0748,
+   "median": 33.0748
+  },
+  {
+   "position": 100000000,
+   "configuration": "direct on flint, 1 thread",
+   "window": "221505880957",
+   "runs": [
+    51.2399897
+   ],
+   "min": 51.2399897,
+   "median": 51.2399897
+  },
+  {
+   "position": 100000000,
+   "configuration": "flint pi (arb_const_pi), 16 threads",
+   "window": "221505880957",
+   "runs": [
+    8.747
+   ],
+   "min": 8.747,
+   "median": 8.747
+  },
+  {
+   "position": 100000000,
+   "configuration": "direct on flint, 16 threads, 1 piece",
+   "window": "221505880957",
+   "runs": [
+    12.1695902
+   ],
+   "min": 12.1695902,
+   "median": 12.1695902
+  },
+  {
+   "position": 100000000,
+   "configuration": "direct on flint, 16 threads, 8 pieces",
+   "window": "221505880957",
+   "runs": [
+    11.9395929
+   ],
+   "min": 11.9395929,
+   "median": 11.9395929
+  }
+ ],
+ "sources": {
+  "decimal_extract_weighted_machin_direct.cpp": "15b555dc27a1972e615b9b23d9b55e2d0884cfe1ac8d21fa5620867b166dc0ba",
+  "validation/baselines/chudnovsky_gmp_reference.cpp": "a904e6881768997bfad63d592db921ae8c9a702c18a9b4fb1c52d25bd8c5649c",
+  "validation/baselines/pi_flint_reference.cpp": "f1e0000ba159fa900c6093a6200afb6916dff4c4a1fe93f11000cfb4e814d8ee",
+  "validation/baselines/arctan_flint_reference.cpp": "f8c52779fd95b8a8ad05ce6531ec98263c6f833159c80b8edaa0556d4074ff0c",
+  "validation/compare_direct_finish.py": "3e15608ee2be5f839eb2bc3e9528380f999ae3a578b108ecae384b021afe5b35"
+ },
+ "source_note": "Hashes are of the files after the timed runs. The only edit to the extractor source after its timed binaries were built is a header comment; the binaries were rebuilt from the hashed source afterwards and their self-tests and the windows at 10^6 and 10^7 rechecked.",
+ "engine_changes": [
+  "word residues of the 5 series through an AVX2 kernel, 32 terms at a time, totals equal to the scalar code",
+  "GMP allocations of at most 1024 bytes from per-thread free lists (also given to the GMP Chudnovsky reference)",
+  "with FLINT and several threads the second series starts when the first has built its blocks"
+ ],
+ "libraries": {
+  "gmp": "6.3.0",
+  "flint": "3.6.0 (MSYS2 mingw-w64-ucrt-x86_64-flint 3.6.0-3)",
+  "compiler": "g++ 16.1.0, -O3 -march=native"
+ },
+ "flint_arctan": {
+  "program": "validation/baselines/arctan_flint_reference.cpp",
+  "note": "seconds; arb_const_pi and arb_atan_frac_bsplit(1/239) at 3.32 N bits, arb_atan_frac_bsplit(1/5) at N bits; run after the main benchmark",
+  "runs": [
+   {
+    "digits": 1000000,
+    "threads": 1,
+    "pi_full": 0.1757,
+    "atan_239_full": 0.1557,
+    "atan_5_at_N_bits": 0.1096
+   },
+   {
+    "digits": 1000000,
+    "threads": 1,
+    "pi_full": 0.1774,
+    "atan_239_full": 0.1554,
+    "atan_5_at_N_bits": 0.1074
+   },
+   {
+    "digits": 10000000,
+    "threads": 1,
+    "pi_full": 2.3743,
+    "atan_239_full": 2.3103,
+    "atan_5_at_N_bits": 1.7284
+   },
+   {
+    "digits": 10000000,
+    "threads": 1,
+    "pi_full": 2.3502,
+    "atan_239_full": 2.316,
+    "atan_5_at_N_bits": 1.6552
+   },
+   {
+    "digits": 10000000,
+    "threads": 16,
+    "pi_full": 0.7704,
+    "atan_239_full": 1.5096,
+    "atan_5_at_N_bits": 1.1282
+   },
+   {
+    "digits": 100000000,
+    "threads": 1,
+    "pi_full": 33.0445,
+    "atan_239_full": 31.5568,
+    "atan_5_at_N_bits": 24.672
+   }
+  ]
+ },
+ "profile_10e7_flint_one_thread": {
+  "note": "seconds, single runs of instrumented builds on 1 December 2026; 'before' is the engine as recorded in direct_finish_2026-12-01.json",
+  "before": {
+   "total": 4.55,
+   "word": 0.62,
+   "core5": 1.5,
+   "core239": 2.39,
+   "factor": 0.12,
+   "coefficients": 0.29,
+   "real": 1.32,
+   "rational": 0.55,
+   "merges": 1.23,
+   "finish": 0.37
+  },
+  "merge_parts_before": {
+   "common_factor_products": 0.115,
+   "exact_divisions": 0.373,
+   "numerator_by_cofactor": 0.327,
+   "prime_power_products": 0.288,
+   "denominator_products": 0.083,
+   "additions": 0.009
+  },
+  "finish_parts_before": {
+   "multiply_by_5^n": 0.05,
+   "prime_power": 0.077,
+   "remainder": 0.239,
+   "quotient": 0.004
+  },
+  "real_series_final_division_before": 0.198
+ },
+ "ratios": [
+  {
+   "position": 1000000,
+   "gmp_one_thread_extractor_over_chudnovsky": 1.326,
+   "gmp_16_threads_chudnovsky_over_extractor": 1.254,
+   "flint_one_thread_extractor_over_pi": 1.821,
+   "flint_16_threads_extractor_over_pi": 1.195
+  },
+  {
+   "position": 10000000,
+   "gmp_one_thread_extractor_over_chudnovsky": 1.188,
+   "gmp_16_threads_chudnovsky_over_extractor": 1.402,
+   "flint_one_thread_extractor_over_pi": 1.687,
+   "flint_16_threads_extractor_over_pi": 1.322
+  },
+  {
+   "position": 100000000,
+   "gmp_one_thread_extractor_over_chudnovsky": 1.094,
+   "gmp_16_threads_chudnovsky_over_extractor": 1.293,
+   "flint_one_thread_extractor_over_pi": 1.549,
+   "flint_16_threads_extractor_over_pi": 1.365
+  }
+ ]
+}

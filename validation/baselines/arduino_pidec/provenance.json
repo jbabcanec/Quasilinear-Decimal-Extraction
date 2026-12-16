@@ -1,0 +1,35 @@
+{
+  "identity": "Montecri/ArduinoPiMachine Gourdon port, desktop arithmetic adapter",
+  "retrieval_date": "2026-10-25",
+  "repository": "https://github.com/Montecri/ArduinoPiMachine",
+  "commit": "a8ee0003947d70a22e4fe665e1bb31998e39906b",
+  "source_url": "https://raw.githubusercontent.com/Montecri/ArduinoPiMachine/a8ee0003947d70a22e4fe665e1bb31998e39906b/src/main.cpp",
+  "files": {
+    "upstream\\main.cpp": "625c7a755d01401665b49ac27543f7f15bf9ee29d464286308881f2660ca1ee8",
+    "upstream\\README.md": "aee0fc37da763cf3a3bc48fb5b0de6e065dd2f3466d69e43bc70d79a6dc94d00",
+    "upstream\\LICENSE": "2cd4ee7efcc17326c1cf1813a65a0023c82f783d22cf92f02b0c1796e6142a5c",
+    "desktop.cpp": "366b09614fae43a5e005859e967f7479e3d143e462360f4a9166867c7e8c5e4f",
+    "prepare.py": "47ab137d4ca274bce969e6c18f28e79ce693b1b952a141f23d2b8a355495eb28"
+  },
+  "license": "MIT, retained verbatim in upstream/LICENSE",
+  "adaptation": [
+    "Copy all mathematical routines from InitializeModulo through DigitsOfPi byte-for-byte after newline normalization.",
+    "Use standard desktop headers, the same int64_t ModInt and global modulus/reciprocal, and a one-shot CLI instead of Arduino peripherals and loop scheduling.",
+    "Discard hard-coded prefix display and previous display-string reuse; neither is an input to any mathematical routine.",
+    "Call DigitsOfPi(N-1) for a one-based decimal starting position N.",
+    "Retain upstream adaptive scale guard; print floor(y) with leading zeroes as in the upstream commented mathematical printf rather than Arduino String(y,0) display rounding.",
+    "Use native IEEE binary64 double. This does not emulate the AVR target's four-byte double, which the author identifies as an accuracy limitation."
+  ],
+  "compiler_flags": [
+    "-O3",
+    "-march=native",
+    "-fwrapv",
+    "-ffp-contract=off",
+    "-std=c++17"
+  ],
+  "compiler_rationale": "Define intentionally wrapping signed modular products and preserve floating expression evaluation; no fast-math.",
+  "position_convention": "CLI one-based first returned decimal position; require N>=51.",
+  "output": "One to nine exact decimal characters on stdout; JSON timing and adaptive width on stderr. Independent checks remain required.",
+  "category": "Direct decimal window; no preceding digits or full-prefix value computed. No extraction caches, threads, or network input.",
+  "qualification": "Benchmark this as a desktop adaptation of Montecri's arithmetic, not as a timing or accuracy result on Arduino hardware."
+}

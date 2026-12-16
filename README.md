@@ -1,132 +1,67 @@
-# Decimal extraction of pi
+# Decimal digit extraction of π
 
-Research on computing a fixed-width base-10 window of pi without computing
-its preceding digits. Position 1 is the first digit after the decimal point.
+**How much of π must we compute to know twelve digits a billion places out?**
 
-The manuscript, **Weighted block reconstruction for certified decimal
-extraction of pi**, presents an O(N log^(5/2) N) bit-complexity construction.
-The new weighted Machin implementation combines that reconstruction idea
-with Machin's smaller prime-power cores and an integer output certificate.
-Its core has a separate O(N log^(5/2) N) derivation, and it now beats the
-earlier log-cubed Machin implementation in matched local tests. The bound
-applies to a pass with G = O(log N); a complete worst-case bound for the
-native adaptive guard retries is still outstanding. No external speed
-record is established.
+The digits beginning at decimal place **1,000,000,000** are `964388311964`.
+Delta obtained them from the position alone. It computed two high-precision
+factors and only the part of their product needed to certify the window.
+No saved π digits or precomputed transforms entered the request.
 
-The 24 October optimized weighted prototype is about three times faster
-than the original. In matched local tests it beats the optimized certified
-Euler control by about 8% at one million and 11% at ten million. Machin
-remains faster than that BBP-based version. That program certifies successful fixed-guard outputs;
-it is not the complete adaptive implementation of the theorem. See the
-[new benchmark and build instructions](validation/README.md#weighted-optimization-24-october-2026).
+[Download the collection](https://github.com/jbabcanec/Quasilinear-Decimal-Extraction/releases/tag/v1.0.0) · [Read *Sometimes Extraction Is Faster*](papers/02-sometimes-extraction-is-faster/sometimes_extraction.pdf) · [Explore the algorithms](algorithms/) · [Check the measurements](benchmarks/) · [Study the Lean proof](formalization/)
 
-The latest [weighted Machin comparison](validation/README.md#weighted-machin-24-october-2026)
-uses exact LCM assembly and nested Newton inversion. Matched three-run
-medians at ten million were 23.018 s for the previous weighted
-program, 17.983 s for the new version, and 24.750 s for the
-faster of the original and improved log-cubed controls. The new version
-takes 21.9% less time than the previous weighted program and
-27.3% less than the faster log-cubed control in this batch. All 36
-timed outputs passed independent directed-rounding MPFR checks.
-The [LCM derivation](validation/weighted_machin_lcm_derivation_2026-10-24.md)
-preserves the one-pass log^(5/2) bound and linear stored data; it does not
-establish log^2. Earlier source snapshots and benchmark reports are preserved.
+## When does extraction win?
 
-The [parallel weighted build](validation/README.md#parallel-weighted-machin-and-direct-reconstruction-24-october-2026)
-now runs the two independent prime cores and word ranges concurrently. In
-the latest matched three-run batch, eight threads took 10.114 s at ten
-million, compared with 16.615 s for weighted serial and 23.895 s for the
-improved log-cubed control. All 24 timed windows passed MPFR verification.
-This is a wall-time improvement with the existing log^(5/2) work bound.
-The new exact direct-H reconstruction removes recursive corrections but
-was slower (24.840 s); it remains experimental and establishes no log^2 bound.
+At 100 million, Delta returned `221505880957` in **3.036–3.252 seconds**
+using **450.4–453.3 MiB** of peak resident RAM. Even the shortest
+[y-cruncher π stage](validation/delta_grid_2026-12-16_raw/n100000000-r2-decimal/stdout.txt)
+took 3.418 seconds before decimal conversion. Across four rounds at each of
+three positions from 10 million to 100 million, the same Delta build used
+less computation time and peak resident RAM in [all 24 comparisons](validation/delta.md)
+with the two y-cruncher modes.
 
-See [RESEARCH_STATUS.md](RESEARCH_STATUS.md) for the current claims,
-limitations, and the practical success criterion recorded on 7 September 2026.
+At [one billion](validation/billion.md), the revised Fold build used
+**4,232.4 MiB** against **4,687.7 MiB** for standard y-cruncher.
+Fold took 55.874 s and y-cruncher took 55.667 s. Only one Fold round
+finished, under memory pressure. The timing difference was 0.207 s.
 
-The [Lean formalization](formalization/README.md), added 27 September 2026,
-checks reconstruction, certification, and cost-balancing components. The
-complete extractor and its bit-complexity theorem are not yet formally verified.
+Both programs answered the same twelve-digit question on a Ryzen 7 5700.
+y-cruncher v0.8.7 build 9547 also computed the entire decimal prefix through
+the end of the window. Neither program wrote a digit file. All timed Delta
+requests used the direct path with a conservative $O(N\log^3 N)$ bit-cost
+bound. The results concern this workload and machine.
 
-## Paper
+## Papers
 
-- [Manuscript PDF](decimal_extraction_paper.pdf) and [LaTeX source](decimal_extraction_paper.tex)
-- [Source package](output/arxiv/decimal_extraction_source.zip)
-- [Submission notes](output/arxiv/SUBMISSION.md) and [metadata](output/arxiv/metadata.txt)
-- [Build verification](output/arxiv/verification.json)
+| | Manuscript | Question | Materials |
+|:--|:--|:--|:--|
+| I | [Weighted block reconstruction for certified decimal extraction of π](papers/01-weighted-reconstruction/decimal_extraction_paper.pdf) | How can a binary BBP formula yield a certified decimal window? | [Source and proof](papers/01-weighted-reconstruction/) |
+| II | [Sometimes Extraction Is Faster](papers/02-sometimes-extraction-is-faster/sometimes_extraction.pdf) | How much of the final product can we omit, and when does that save time? | [Source, supplement and data](papers/02-sometimes-extraction-is-faster/) |
+| III | [Decimal windows of π in sublinear space](papers/03-gaussian-windows/gaussian_windows.pdf) | What happens if the arithmetic must fit in sublinear space? | [Research draft and code](papers/03-gaussian-windows/) |
+| IV | [Denominator products and finite Landen transformations](papers/04-chudnovsky-arithmetic/main.pdf) | Which tree operations drive the cost, and how can a transformation change it? | [Working draft and assumptions](papers/04-chudnovsky-arithmetic/) |
 
-The paper contains mathematical definitions, proofs, complexity comparisons,
-and measured performance. File mappings and commands belong in the
-[reproduction guide](validation/README.md). Nothing has been submitted to arXiv.
+The [reading guide](papers/) distinguishes the theorems, experiments and
+implementations. Each manuscript has a self-contained LaTeX source.
 
-## Native extraction
+## The question in symbols
 
-Build with a C++17 compiler and GMP. Python and MPFR are not needed by this
-extractor. On the Windows workstation used for the measurements:
+Count from $N=1$ after the decimal point. For a width $w$, return
 
-```powershell
-$env:PATH = 'C:/msys64/ucrt64/bin;' + $env:PATH
-g++ -O3 -march=native -std=c++17 decimal_extract_weighted_machin.cpp -lgmpxx -lgmp -o extract_weighted_machin.exe
-./extract_weighted_machin.exe --selftest
-./extract_weighted_machin.exe 1000000 --timing
-```
+$$
+\left\lfloor 10^w \left\{10^{N-1}\pi\right\} \right\rfloor
+$$
 
-For the faster multicore build on this workstation:
+as exactly $w$ decimal digits, including leading zeros. Braces denote the
+fractional part. Here *extraction* means that the algorithm avoids assembling
+the preceding decimal string or its full prefix integer. Some methods still
+construct auxiliary numbers with precision proportional to $N$.
+[Paper III](papers/03-gaussian-windows/) addresses the separate space question.
 
-```powershell
-g++ -O3 -march=native -std=c++17 -pthread decimal_extract_weighted_machin_parallel.cpp -lgmpxx -lgmp -o extract_weighted_machin_parallel.exe
-./extract_weighted_machin_parallel.exe 1000000 --threads=8 --timing
-```
+## Explore and reproduce
 
-The parallel program defaults to at most eight logical threads;
-`--threads=1` uses its original serial path. Its `total` timing is elapsed
-wall time. Per-phase times sum overlapping workers and should not be added
-to estimate elapsed time.
+- [Build the C++ implementations](algorithms/) or go straight to [Delta](algorithms/delta/). The original source locations are preserved for the build scripts and recorded hashes.
+- [Inspect the data offline](benchmarks/) without computing π. The [reproduction guide](validation/) documents each experimental build.
+- [Follow the experiments](experiments/) through Machin formulas, Gaussian logarithms, wave filters and arithmetic–geometric means.
+- [Read the literature review](literature/) and the [open problems](open-problems/).
+- [Trace the development history](HISTORY.md) or [cite the collection](CITATION.cff).
 
-The last command returns `130927562832`. The executable returns twelve
-digits only after its integer interval test passes. The new source is
-self-contained. It defaults to 192 guard bits and retries an insufficient
-guard; `--guard=N` changes the starting precision. `--block=N` is an
-experimental partition override, outside the default-schedule cost claim.
-The program enforces input and precision limits and reports an error if
-it cannot certify a result. The previous `decimal_extract_machin.cpp`
-remains available, including its `--euler` comparison mode.
-
-## Measurements
-
-The 7 September Machin batch used sequential fresh processes, rotating method order,
-three runs per method and position, and independent MPFR interval checks
-outside the timers. Median wall times for Machin and certified Euler were:
-
-- Position 100,000: 0.108 and 0.231 seconds.
-- Position 1,000,000: 1.256 and 2.756 seconds.
-- Position 10,000,000: 19.086 and 38.195 seconds.
-
-At ten million, peak working sets were 138.1 MiB and 75.1 MiB respectively.
-All 27 timed outputs, including the archived fixed-guard Euler control,
-passed the independent checks. The [raw report](validation/machin_benchmark_2026-09-07.json)
-records individual samples, guards, source hashes, and validation results.
-These measurements establish a local implementation comparison through
-ten million. They do not establish a crossover for weighted blocks or Lucas,
-an extrapolation to larger positions, or a world record.
-
-## Research and reproduction
-
-- [Current research status](RESEARCH_STATUS.md): proof, program, and performance claims.
-- [Reproduction guide](validation/README.md): source mappings, builds, datasets, and controls.
-- [Chronological research log](OPEN_PROBLEM_E_ATTACK_LOG.md): retained experiments and corrections.
-- `notes/`: local proof drafts, audits, and manuscript backups; excluded from the source package.
-- `legacy/`: earlier implementations retained for reference.
-- `tmp/`: disposable build and rendering output; excluded from version control.
-- `output/pdf/` and `output/arxiv/`: current deliverables.
-
-Rebuild the manuscript and source package with:
-
-```powershell
-pwsh -File validation/package_manuscript.ps1
-```
-
-This command compiles an isolated copy of the submission sources and checks
-the package. PDF visual inspection is recorded separately after rendering.
-The previous manuscript, README, package, and audit are preserved locally in
-`notes/manuscript_backups/before_consolidation_2026-09-07/`.
+Joseph Babčanec · [Third-party notices](THIRD_PARTY.md)

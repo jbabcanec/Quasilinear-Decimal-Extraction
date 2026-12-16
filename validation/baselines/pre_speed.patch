@@ -1,0 +1,183 @@
+--- a/decimal_extract_fused_core.hpp
++++ b/decimal_extract_fused_core.hpp
+@@ -61,50 +61,17 @@
+         }
+     }
+ 
+-    struct Raw { u128 n,d; };
+-    Raw magnitude(u64 t) const {
++    Rational term(u64 t) const {
+         // a,b,c are 32-bit. The product and the quadratic numerator fit
+         // comfortably into 128 bits, even with the 5000 multiplier.
+         const u128 a=4*t+1,b=2*t+1,c=a+2;
+         // Imaginary part of the geometric row for the Gaussian lift.
+-        if(group.B==4) return {2*b*c+a*c+a*b,a*b*c};
++        if(group.B==4) return {integer128(2*b*c+a*c+a*b),integer128(a*b*c)};
+         const bool minus=group.B==640000;
+-        return {(minus ? 800*b*c-20*a*c : 5000*b*c+50*a*c)+a*b,a*b*c};
+-    }
+-
+-    Rational term(u64 t) const {
+-        const auto a=magnitude(t);
+-        mpz_class n=integer128(a.n);
+-        if(group.B==640000) n=-n;
+-        return {std::move(n),integer128(a.d)};
+-    }
+-
+-#if GMP_NUMB_BITS == 64
+-    // Combine adjacent rows before making any GMP temporaries. Each
+-    // denominator is <2^96, each magnitude <2^77 and B <2^25.
+-    static void mul128(mp_ptr out,u128 a,u128 b) {
+-        const mp_limb_t x[]={static_cast<u64>(a),static_cast<u64>(a>>64)};
+-        const mp_limb_t y[]={static_cast<u64>(b),static_cast<u64>(b>>64)};
+-        mpn_mul_n(out,x,y,2);
+-    }
+-    Rational pair(u64 t) const {
+-        const auto a=magnitude(t),b=magnitude(t+1);
+-        Rational z;
+-        mp_ptr n=mpz_limbs_write(z.n.get_mpz_t(),4);
+-        mp_ptr d=mpz_limbs_write(z.d.get_mpz_t(),4);
+-        mp_limb_t right[4];
+-        mul128(n,group.B*a.n,b.d);
+-        mul128(right,b.n,a.d);
+-        mul128(d,a.d,b.d);
+-        // Numerator is sign(row) * (b.n*a.d - B*a.n*b.d).
+-        // For 41 and 99 the first reciprocal dominates the other two
+-        // since 1 <= (4t+1)/(2t+1) < 2, so the scaled term wins.
+-        if(mpn_sub_n(n,n,right,4)) throw std::logic_error("fused pair sign");
+-        mpz_limbs_finish(z.n.get_mpz_t(),group.B==640000 ? 4 : -4);
+-        mpz_limbs_finish(z.d.get_mpz_t(),4);
+-        return z;
+-    }
+-#endif
++        mpz_class n=integer128((minus ? 800*b*c-20*a*c : 5000*b*c+50*a*c)+a*b);
++        if(minus) n=-n;
++        return {std::move(n),integer128(a*b*c)};
++    }
+ 
+     // Return left.n * dr * (-B)^length. Shift after multiplying the odd
+     // parts to avoid multiplying a large block of zero limbs.
+@@ -126,9 +93,6 @@
+     // First build the short block over the product of its denominators.
+     Rational split(u64 lo,u64 length) const {
+         if(length==1) return term(lo);
+-#if GMP_NUMB_BITS == 64
+-        if(speed_mode && length==2 && group.B!=4) return pair(lo);
+-#endif
+         const u64 right=length/2, left=length-right;
+         auto l=split(lo,left),r=split(lo+left,right);
+         mpz_class n=weighted(l.n,r.d,right);
+--- a/decimal_extract_three_term.cpp
++++ b/decimal_extract_three_term.cpp
+@@ -40,8 +40,6 @@
+ //
+ // --stream uses a shifted Euler integral for the 5 tail and depth-first
+ // subtrees for all groups. --edges tests cancellation one level ahead.
+-// --speed uses that streamed tree with paired leaves on 64-bit GMP and
+-// retains FLINT transform scratch between tasks in this invocation.
+ // --radix is an independent Gaussian-polynomial experiment. See
+ // validation/cold_extraction_2026-12-14.md for bounds and measured costs.
+ //
+@@ -131,7 +129,6 @@
+ static double elapsed(Clock::time_point t) {
+     return std::chrono::duration<double>(Clock::now()-t).count();
+ }
+-static bool speed_mode=false;
+ static mpz_class integer(u64 x) {
+     mpz_class z;
+     mpz_import(z.get_mpz_t(),1,1,sizeof(x),0,0,&x);
+@@ -139,15 +136,6 @@
+ }
+ static mpz_class integer128(u128 x) {
+     mpz_class z;
+-#if GMP_NUMB_BITS == 64
+-    if(speed_mode) {
+-        mp_ptr limbs=mpz_limbs_write(z.get_mpz_t(),2);
+-        limbs[0]=static_cast<u64>(x);
+-        limbs[1]=static_cast<u64>(x>>64);
+-        mpz_limbs_finish(z.get_mpz_t(),2);
+-        return z;
+-    }
+-#endif
+     mpz_import(z.get_mpz_t(),1,1,sizeof(x),0,0,&x);
+     return z;
+ }
+@@ -859,9 +847,8 @@
+ static bool overlap_series=true;
+ static void release_scratch(u64 span) {
+ #ifdef USE_FLINT
+-    // The memory-oriented stream discards transform scratch after large
+-    // tasks. In speed mode each worker can reuse it until thread exit.
+-    if(streaming && !speed_mode && span>=65536) flint_cleanup();
++    // Discard per-thread transform workspaces after the largest tasks.
++    if(streaming && span>=65536) flint_cleanup();
+ #else
+     (void)span;
+ #endif
+@@ -1149,10 +1136,9 @@
+     // Test both the fused numerator and the exact LCM, including odd
+     // block lengths, large indices and a non-dyadic final merge.
+     unsigned fused_checks=0;
+-    for(bool fast:{false,true}) for(const auto& g:groups) if(g.families.size()==3) {
+-        speed_mode=fast;
++    for(const auto& g:groups) if(g.families.size()==3) {
+         const fused::Plan plan(g,1024);
+-        for(u64 lo:{0ULL,1ULL,19ULL,125ULL,99999ULL,90000000ULL,1073741200ULL})
++        for(u64 lo:{0ULL,1ULL,19ULL,125ULL,99999ULL,90000000ULL})
+             for(u64 len:{2ULL,3ULL,9ULL,65ULL,256ULL,513ULL}) {
+                 const u64 mid=lo+len/2,hi=lo+len;
+                 auto merged=plan.merge(plan.block(lo,mid),plan.block(mid,hi),lo,mid,hi);
+@@ -1176,7 +1162,6 @@
+                 ++fused_checks;
+             }
+     }
+-    speed_mode=false;
+     // 3. Cores against rational arithmetic, several block lengths and pieces.
+     unsigned cores=0;
+     for(u64 n:{0ULL,1ULL,7ULL,40ULL,123ULL,400ULL}) for(u64 G:{64ULL,200ULL}) {
+@@ -1276,8 +1261,8 @@
+                1099ULL,2346ULL,4096ULL,9999ULL,10000ULL,12345ULL,100000ULL}) {
+         Stats reference;
+         const auto expected=extract(N,192,reference);
+-        for(bool fast:{false,true}) for(bool edges:{false,true}) for(unsigned i=0;i<4;++i) {
+-            speed_mode=fast; streaming=true; fused::edges=edges;
++        for(bool edges:{false,true}) for(unsigned i=0;i<4;++i) {
++            streaming=true; fused::edges=edges;
+             Stats s;
+             s.threads=i%2?4:1;
+             s.finish_nodes=1+i;
+@@ -1286,7 +1271,7 @@
+                 throw std::runtime_error("stream mismatch at "+std::to_string(N));
+             ++stream_checks;
+         }
+-        speed_mode=false; streaming=false; fused::edges=false; use_radix=true;
++        streaming=false; fused::edges=false; use_radix=true;
+         Stats s;
+         s.threads=radix_checks%2 ? 1:4;
+         if(extract(N,N==999?8:96,s)!=expected || (N==999 && s.passes<2))
+@@ -1311,7 +1296,7 @@
+ int main(int argc,char** argv) {
+     try {
+         if(argc==2 && std::string(argv[1])=="--selftest") { selftest(); return 0; }
+-        if(argc<2) throw std::invalid_argument("usage: three_term POSITION [--speed|--stream|--radix|--classic] [--edges] [--timing] [--threads=T] [--finish-nodes=K] [--finish5=K] [--finish41=K] [--finish99=K] [--guard=N] [--block5=N] [--block41=N] [--block99=N] [--scalar-words] [--series-in-turn]");
++        if(argc<2) throw std::invalid_argument("usage: three_term POSITION [--stream|--radix|--classic] [--edges] [--timing] [--threads=T] [--finish-nodes=K] [--finish5=K] [--finish41=K] [--finish99=K] [--guard=N] [--block5=N] [--block41=N] [--block99=N] [--scalar-words] [--series-in-turn]");
+         const u64 N=parse_cli_number(argv[1],1,500000000,"position outside 1..500000000");
+         Stats stats;
+         u64 guard=0;
+@@ -1323,7 +1308,6 @@
+             else if(option=="--edges") fused::edges=true;
+             else if(option=="--radix") use_radix=true;
+             else if(option=="--stream") streaming=true;
+-            else if(option=="--speed") speed_mode=streaming=true;
+             else if(option=="--scalar-words") vector_words=false;
+             else if(option=="--series-in-turn") overlap_series=false;
+             else if(option.rfind("--threads=",0)==0)
+@@ -1355,7 +1339,7 @@
+         std::cout<<result<<'\n';
+         if(timing) {
+             std::ostringstream out; out.precision(10);
+-            out<<"{\"engine\":\""<<(use_radix ? "radix" : classic ? "three-term" : speed_mode ? "three-term-speed" : streaming ? "three-term-stream" : "three-term-fused")<<"\",\"N\":"<<N<<",\"certified\":true";
++            out<<"{\"engine\":\""<<(use_radix ? "radix" : classic ? "three-term" : streaming ? "three-term-stream" : "three-term-fused")<<"\",\"N\":"<<N<<",\"certified\":true";
+             out<<",\"edges\":"<<(fused::edges ? "true" : "false");
+ #ifdef USE_FLINT
+             out<<",\"multiplication\":\"flint\"";

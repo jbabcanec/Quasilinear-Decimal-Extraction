@@ -1,0 +1,133 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "omp_num_threads": "1",
+  "protocol": "One sample each, fresh process and empty working directory. Cyclotomic uses one thread, y-cruncher requests 16 and computes through N+11 with decimal conversion included. OS cache left alone. Peak working set and private commit in MiB.",
+  "files": {
+    "candidate": "./extract_cyclotomic.exe",
+    "decimal": "tmp/ycruncher/y-cruncher v0.8.7.9547b/Binaries/19-ZN2 ~ Kagari.exe",
+    "source": "decimal_extract_cyclotomic.cpp",
+    "harness": ".\\validation\\compare_cyclotomic.ps1",
+    "common": "validation/compare_cold.ps1"
+  },
+  "sha256": {
+    "candidate": "F6D72FDB4172848C2EE6CEF0E72487CF35D0231EEFA6A09DB3F1D01F0252D20B",
+    "decimal": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "source": "F6C4A919EADBAF4146D80DEE8C419D4975A3D7BF33E3C8B2512791DB113D077E",
+    "harness": "AAA708F9E44B38823826D67E944537DEDFB3F5D53CCC4DD707696766430070D1",
+    "common": "FE070FCB8B1190D737DD38C32098840EAF2B963AEC19F6966DDD3875D8AE1676"
+  },
+  "runs": [
+    {
+      "N": 10000,
+      "cyclotomic": {
+        "digits": "856672279661",
+        "args": [
+          "10000",
+          "--timing"
+        ],
+        "compute_ms": 14.4408,
+        "process_ms": 65.1584,
+        "peak_MiB": 6.4921875,
+        "commit_MiB": 1.1875,
+        "stats": {
+          "engine": "cyclotomic",
+          "N": 10000,
+          "certified": true,
+          "guard": 96,
+          "passes": 1,
+          "word_terms": 7499,
+          "core_terms": 2626,
+          "cutoffs": [
+            14348,
+            11806,
+            13171
+          ],
+          "total": 0.0144408
+        }
+      },
+      "decimal": {
+        "digits": "856672279661",
+        "args": [
+          "pause:-2",
+          "priority:0",
+          "PII:-1",
+          "status:none",
+          "custom",
+          "pi",
+          "-dec:10011",
+          "-hex:0",
+          "-od:0",
+          "-compress:0",
+          "-verify:0",
+          "-mode:ram",
+          "-TD:16"
+        ],
+        "pi_ms": 1.0,
+        "compute_ms": 1.0,
+        "inside_wall_ms": 37.0,
+        "process_ms": 718.1256,
+        "peak_MiB": 36.69921875,
+        "commit_MiB": 28.61328125,
+        "spot_check_to": 10000,
+        "program": "y-cruncher v0.8.7 Build 9547-icx",
+        "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+      }
+    },
+    {
+      "N": 50000,
+      "cyclotomic": {
+        "digits": "130093691889",
+        "args": [
+          "50000",
+          "--timing"
+        ],
+        "compute_ms": 626.331,
+        "process_ms": 661.8218,
+        "peak_MiB": 6.734375,
+        "commit_MiB": 1.3046875,
+        "stats": {
+          "engine": "cyclotomic",
+          "N": 50000,
+          "certified": true,
+          "guard": 96,
+          "passes": 1,
+          "word_terms": 37499,
+          "core_terms": 13011,
+          "cutoffs": [
+            71576,
+            58893,
+            65703
+          ],
+          "total": 0.626331
+        }
+      },
+      "decimal": {
+        "digits": "130093691889",
+        "args": [
+          "pause:-2",
+          "priority:0",
+          "PII:-1",
+          "status:none",
+          "custom",
+          "pi",
+          "-dec:50011",
+          "-hex:0",
+          "-od:0",
+          "-compress:0",
+          "-verify:0",
+          "-mode:ram",
+          "-TD:16"
+        ],
+        "pi_ms": 1.0,
+        "compute_ms": 2.0,
+        "inside_wall_ms": 31.0,
+        "process_ms": 601.7926,
+        "peak_MiB": 37.5234375,
+        "commit_MiB": 29.28515625,
+        "spot_check_to": 50000,
+        "program": "y-cruncher v0.8.7 Build 9547-icx",
+        "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+      }
+    }
+  ]
+}

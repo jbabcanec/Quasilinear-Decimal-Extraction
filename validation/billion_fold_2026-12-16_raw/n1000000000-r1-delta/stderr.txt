@@ -1,0 +1,1 @@
+{"engine":"delta","certified":true,"N":1000000000,"threads":16,"guard":96,"passes":1,"depth":0,"paired":true,"K":70514689,"P":3321929120,"tree":46.7266213,"root":17.641569,"ratio":9.0937624,"product":0.0502244,"total":55.8735495}

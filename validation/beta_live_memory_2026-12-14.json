@@ -1,0 +1,259 @@
+{
+  "binary": "extract_beta_live.exe",
+  "sha256": "EB6DA4D1C776A4B5FDBC59BAD2E42538968C27AD74E47D5A2BDA556A98468129",
+  "threads": 16,
+  "host_cpu": "AMD Ryzen 7 5700",
+  "protocol": "Two fresh processes for each top position, alternating sizes. Read the process counters through System.Diagnostics.Process.Refresh after the preparation and range lines, then again after 11 certified requests. Median time uses all 11 program-reported query times, excluding setup and process start. The table is rebuilt per process.",
+  "fields": {
+    "payload_bytes": "8 bytes per prime pair, excluding vector capacity and all temporary storage",
+    "ready_MiB": "WorkingSet64 after setup",
+    "peak_MiB": "PeakWorkingSet64 by end of setup",
+    "after_MiB": "WorkingSet64 after queries",
+    "peak_after_MiB": "PeakWorkingSet64 after queries",
+    "private_ready_MiB": "PrivateMemorySize64 after setup, committed private memory, distinct from resident RAM",
+    "peak_paged_MiB": "PeakPagedMemorySize64 by end of setup",
+    "units": "1 MiB = 1048576 bytes"
+  },
+  "runs": [
+    {
+      "top": 1000000,
+      "setup_sec": 0.365823,
+      "range": "Enter positions from 664409 through 1000004, or q to quit.",
+      "payload_bytes": 1550344,
+      "payload_MiB": 1.479,
+      "peak_MiB": 101.67,
+      "ready_MiB": 59.26,
+      "after_MiB": 59.96,
+      "peak_after_MiB": 101.67,
+      "private_ready_MiB": 2111.38,
+      "peak_paged_MiB": 2151.97,
+      "median_ms": 0.3781,
+      "queries": [
+        {
+          "digits": "1000000 130927562832",
+          "ms": 0.787
+        },
+        {
+          "digits": "999999 513092756283",
+          "ms": 0.7396
+        },
+        {
+          "digits": "732410 819999607361",
+          "ms": 0.473
+        },
+        {
+          "digits": "900000 358751095484",
+          "ms": 0.4241
+        },
+        {
+          "digits": "750000 073478364221",
+          "ms": 0.4551
+        },
+        {
+          "digits": "820000 663164340607",
+          "ms": 0.3471
+        },
+        {
+          "digits": "958260 487418362248",
+          "ms": 0.3433
+        },
+        {
+          "digits": "850000 735024790613",
+          "ms": 0.3372
+        },
+        {
+          "digits": "977000 261143730762",
+          "ms": 0.3781
+        },
+        {
+          "digits": "800000 731915774394",
+          "ms": 0.3311
+        },
+        {
+          "digits": "715000 314013104866",
+          "ms": 0.3252
+        }
+      ]
+    },
+    {
+      "top": 10000000,
+      "setup_sec": 7.07071,
+      "range": "Enter positions from 6643881 through 10000001, or q to quit.",
+      "payload_bytes": 13265968,
+      "payload_MiB": 12.651,
+      "peak_MiB": 1070.32,
+      "ready_MiB": 387.43,
+      "after_MiB": 387.66,
+      "peak_after_MiB": 1070.32,
+      "private_ready_MiB": 2465.27,
+      "peak_paged_MiB": 3140.47,
+      "median_ms": 4.677,
+      "queries": [
+        {
+          "digits": "10000000 725915133612",
+          "ms": 5.1545
+        },
+        {
+          "digits": "9999999 972591513361",
+          "ms": 4.368
+        },
+        {
+          "digits": "7324100 829813415648",
+          "ms": 4.2724
+        },
+        {
+          "digits": "9000000 920589605508",
+          "ms": 4.318
+        },
+        {
+          "digits": "7500000 713783825349",
+          "ms": 4.1945
+        },
+        {
+          "digits": "8200000 462309701316",
+          "ms": 4.7877
+        },
+        {
+          "digits": "9582600 694892100322",
+          "ms": 4.7136
+        },
+        {
+          "digits": "8500000 154357594888",
+          "ms": 4.1593
+        },
+        {
+          "digits": "9770000 391146914916",
+          "ms": 4.7312
+        },
+        {
+          "digits": "8000000 463214180787",
+          "ms": 4.677
+        },
+        {
+          "digits": "7150000 281054633269",
+          "ms": 4.8601
+        }
+      ]
+    },
+    {
+      "top": 1000000,
+      "setup_sec": 0.526326,
+      "range": "Enter positions from 664409 through 1000004, or q to quit.",
+      "payload_bytes": 1550344,
+      "payload_MiB": 1.479,
+      "peak_MiB": 101.03,
+      "ready_MiB": 58.76,
+      "after_MiB": 59.5,
+      "peak_after_MiB": 101.03,
+      "private_ready_MiB": 2111.66,
+      "peak_paged_MiB": 2151.18,
+      "median_ms": 0.77,
+      "queries": [
+        {
+          "digits": "1000000 130927562832",
+          "ms": 0.8411
+        },
+        {
+          "digits": "999999 513092756283",
+          "ms": 1.5134
+        },
+        {
+          "digits": "732410 819999607361",
+          "ms": 0.6574
+        },
+        {
+          "digits": "900000 358751095484",
+          "ms": 0.7095
+        },
+        {
+          "digits": "750000 073478364221",
+          "ms": 0.5581
+        },
+        {
+          "digits": "820000 663164340607",
+          "ms": 0.5348
+        },
+        {
+          "digits": "958260 487418362248",
+          "ms": 0.5851
+        },
+        {
+          "digits": "850000 735024790613",
+          "ms": 0.77
+        },
+        {
+          "digits": "977000 261143730762",
+          "ms": 1.1956
+        },
+        {
+          "digits": "800000 731915774394",
+          "ms": 0.829
+        },
+        {
+          "digits": "715000 314013104866",
+          "ms": 1.5119
+        }
+      ]
+    },
+    {
+      "top": 10000000,
+      "setup_sec": 7.29182,
+      "range": "Enter positions from 6643881 through 10000001, or q to quit.",
+      "payload_bytes": 13265968,
+      "payload_MiB": 12.651,
+      "peak_MiB": 1053.78,
+      "ready_MiB": 380.6,
+      "after_MiB": 380.83,
+      "peak_after_MiB": 1053.78,
+      "private_ready_MiB": 2455.98,
+      "peak_paged_MiB": 3123.41,
+      "median_ms": 3.6193,
+      "queries": [
+        {
+          "digits": "10000000 725915133612",
+          "ms": 4.3207
+        },
+        {
+          "digits": "9999999 972591513361",
+          "ms": 3.8392
+        },
+        {
+          "digits": "7324100 829813415648",
+          "ms": 3.4303
+        },
+        {
+          "digits": "9000000 920589605508",
+          "ms": 3.5953
+        },
+        {
+          "digits": "7500000 713783825349",
+          "ms": 3.4923
+        },
+        {
+          "digits": "8200000 462309701316",
+          "ms": 3.6193
+        },
+        {
+          "digits": "9582600 694892100322",
+          "ms": 3.7311
+        },
+        {
+          "digits": "8500000 154357594888",
+          "ms": 3.6898
+        },
+        {
+          "digits": "9770000 391146914916",
+          "ms": 3.446
+        },
+        {
+          "digits": "8000000 463214180787",
+          "ms": 3.507
+        },
+        {
+          "digits": "7150000 281054633269",
+          "ms": 3.8215
+        }
+      ]
+    }
+  ]
+}

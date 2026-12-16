@@ -1,0 +1,1355 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,enumitem,placeins}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Sometimes Extraction Is Faster - Reduced Chudnovsky sums and certified decimal windows of pi},
+  pdfauthor={Joseph Bab\v{c}anec},
+  pdfsubject={Certified decimal digit extraction for pi}}
+\urlstyle{same}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{algorithm}{Algorithm}
+\newcommand{\rap}{Rapid}
+\newcommand{\yc}{y-cruncher}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\fracp}[1]{\left\{#1\right\}}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\M}{\mathsf M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\near}{\operatorname{nint}}
+\newcommand{\lag}{\mathcal L}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\title{Sometimes Extraction Is Faster\\[3pt]
+  \large Reduced Chudnovsky sums and certified decimal windows of \(\pi\)}
+\author{Joseph Bab\v{c}anec\\[3pt]
+  \small Department of Mathematics, Benedict College, Columbia, SC, USA}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the fractions occurring in binary splitting of the
+Chudnovsky series for \(\pi\). For \(K\) nonconstant terms, the
+reduced denominators on regular dyadic levels of width at most
+\(\sqrt K\) have total length
+\(\tfrac98 K(\log_2 K)^2+O(K\log K)\) bits. The reduced numerators
+exceed this length by \(2K\log_2 K+O(K)\) bits. A congruence for
+the local sums controls cancellation. Averaging over nested shifts
+of the intervals gives a leading coefficient of \(3/2\) per entry
+through all dyadic widths.
+
+We also compare two methods for returning a fixed number of decimal
+digits at position \(N\). Both use the same factors and the same
+adaptive test on their unrounded product. On the first pass a band
+of diagonals decides the test in \(O(N\log\log N)\) bit operations after factor construction,
+except at \(O(X/\log X)\) positions in \([X,2X)\), where we evaluate
+the exact product residue. A parity argument separates these exceptions.
+If direct evaluation of the residue costs \(\Theta(N\log N)\), the band
+saves \(\Theta(N\log N)\) work over every pair of consecutive sufficiently
+large positions. In four rounds at \(N=10^8\) our extractor used
+less time and less peak resident memory than either tested y-cruncher
+mode for a twelve-digit query. At \(10^9\) the timing order varied.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The twelve digits of \(\pi\) beginning at decimal place \(10^8\) are
+\texttt{221505880957}. An algorithm can return them without writing out
+the preceding \(99\,999\,999\) places. How much arithmetic can it avoid
+when the competing algorithm also returns just these twelve digits?
+
+Number the places after the decimal point from one. For \(N,w\ge1\),
+put \(n=N-1\) and write \(\{t\}=t-\lfloor t\rfloor\). The requested
+integer is
+\begin{equation}\label{eq:target}
+ \W(N,w)=\fl{10^w\fracp{10^n\pi}} ,
+\end{equation}
+printed in exactly \(w\) places, including leading zeros.
+We call this \emph{decimal window extraction} when the algorithm
+forms neither the prefix integer \(\fl{10^n\pi}\) nor the preceding
+decimal string. Rapid moves \(10^n\) into a square root
+factor and projects the product of two \(\Theta(N)\)-bit integers.
+One approximates \(\pi/\sqrt{10005}\) after scaling. The method
+still requires precision linear in the position. It uses no stored digits.
+
+\paragraph{The size of the series tree.}
+The main result, Theorem~\ref{thm:volume}, concerns the cost of forming
+these factors. Binary splitting with early factor removal is well
+established~\cite{haible,xue,cheng}. For the class of term ratios splitting
+into linear factors, Cheng et al.~\cite[Corollary~1]{cheng} give an
+\(O(\min\{h,(h-l)\log(h+1)\})\) size bound for a reduced sum on an
+interval with endpoints \(l,h\). How much of the denominator
+necessarily survives reduction across a whole level?
+On a regular level with node width \(t\le\sqrt K\) the logarithms of
+the reduced denominators sum to
+\[
+                 3K\log_2(K/t)+O(K).
+\]
+The factor three comes from the cube in the term ratio. A prime dividing
+one index can disappear in the sum of the terms. We show that such losses
+are controlled by prime divisors of just \(t\) integers, independently of
+the number of nodes. Summation gives the leading constant \(9/8\) for
+each entry. These are cumulative lengths. A depth-first traversal uses
+\(O(K)\) live data bits in addition to arithmetic workspace.
+
+\paragraph{The last product.}
+The Bailey--Borwein--Plouffe formula~\cite{bbp} implements hexadecimal
+shifts by modular exponentiation. For decimal digits, Plouffe, Bellard
+and Gourdon~\cite{plouffe,bellard,gourdon} use residues of series terms.
+Kim~\cite{kim} groups the contributions of complete blocks in the
+Plouffe--Bellard method. Here we use the Chudnovsky
+identity~\cite{chud,guillera} and apply the shift to \(\sqrt{10005}\). The resulting multiplication admits a
+short band of diagonals with a bounded incoming carry. The required
+output is a certified decimal cell, which allows some uncertainty in
+the product itself. For related work on truncated multiplication
+see Harvey~\cite{trunc}.
+
+Section~\ref{sec:matched} compares two evaluations of exactly the
+same test. The direct method can discard every product bit above the
+required residue. The band method attempts to decide the test without
+that entire residue. If it cannot, it calls the direct method. We show
+that nearby failures of this attempt would put an integer within less
+than \(1/2\) of an odd multiple of \(1/2\). This argument uses the rounding
+of a square root and requires no distributional hypothesis on the
+digits of \(\pi\).
+
+Section~\ref{app:measure} compares Rapid and its successor Delta
+with a y-cruncher worker computing the prefix through the same last
+decimal place. The measurements answer a question about elapsed time
+and memory for a particular query on one machine.
+
+\section{Certification by a band of diagonals}\label{sec:projection}
+
+Let \(P,G\) be positive integers and let \(x,y>0\) be integers satisfying
+\begin{equation}\label{eq:approx}
+ \left|2^{-P}xy-2^G10^n\pi\right|<\varepsilon,\qquad 0<\varepsilon\le1 .
+\end{equation}
+Terms divisible by \(2^{P+G}\) vanish after scaling and reduction
+modulo \(2^G\). We also omit low terms, whose combined effect we bound.
+
+In radix \(\beta=2^\lambda\), write \(x=\sum_{i=0}^{u-1}x_i\beta^i\)
+and \(y=\sum_{j=0}^{v-1}y_j\beta^j\), with digits in \([0,\beta)\).
+Put \(L=\min(u,v)\), \(b=\lfloor\log_2 L\rfloor+1\) and
+\(c_k=\sum_{i+j=k}x_i y_j\). Define
+\begin{align}
+ a&=\max\left(0,\fl{\frac{P-\lambda-b}{\lambda}}\right),&
+ e&=\min\left(u+v-1,\cl{\frac{P+G}{\lambda}}\right),\label{eq:edges}\\
+ F&=\sum_{a\le k<e} c_k\beta^k,&
+ z&=\fl{F/2^P}\bmod 2^G .\label{eq:band}
+\end{align}
+Accumulate \(F/\beta^a\) and shift by \(P-\lambda a\).
+For the analysis define
+\[
+ Z=\fl{2^{-P}\sum_{k\ge a}c_k\beta^k}.
+\]
+
+\begin{lemma}\label{lem:carry}
+We have \(Z\equiv z\pmod{2^G}\) and \(0\le2^{-P}xy-Z<2\).
+In particular \(\fl{2^{-P}xy}-Z\in\{0,1\}\).
+\end{lemma}
+\begin{proof}
+Every omitted upper term is divisible by \(2^{P+G}\). If \(a>0\), then
+\[
+ \sum_{k<a}c_k\beta^k
+ \le L(\beta-1)(\beta^a-1)
+ <2^{b+\lambda(a+1)}\le 2^P .
+\]
+For \(a=0\) the low sum is empty. Dividing by \(2^P\) loses less than
+one unit from the omitted terms and less than one more from the floor.
+\end{proof}
+
+\begin{theorem}[Decimal certificate]\label{thm:cell}
+Put \(B_w=10^w\) and write \(B_w z=2^G d+r\), where \(0\le r<2^G\).
+Under~\eqref{eq:approx}, the inequalities
+\begin{equation}\label{eq:sharp}
+ r\ge\varepsilon B_w,\qquad 2^G-r\ge (2+\varepsilon)B_w
+\end{equation}
+imply
+\[
+ \fl{B_w Z/2^G}=\fl{10^{n+w}\pi},\qquad d=\W(N,w).
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:carry},
+\[
+ Z-\varepsilon<2^G10^n\pi<Z+2+\varepsilon.
+\]
+As \(Z\equiv z\pmod{2^G}\), the distances from \(Z\) to the lower and
+upper endpoints of its cell of width \(2^G/B_w\) are \(r/B_w\) and
+\((2^G-r)/B_w\). Condition~\eqref{eq:sharp} places the open interval
+in that cell. The first equality follows by scaling and taking floors.
+Reducing it modulo \(B_w\) gives the second.
+\end{proof}
+
+The timed implementation uses the sufficient symmetric condition
+\begin{equation}\label{eq:cell}
+ \min(r,2^G-r)>4B_w .
+\end{equation}
+If the test fails, the calculation is repeated with more guard bits.
+Section~\ref{sec:matched} retains additional fractional bits to
+reproduce an exact decision on the unrounded product.
+
+\section{The Rapid algorithm}\label{sec:factors}
+
+\subsection{Factor precision and series truncation}\label{sec:precision}
+Let \(A=13\,591\,409\), \(B=545\,140\,134\), \(C=426\,880\),
+\(D=10\,005\) and \(R=640\,320\). The identity we use is~\cite{chud,guillera}
+\begin{equation}\label{eq:chud}
+ S_j=\sum_{k=0}^{j}(-1)^k(A+Bk)
+ \frac{(6k)!}{(3k)!(k!)^3 R^{3k}},
+ \qquad \pi=\frac{C\sqrt D}{S_\infty}.
+\end{equation}
+The following choices apply to \(1\le N\le500\,000\,000\) and
+\(8\le G\le4096\), the supported input range. Put
+\[
+ h_0=\cl{3321929\,n/10^6},\qquad
+ P=128\cl{\frac{h_0+2G+16}{128}}-G,\qquad
+ k_0=\cl{\frac{P+64}{47}} .
+\]
+Then \(P\ge n\log_2 10+G+16\), since \(10^{10^6}<2^{3321929}\).
+If \(k_0\le16\,384\), set \(K=k_0-1\) and use the exact finite rational
+sum. Otherwise use the paired tree with
+\begin{equation}\label{eq:K}
+ K=2\ell=128\cl{\frac{100(P+256)}{4711\cdot128}} .
+\end{equation}
+There are \(K+1\) terms including the constant. We require
+\begin{equation}\label{eq:inputs}
+ \left|x-2^P C/S_K\right|\le1,\qquad
+ \left|y-2^G10^n\sqrt D\right|\le1 .
+\end{equation}
+
+\begin{proposition}\label{prop:tail}
+The bounds~\eqref{eq:inputs} imply~\eqref{eq:approx} with
+\(\varepsilon=9/200\).
+\end{proposition}
+\begin{proof}
+The factorial quotient increases at step \(k\ge1\) by the factor
+\(24(6k-5)(2k-1)(6k-1)/k^3<1728\). Now \(R^3/1728=53360^3\)
+and \(53360^{300}>2^{4711}\). Thus before the linear weight, each step
+gains more than \(47.11\) bits. The linear weight grows by a factor below
+\(42\), so the alternating terms decrease. The first two terms give
+\(S_j\ge S_1>13\,500\,000\) for all \(j\ge0\). Throughout the stated range
+\(K+1<36\,000\,000\), hence \(A+B(K+1)<2^{55}\). The alternating series estimate gives
+\[
+ |S_\infty-S_K|<2^{55-47.11(K+1)}
+ <\begin{cases}2^{-P-9}&\text{small branch},\\
+                 2^{-P-248}&\text{paired branch}.\end{cases}
+\]
+Multiplying this by \(2^G10^n C\sqrt D/10^{14}\) bounds the contribution to~\eqref{eq:approx} by \(2^{-45}\). Expanding the two rounding errors adds at most
+\[
+ C/S_K+2^{G-P}10^n\sqrt D+2^{-P}
+ <0.043+101/65536+2^{-P}.
+\]
+The sum is below the claimed bound. More precisely, replacing
+\(0.043\) by \(C/13\,500\,000\) gives a total below \(1/30\),
+since \(P\ge72\).
+\end{proof}
+
+\subsection{A binary split stopped one merge early}\label{sec:tree}
+Set \(J=R^3/24=2^{15}D^3/3\) and, for \(i\ge1\), write
+\[
+ p_i=(6i-5)(2i-1)(6i-1),\qquad q_i=J i^3 .
+\]
+Use \(p(l,h)\) and \(q(l,h)\) for products over \(l<i\le h\).
+The local sum, without the constant term, is
+\begin{equation}\label{eq:local}
+ \lag(l,h)=\sum_{i=l+1}^h(-1)^i(A+Bi)\frac{p(l,i)}{q(l,i)}
+          =\frac{T(l,h)}{q(l,h)} .
+\end{equation}
+A leaf stores \((p_i,q_i,(-1)^i(A+Bi)p_i)\) before cancellation.
+The merge of left and right triples is
+\[
+ (p_Lp_R,\ q_Lq_R,\ T_Lq_R+p_LT_R).
+\]
+Dividing \(p_L\) and \(q_R\) by the same factor before merging divides
+all three outputs by it. Binary splitting with early factor removal
+is standard~\cite{haible,xue,cheng}. We specify the factors to remove
+because the resulting denominator determines the correction below.
+
+\paragraph{A denominator determined by digit sums.}
+For a prime power \(a=p^e\) with \(p>3\), the three linear
+factors of \(p_i\) have one zero each modulo \(a\). In a period
+\(ja<i\le(j+1)a\) their offsets, in increasing order, are
+\(\cl{a/6},\cl{a/2},\cl{5a/6}\). The outer two exchange roles
+according to \(a\bmod 6\). For \(p=3\) only the middle zero occurs.
+For \(p=2\) none occurs.
+
+Match the \(e\)-th copy of \(p\) in each such linear factor to the
+\(e\)-th copy in a distinct factor of the cube \(((j+1)a)^3\).
+These labels prevent repeated use of a prime factor across valuation
+levels. For a match with indices \(i\le k=(j+1)a\), each summand of
+the cleared numerator in~\eqref{eq:local} contains the left copy
+if its index is at least \(i\), and the right copy otherwise.
+Thus the product of all matches internal to an interval divides
+all three entries. Cancel each match at the smallest node containing
+both indices, including the leaf if \(i=k\).
+
+In a prefix of length \(j\), every completed period contributes all its
+matches. Among the factors of \((j!)^3\), only \(2^{3\nu_2(j!)}\)
+and \(3^{2\nu_3(j!)}\) remain. Legendre's formula gives a denominator
+before any further reduction,
+\begin{equation}\label{eq:Q}
+ Q_j=J^j 2^{3\nu_2(j!)}3^{2\nu_3(j!)}
+     =2^{18j-3s_2(j)}D^{3j}/3^{s_3(j)},
+\end{equation}
+where \(\nu_p\) is the \(p\)-adic valuation and \(s_b\) the base-\(b\) digit sum. With \(q=Q_\ell\),
+\[
+ Q_{2\ell}=q^2 f,\qquad
+ f=2^{3s_2(\ell)}3^{2s_3(\ell)-s_3(2\ell)} .
+\]
+The exponent of three is nonnegative by subadditivity of digit sums.
+
+\paragraph{Two integers at the root.}
+Let \(T=qS_\ell\) and \(\delta=S_{2\ell}-S_\ell\).
+Both \(T\) and \(H=q^2 f\delta\) are integers by~\eqref{eq:Q}.
+For the reduced children let \(g\) be the product of the matches
+crossing the final split. Then \(q_L=q\), \(q_R/g=qf\),
+\(T=Aq+T_L\) and \(H=(p_L/g)T_R\). We keep \(T\) and \(H\) separate,
+avoiding the construction of the full numerator \(Tqf+H\).
+
+\subsection{The reciprocal correction}\label{sec:fast}
+Expanding \(1/(S_\ell+\delta)\) through first order, with the remainder
+kept exact, gives
+\begin{equation}\label{eq:split}
+ \frac C{S_{2\ell}}=\frac{Cq}{T}-\frac{CH}{fT^2}
+ +\frac C{S_{2\ell}}\left(\frac{\delta}{S_\ell}\right)^2 .
+\end{equation}
+The alternating bound of Proposition~\ref{prop:tail} applied to the
+right half and the choice of \(\ell\) in~\eqref{eq:K} give
+\[
+ |\delta|<2^{55-47.11(\ell+1)}<2^{-P/2-120}.
+\]
+Even after multiplication by \(2^P\), the last term in~\eqref{eq:split}
+has magnitude below \(2^{-200}\). We therefore keep the linear
+correction and omit the quadratic remainder.
+
+\subsection{Integer formulation}
+Write \(\near(t)=\lfloor t+1/2\rfloor\) and let \(\bits(t)\) count the
+binary digits of a positive integer. All floors round toward \(-\infty\).
+
+\begin{algorithm}[Rapid]\label{alg:rapid}
+Set \(n=N-1\), \(w=12\) and \(G=96\) unless an initial guard
+\(8\le G\le4096\) is specified. Assume \(1\le N\le500\,000\,000\).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item Compute \(P,k_0,K\) as in Section~\ref{sec:precision}.
+\item Set \(Y=D\,10^{2n}2^{2G}\) and \(y=\fl{(1+\fl{\sqrt{4Y}})/2}\).
+Step 2 is independent of steps 3 and 4.
+\item If \(k_0\le16\,384\), set \(x=\near(2^PC/S_K)\) by exact
+rational division and go to step 5. Otherwise split \(K=2\ell\).
+Build \(q=Q_\ell,\ f=Q_K/q^2,\ T=qS_\ell,\ H=Q_K(S_K-S_\ell)\)
+from the two child triples of Section~\ref{sec:tree}.
+\item Set \(b=\bits(T),\ m=\cl{P/2}+24,\ d=b-m-8\) and \(U=Cq\).
+Compute
+\begin{align*}
+ r&=\near(2^{b+m}/T), & x_0&=\fl{Ur/2^b},\\
+ u&=\fl{(2^mU-x_0T)/2^d}, & v&=\fl{CH/(f2^{2d})},\\
+ w'&=\fl{vr/2^{m+8}}, & x&=2^{P-m}x_0+\near((u-w')r/2^{3m+8-P}).
+\end{align*}
+\item Compute \(z\) by~\eqref{eq:edges}--\eqref{eq:band} with \(\lambda=64\).
+Divide \(10^{12}z\) by \(2^G\). If the remainder satisfies~\eqref{eq:cell},
+return the quotient in twelve places with leading zeros as needed.
+\item Double \(G\). If \(G>4096\), return \emph{unresolved}.
+Otherwise return to step 1.
+\end{enumerate}
+\end{algorithm}
+
+\begin{lemma}[Rounding the two-term reciprocal]\label{lem:round}
+Step 4 satisfies the first bound in~\eqref{eq:inputs}. This remains
+true if \(r\) and \(v\) differ from \(2^{b+m}/T\) and \(CH/(f2^{2d})\)
+by at most one and two units, respectively.
+\end{lemma}
+\begin{proof}
+Since \(q\ge J^\ell>2^{53\ell}\) and \(m\le47.11\ell-103\)
+by~\eqref{eq:K}, we have \(d>0\). Put
+\[
+ \rho=\frac r{2^{m+8}},\quad \rho_*=\frac{2^{b-8}}T,\quad
+ u_*=\frac{2^m U-x_0T}{2^d},\quad v_*=\frac{CH}{f2^{2d}} .
+\]
+The first two terms of~\eqref{eq:split}, multiplied by \(2^P\), equal
+\begin{equation}\label{eq:exactcorr}
+ 2^{P-m}x_0+2^{P-2m}(u_*\rho_*-v_*\rho_*^2).
+\end{equation}
+Indeed \(d=b-m-8\), so the terms involving \(x_0\) cancel.
+
+We have \(0<\rho,\rho_*<1/64\) and
+\(|\rho-\rho_*|\le2^{-m-8}\). Since \(U/T<0.043\),
+\(|x_0-2^m U/T|<2\) and hence \(|u_*|<2^{m+9}\). Moreover,
+\(q<T/10^7\) and the bound on \(\delta\) give
+\[
+ |v_*|=C|\delta|(q/2^d)^2
+ <(C/10^{14})2^{2m+16-P/2-120}<2^m.
+\]
+Replacing the parentheses in~\eqref{eq:exactcorr} by \((u-w')\rho\)
+introduces an error bounded by
+\[
+ 2\rho+2\rho^2+
+ \bigl(|u_*|+|v_*|(\rho+\rho_*)\bigr)|\rho-\rho_*|<3.
+\]
+The two floors contribute at most \(2\rho\) and the error in \(v\)
+costs at most \(2\rho^2\). After restoring the scale, rounding, and
+including the quadratic remainder, the total error is less than
+\(3\cdot2^{P-2m}+1/2+2^{-200}<1\).
+\end{proof}
+
+\begin{theorem}[Correctness]\label{thm:rapid}
+Algorithm~\ref{alg:rapid} halts. Every digit string returned represents
+\(\W(N,12)\).
+\end{theorem}
+\begin{proof}
+The integer square root in step 2 gives nearest rounding. Step 3
+rounds an exact quotient in the small case, and Lemma~\ref{lem:round}
+covers the paired case. Proposition~\ref{prop:tail} and
+Theorem~\ref{thm:cell} therefore certify every return in step 5.
+The guard limit bounds the number of passes. The outcome
+\emph{unresolved} is permitted.
+\end{proof}
+
+For the integer rules of steps 2--4, the proof of
+Lemma~\ref{lem:round} gives an error smaller than \(0.50001\)
+in \(x\), and the error in \(y\) is at most \(1/2\).
+Retaining these constants in Proposition~\ref{prop:tail} gives
+\begin{equation}\label{eq:referror}
+ \left|2^{-P}xy-2^G10^n\pi\right|
+ < \frac{C}{2\cdot13\,500\,000}
+ +\frac{0.50001\cdot101}{65536}+2^{-72}+2^{-45}
+ < \frac1{60}-2^{-14}.
+\end{equation}
+This tighter bound will be used for the theoretical comparisons.
+The implementation in Section~\ref{app:measure} uses the one-unit
+factor tolerances of~\eqref{eq:inputs}.
+
+\paragraph{Example.}
+At \(N=32\), starting with \(G=48\) gives \(P=208\),
+\(z=8\,118\,293\,310\,856\) and candidate \texttt{028841971693}.
+The distance to the upper cell boundary is exactly
+\(2.049580171264\) projection units. The upper margin required by
+\eqref{eq:sharp} is \(2.045\), and the lower margin is also satisfied.
+The symmetric test~\eqref{eq:cell} instead requests a second pass
+at \(G=96\), which certifies the same string.
+
+\section{Work and storage}\label{sec:cost}
+We now allow unbounded positions with fixed \(w\) and a fixed
+number of workers. We count bit operations with indexed access. Reading, writing,
+adding or shifting a word of \(\Theta(\log N)\) bits costs \(O(\log N)\).
+Writing \(t\) explicit data bits costs \(\Omega(t)\).
+Assume a regular bound \(\M(t)\) for multiplication, with \(\M(t)/t\)
+nondecreasing. Division and square root cost \(O(\M(t))\)~\cite{brent}.
+We take \(\M(t)=t\log_2(t+2)\) as an upper bound up to
+constants~\cite{harvey}. We assume the local cost \(O(\M(t))\) for
+contiguous operands also when \(t=\Theta(\log N)\), in addition to
+word transfers. Lower charges on specified routines will be stated
+separately.
+
+\subsection{Peak live data}
+\begin{lemma}[Size after the prescribed matches]\label{lem:space}
+In a node of width \(t\) in a tree of \(K\) terms, each of the three
+integers after removing the pairs of Section~\ref{sec:tree} has bit length
+at most
+\[
+ 3t\log_2(K/t)+O(t+\log K).
+\]
+\end{lemma}
+\begin{proof}
+Before cancellation both products are bounded by
+\((\max(J,72)K^3)^t\). The sum in~\eqref{eq:local} has magnitude at most
+\((A+BK)72/(J-72)\), so its cleared numerator costs at most
+\(O(\log K)\) additional bits. For \(a=p^e\le t\) with \(p>3\)
+the node contains at least \(\fl{t/a}-1\) complete periods.
+Each contributes three copies of \(p\) to the common divisor. These
+copies count independently, one for each valuation level of each
+linear factor and each copy in the cube. Thus the bits removed are
+at least
+\[
+ 3\sum_{\substack{p^e\le t\\p>3}}(\fl{t/p^e}-1)\log_2 p
+ =3\log_2(t!)-O(t)=3t\log_2 t-O(t).
+\]
+Indeed the omitted valuations at 2 and 3 are \(O(t)\) by Legendre,
+and \(\sum_{p^e\le t}\log p=O(t)\) by Chebyshev~\cite{tenenbaum}.
+Subtracting proves the bound.
+\end{proof}
+
+\paragraph{Depth-first traversal.}
+Split each half into a fixed number of equal intervals, padding each
+to the next power of two with identity leaves if necessary. Use a
+balanced binary tree within each interval.
+Charge a node \(O(t(1+\log(K/t)))\) bits, absorbing the \(\log K\)
+term even at a leaf. Unfinished merges fit in a constant multiple of
+the same budget by adding the two child sizes. In a depth-first walk,
+one waiting sibling per depth and a bounded number of active values
+therefore use
+\[
+ O\left(\sum_{j\ge0}K(1+j)2^{-j}\right)=O(K)\ \text{bits}.
+\]
+For a fixed number of workers the same bound
+holds for their paths and upper roots. It remains to account for the sieve and temporary divisors.
+
+\subsection{Guard growth and bit complexity}\label{sec:time}
+In Algorithm~\ref{alg:rapid} use \(w\) in place of twelve, remove
+the position and guard limits including the stopping rule in step 6,
+and put \(\lambda=\cl{\log_2(N+2)}\).
+Start with \(G=\lambda+4w+8\). On failure increase \(G\) to
+\(32(n+w+2)\), doubling on any subsequent failure. In the paired
+branch increase \(K\) from~\eqref{eq:K} in increments of 128 until
+\[
+ 47.11K\ge P+256+2\max\{0,\cl{\log_2(A+B(K+1))}-55\}.
+\]
+The extra term on the right compensates for the growth of the linear
+weight even at the halfway index. It preserves the bounds on the
+tail and on \(\delta\) with \(O(\log P)\) additional terms.
+Indeed, if the maximum in the display is \(d_0\), the linear
+weights are at most \(2^{55+d_0}\) through index \(K+1\).
+At \(\ell=K/2\) the extra \(d_0\) bits of decay suffice for the
+halfway bound. Thus~\eqref{eq:referror} continues to hold.
+
+\begin{theorem}\label{thm:work}
+This version terminates and admits an implementation using
+\(O(N\log^3 N)\) bit operations and \(O(N)\) live data bits in
+addition to arithmetic workspace.
+\end{theorem}
+\begin{proof}
+Since the irrationality measure of \(\pi\) is less than eight~\cite{zz},
+for all sufficiently large \(n\) and every integer \(j\),
+\[
+ \left|10^n\pi-j/10^w\right|>10^{-7n-8w}.
+\]
+Indeed, apply the exponent eight to \(j/10^{n+w}\) in lowest terms.
+Rationals of bounded reduced denominator stay a positive distance
+from \(\pi\). At \(G=32(n+w+2)\) this lower bound exceeds
+\(8\cdot2^{-G}\). The error in Lemma~\ref{lem:carry} combined with
+\eqref{eq:approx} is less than three projection units, so the symmetric
+test succeeds on this pass. Irrationality ensures eventual success for
+each of the finitely many remaining positions. Thus at most two passes
+are needed for sufficiently large \(N\), and \(P,K=\Theta(N)\).
+
+By geometric growth, exponentiation by squaring costs \(O(\M(N))\).
+By Lemma~\ref{lem:space}, the root operands have \(O(N)\) bits.
+Thus the square root and the other products and divisions in steps
+2--4 outside the tree also cost \(O(\M(N))\).
+
+A bit sieve through \(6K\) and a sorted list of pairs \((p^e,p)\)
+need \(O(K)\) bits. There are \(O(K/\log K)\) primes and
+\(O(\sqrt K\log K)\) higher powers. Sieving and sorting fit the
+claimed time. At a parent of width \(t\), scan only \(p^e\le6t\).
+Indeed a hit precedes the end of its period by at least \(\lfloor p^e/6\rfloor\)
+indices. Perform a same-index match at 5 in the leaf. Residues
+of the endpoints locate at most three pairs crossing the split per power. The end of a crossing period lies in the right child and
+its start is at or before the split, so only one period can cross.
+This takes \(O(K)\) word divisions per level, each costing
+at most \(O(\log^2 K)\) bit operations. The local list uses
+\(O(t\log K/\log(t+2))\) bits, within the node budget of
+Lemma~\ref{lem:space}. Release it after the merge.
+
+At any depth the tree operands have total length \(O(K\log K)\)
+and maximum length \(O(K)\). Each cancelled prime copy belongs to
+just one crossing or leaf. Across the whole tree these copies occupy
+\(O(K\log K)\) bits in binary. Build each divisor by a balanced
+product tree of depth \(O(\log K)\). At each relative depth their
+aggregate size is again \(O(K\log K)\). Depth-first construction needs
+linear space in each divisor's input length by balancing on bit size.
+For instance, split near half the total bit length, separating a
+single oversized factor if needed.
+Regularity therefore bounds all products and exact divisions by
+\begin{equation}\label{eq:upper}
+ O(\M(K)\log^2 K)=O(N\log^3 N).
+\end{equation}
+For the initial \(G\), the band contains \(O(1)\) diagonals of
+\(O(N/\log N)\) pairs. Each product costs \(O(\lambda\log\lambda)\)
+and contributes to an \(O(\lambda)\)-bit accumulator. The total is
+\(O(N\log\log N)\).
+
+On a wider pass, pack the digits at spacing \(s=2\lambda+b\) bits.
+Each \(c_k<2^s\), so one multiplication of two \(O(N)\)-bit packed
+integers gives the uncarried convolution. Place each required field
+\(k\) at offset \((k-a)\lambda\) in row \(k\bmod\cl{s/\lambda}\).
+Fields within each row are disjoint. Adding the bounded number of rows
+costs \(O(N)\), so the wide projection costs \(O(\M(N))\) and
+uses \(O(N)\) data bits outside the multiplier.
+\end{proof}
+
+\subsection{Cumulative length after complete reduction}\label{sec:barrier}
+
+All logarithms in this subsection are binary. At width \(t\) take
+disjoint intervals \((l,h]\) of \(t\) consecutive indices in
+\(1,\ldots,K\). Call the level \emph{regular} if it misses at most
+\(C_0t\) indices and the right endpoints occupy at most \(C_0\)
+residue classes modulo \(t\), for a fixed \(C_0\). Aligned blocks
+with a terminal partial block omitted provide an example. The same
+condition holds inside a fixed number of balanced subtrees after their
+partial blocks are dropped.
+
+\begin{theorem}[Length of the reduced local sums]\label{thm:volume}
+Write the local sum~\eqref{eq:local} in lowest terms as
+\(\lag(l,h)=u_{l,h}/v_{l,h}\), with \(v_{l,h}>0\).
+On any regular level of integer width \(1\le t\le\sqrt K\), uniformly
+in \(t\),
+\begin{align}
+ \sum_{(l,h]}\log v_{l,h}
+   &=3K\log(K/t)+O(K),\label{eq:denlevel}\\
+ \sum_{(l,h]}\log|u_{l,h}|
+   &=3K\log(K/t)+(K/t)\log K+O(K).\label{eq:numlevel}
+\end{align}
+For either \(a_{l,h}=v_{l,h}\) or \(a_{l,h}=|u_{l,h}|\), taking
+one such level at every dyadic width through \(\sqrt K\) gives
+\begin{equation}\label{eq:volume}
+ \sum_{\substack{t=2^j\le\sqrt K\\ j\ge0}}
+ \ \sum_{h-l=t}\bits(a_{l,h})
+   =\frac98 K(\log K)^2+O(K\log K).
+\end{equation}
+The inner sum runs over the selected intervals. On these same
+levels the numerator excess is
+\begin{equation}\label{eq:excess}
+ \sum_{t=2^j\le\sqrt K}\ \sum_{h-l=t}
+ \bigl(\bits(|u_{l,h}|)-\bits(v_{l,h})\bigr)
+      =2K\log K+O(K),
+\end{equation}
+where the dyadic widths start at one.
+\end{theorem}
+\begin{proof}
+\emph{A local congruence.}
+Let \(p>12t\) be prime, \(p\nmid R\), and suppose \(p\mid k\)
+for \(l<k\le h\). This multiple is unique. None of the three linear factors of any
+\(p_i\) in the node vanishes modulo \(p\). Subtracting \(6k\) or
+\(2k\) from the three linear factors leaves nonzero integers of
+absolute value below \(p\). Put \(r=h-k\) and \(H_r=R^{3r}S_r\).
+The multinomial expression in~\eqref{eq:chud} makes \(H_r\) a positive
+integer with \(\log H_r=O(r+1)\).
+
+In the raw numerator \(T(l,h)\), all summands before \(k\) contain
+\(q_k\). At index \(k+j\) the weight reduces to \(A+Bj\), and the
+products after \(k\) reduce to those starting at index one. Thus
+\[
+ T(l,h)\equiv(-1)^k p(l,k)J^r(r!)^3 S_r\pmod p .
+\]
+The denominator of \(S_r\) is invertible modulo \(p\). Since
+\(24J=R^3\), this gives
+\begin{equation}\label{eq:cong}
+ 24^r T(l,h)\equiv(-1)^k p(l,k)(r!)^3 H_r\pmod p .
+\end{equation}
+Consequently \(p^3\mid v_{l,h}\) unless \(p\mid H_r\).
+
+\emph{Exceptional primes.}
+Give every multiple of \(p\) weight \(3\log p\). Mertens' estimate
+and Chebyshev's bound~\cite{tenenbaum} yield
+\[
+ 3\sum_{\substack{12t<p\le K\\p\nmid R}}\lfloor K/p\rfloor\log p
+ =3K\log(K/t)+O(K).
+\]
+Each missing index \(k\) costs at most
+\(3\sum_{p\mid k}\log p\le3\log K\), hence \(O(t\log K)=O(K)\)
+in total. For fixed \(r,p\), the
+possible \(k=h-r\) lie in boundedly many classes modulo \(t\).
+As \((t,p)=1\), each class contains at most \(K/(pt)+1\) multiples.
+The sum of \(\log p\) over distinct prime divisors of \(H_r\) is at
+most \(\log H_r\). Hence the entire exceptional weight is bounded by
+\[
+ O\left((K/t^2+1)\sum_{0\le r<t}\log H_r\right)
+       =O(K+t^2)=O(K).
+\]
+This proves the lower bound in~\eqref{eq:denlevel}. For the upper
+bound the raw denominator is at most \((JK^3)^t\). The prescribed
+matches in Lemma~\ref{lem:space} remove at least \(3t\log t-O(t)\)
+bits, leaving at most \(3t\log(K/t)+O(t)\) per denominator.
+Complete reduction can only decrease this value.
+
+\emph{Numerators.}
+Since \(5/J\le p_i/q_i<72/J\) and successive linear weights after
+index one have ratio below two, the absolute local sum lies between
+\(1-144/J\) times its first term in magnitude and that magnitude.
+Thus \(\log|\lag(l,h)|=\log(l+1)+O(1)\) uniformly. In increasing
+order of left endpoints, \(l_i\ge(i-1)t\). For \(m=K/t+O(1)\) nodes,
+\[
+ \log((m-1)!)+(m-1)\log t
+ \le\sum_{i=1}^m\log(l_i+1)\le m\log K .
+\]
+Stirling's estimate gives \((K/t)\log K+O(K/t+\log K)\) for the
+middle expression. Adding~\eqref{eq:denlevel} proves~\eqref{eq:numlevel}.
+
+\emph{Dyadic summation.}
+Let \(L=\log K\), \(d=\lfloor L/2\rfloor\). Then
+\[
+ 3K\sum_{j=0}^{d}(L-j)
+ =3K(d+1)(L-d/2)=\tfrac98 KL^2+O(KL).
+\]
+For the difference of the entries, use the estimate of
+\(\sum_i\log(l_i+1)\) directly. The terms \((K/t)L\) sum to
+\(2KL+O(\sqrt K L)\), and
+\(\sum_{j=0}^d O(K/2^j+L)=O(K)\). Replacing logarithms by bit
+lengths adds at most one bit per magnitude on \(O(K)\) nodes.
+This proves~\eqref{eq:volume} and~\eqref{eq:excess}.
+\end{proof}
+
+The two entries together thus account for
+\(\tfrac94 K(\log_2 K)^2+O(K\log K)\) bits on these levels alone.
+An algorithm that explicitly writes both entries at every node cannot
+attain \(O(N\log N)\) work by further local reduction, since
+\(K=\Theta(N)\). This conclusion concerns cumulative writes.
+Section~\ref{sec:cost} gives a linear upper bound on peak live data.
+
+\paragraph{A longer range.}
+The same estimate of exceptional weight is \(O(K+t^2)\) before
+imposing \(t\le\sqrt K\). The other errors in~\eqref{eq:denlevel}
+remain \(O(K)\) through \(t\le\sqrt{K\log K}\), since
+\(t\log K=O(K)\) there. On dyadic levels through this larger cutoff
+the errors sum to \(O(K\log K)\) by geometric summation.
+Putting \(d=\fl{(L+\log L)/2}\) in \(3K(d+1)(L-d/2)\) therefore
+gives, for either entry,
+\[
+ \tfrac98 KL^2+\tfrac34 KL\log L+O(KL),\qquad L=\log_2 K .
+\]
+The second term here comes from the additional levels.
+
+\subsection{A common shift through all levels}\label{sec:shift}
+A finite average over the positions of the block boundaries gives
+a longer range still. For \(D_0=\fl{\log_2 K}\), choose an integer
+\(s\) uniformly in \(0,\ldots,2^{D_0}-1\). For each \(t=2^j\le K\)
+use all full intervals \((l,h]\subseteq(0,K]\) of length \(t\) with
+\(h\equiv s\pmod t\). The same \(s\) is used at every level, so
+each selected interval of length \(2t\) has both children in the
+grid. Write \(B_v(s)\) and \(B_u(s)\) for the total lengths of
+the reduced denominators and absolute numerators on these grids.
+
+\begin{theorem}[Shifted dyadic levels]\label{thm:shift}
+For \(a=u,v\) and \(L=\log_2 K\),
+\[
+ \mathbb E_s\bigl|B_a(s)-\tfrac32 KL^2\bigr|=O(KL).
+\]
+In particular, with one uniform implied constant, at least half of
+the shifts satisfy \(B_a(s)=\tfrac32 KL^2+O(KL)\) for both entries
+simultaneously. For every shift,
+\(B_u(s)-B_v(s)=2KL+O(K)\).
+\end{theorem}
+\begin{proof}
+For this proof all logarithms are binary. At fixed width \(t\)
+let \(B_{v,t}(s)\) denote the denominator contribution.
+The raw denominator and matching estimates in the proof of
+Theorem~\ref{thm:volume} apply for every \(t\le K\), giving
+\(B_{v,t}(s)\le3K\log(K/t)+O(K)\) at every width. The prime
+weight before exceptions is \(3K\log(K/t)+O(K)\), also when
+\(12t>K\), for then the sum is empty and \(\log(K/t)=O(1)\).
+Each omitted end of length \(a<t\), ending at \(h\), costs at most
+\(3\log\binom ha\le3K\). Indeed a prime \(p>12t\) occurs at most
+once there and cannot divide \(a!\).
+
+For fixed \(r<t\), prime \(p>12t\) dividing \(H_r\) with
+\(p\nmid R\), and multiple \(k\) of \(p\), the exceptional
+incidence at \(k\) requires \(s\equiv k+r\pmod t\).
+Its probability is at most \(1/t\). Thus the expected lost
+weight from exceptions is at most
+\[
+ \frac{3K}{t}\sum_{r<t}\sum_{\substack{p\mid H_r\\p>12t}}
+       \frac{\log p}{p}
+ \le \frac{K}{4t^2}\sum_{r<t}\log H_r=O(K).
+\]
+No independence between levels is needed. The one-sided uniform
+upper bound and the expected lower bound give
+\(\mathbb E_s|B_{v,t}(s)-3K\log(K/t)|=O(K)\).
+Summing over \(j=0,\ldots,D_0\) costs \(O(KL)\) in error, and
+\(3K\sum_{j=0}^{D_0}(L-j)=\tfrac32 KL^2+O(KL)\).
+The two entry lengths differ by \(O(\log K)\) per node, across
+\(O(K)\) nodes. This proves the assertion for the numerators too.
+Markov's inequality for the sum of the two absolute deviations
+gives the simultaneous estimate. For the excess, the \(O(\sqrt K)\)
+nodes beyond the range of~\eqref{eq:excess} contribute only
+\(O(\sqrt K\log K)\).
+\end{proof}
+
+The assertion through all widths is about a common shift chosen
+from this finite family. Theorem~\ref{thm:volume} applies to every
+regular grid in its stated range, including the unshifted one.
+
+\subsection{Cost of dense merges}\label{sec:dense}
+Suppose the implementation of Theorem~\ref{thm:work} performs
+the merges of Section~\ref{sec:tree} separately on regular levels of
+complete sibling pairs at every dyadic child width between
+\(K^{1/4}\) and \(\sqrt K\), with a uniform regularity constant. Charge each balanced multiplication of
+comparable operand lengths \(s\) at \(\Theta(s\log(s+2))\) uniformly
+on the actual operands. Under this additional hypothesis the factor
+routine costs \(\Theta(N\log^3 N)\).
+
+Indeed, take dyadic child widths \(K^{1/4}\le t\le\sqrt K\) and put
+\(B_t=3t\log_2(K/t)\). Both reduced lengths are bounded by
+\(B_t+Ct\) for a uniform \(C\), by Lemma~\ref{lem:space}. Their
+respective total deficits from this bound are \(O(K)\) by
+Theorem~\ref{thm:volume}. Among \(m\asymp K/t\) children, at most
+\(O(m/\sqrt{\log K})\) have either deficit above \(t\sqrt{\log K}\).
+The stored entries dominate the reduced ones and obey the same upper
+bound. A parent removes at most three copies per prime power up to
+\(12t\), so \(\log_2 g=O(t)\) by Chebyshev's bound. In all but
+\(o(m)\) pairs, both operands of \(T_L(q_R/g)\) therefore have
+\((1+o(1))B_t\) bits. Their charges sum to \(\Omega(K\log^2 K)\)
+per level over \(\Theta(\log K)\) levels. The upper bound follows
+from~\eqref{eq:upper}.
+
+\section{Two evaluations of the same decimal test}\label{sec:matched}
+
+Fix \(w\). At each position both algorithms construct the integer
+factors of Sections~\ref{sec:factors} and~\ref{sec:time} from scratch.
+They use the same initial guard, the same test and the same rule
+for increasing precision. We compare the cost of deciding this test
+on the first pass. On every subsequent pass they use the same direct
+evaluation in \(O(\M(P+G))\) time. Fix a common deterministic
+implementation of the factor computation in Theorem~\ref{thm:work}
+and charge identical calls identically. In this section write
+\[
+ B_w=10^w,\quad U=2^G,\quad H=U/B_w,\quad
+ V=2^{-P}xy,\quad \tau=U10^n\pi,\quad \alpha=\pi/\sqrt D .
+\]
+Write \(d_H(v)\) for the distance to \(H\mathbb Z\).
+
+\subsection{An adaptive enclosure}
+For the current factors put
+\begin{equation}\label{eq:adaptive}
+ E=\min\left\{\frac1{60}-2^{-14},\frac{x+1+2y}{2^{P+1}}\right\}.
+\end{equation}
+We have
+\begin{equation}\label{eq:adaptiveerror}
+ |V-\tau|<E,\qquad 0<E-\alpha/2\le(1+y)2^{-P}.
+\end{equation}
+Indeed, \(C/A<\alpha<C/S_1\) gives \(0.0314<\alpha<0.03141\).
+The reciprocal rounding and series tail estimates of
+Section~\ref{sec:factors} give
+\[
+ |x-2^P\alpha|<0.50001+C2^{-9}/10^{14}<1.
+\]
+With \(y_*=U10^n\sqrt D\), nearest rounding gives
+\[
+ |V-\tau|\le |2^{-P}x-\alpha|y+\alpha|y-y_*|
+          < 2^{-P}y+\alpha/2.
+\]
+Now use \(\alpha<(x+1)2^{-P}\) and~\eqref{eq:referror}.
+The second inequality in~\eqref{eq:adaptiveerror} follows by
+bounding \(x\) on both sides.
+
+Accept if \(d_H(V)\ge E\), returning \(\fl{V/H}\bmod B_w\).
+Otherwise increase \(G\) as in Section~\ref{sec:time} and recompute
+all quantities. By~\eqref{eq:adaptiveerror} the accepted cell contains
+\(\tau\) in its interior. The separation in Theorem~\ref{thm:work}
+gives \(d_H(\tau)>8\) on the second pass for all sufficiently large
+\(N\). For each fixed position this distance tends to infinity
+as \(G\) grows, by irrationality. Thus this rule also terminates.
+
+\paragraph{Direct evaluation.}
+It suffices to obtain \(xy\bmod 2^{P+G}\). For example, for
+\(i+j=P+G\), \(x=x_0+2^i x_1\), \(y=y_0+2^j y_1\), one may use
+\[
+ xy\equiv x_0y+2^i x_1y_0\pmod{2^{P+G}}.
+\]
+All high bits may be discarded. The direct algorithm need never
+construct a decimal prefix.
+
+\paragraph{Evaluation by a band.}
+On the first pass put \(\lambda=\cl{\log_2(N+2)}\),
+\(G=\lambda+4w+8\), \(c=\lambda+17\) and \(\eta=2^{-c}\).
+Using the digits of Section~\ref{sec:projection}, define
+\[
+ a_c=\max\left(0,\fl{\frac{P-\lambda-b-c}{\lambda}}\right),
+ \qquad V_c=2^{-P}\sum_{k\ge a_c}c_k\beta^k .
+\]
+Only fields \(k<e\) are needed modulo \(U\). Keep the fractional
+bits. The geometric sum in Lemma~\ref{lem:carry} now gives
+\(0\le V-V_c<\eta\). Use the following rule.
+\begin{equation}\label{eq:screen}
+ \begin{array}{ll}
+ d_H(V_c)\ge E+\eta & \text{accept the cell of }V_c,\\
+ d_H(V_c)< E-\eta & \text{increase precision},\\
+ \text{otherwise} & \text{evaluate the direct test at this precision}.
+ \end{array}
+\end{equation}
+Distance to a fixed set is \(1\)-Lipschitz. In the first case the
+segment from \(V_c\) to \(V\) stays in one cell. In the second case
+the direct test must fail. In the third case, called a \emph{fallback},
+either outcome remains possible. The two algorithms therefore agree
+on every precision decision, including ties.
+
+The band contains \(O(1)\) diagonals, and \(P-\lambda a_c=O(\lambda)\).
+As in Theorem~\ref{thm:work}, forming the band costs \(O(N\log\log N)\).
+The comparisons with~\eqref{eq:adaptive} take \(O(N)\) bit operations
+by clearing the dyadic denominators and the fixed factors \(60\)
+and \(B_w\). The extra live data fit in \(O(N)\) bits.
+
+\subsection{Separation of the fallbacks}
+Let \(\mathcal F\) be the set of positions requiring the third
+line of~\eqref{eq:screen}. Subscripts indicate first-pass values.
+
+\begin{theorem}[Spacing for the adaptive test]\label{thm:spacing}
+For every \(N\ge2^{25}\), the interval of integer positions
+\[
+       [N,N+\fl{\log_{10}(N+2)}]
+\]
+contains at most one member of \(\mathcal F\). In particular
+\(\#(\mathcal F\cap[X,2X))=O(X/\log X)\).
+\end{theorem}
+\begin{proof}
+The excess in the rational upper approximation to \(\log_2 10\)
+in Section~\ref{sec:precision} gives
+\[
+ P_N\ge n\log_2 10+G_N+16+\lambda_N .
+\]
+Indeed, \(10^{21306}<2^{70777}\) and
+\(70777/21306<3.3219281\). For \(m=\fl{\log_2 N}\ge25\),
+\(9\cdot10^{-7}(2^m-1)>m+2\ge\lambda_N\), by induction.
+Also \(y_N\le101\cdot 2^{G_N}10^n\).
+
+At a fallback, \(|d_{H_N}(V_N)-E_N|\le2\eta_N\).
+Choose a nearest \(b_N\in H_N\mathbb Z\) and the sign
+\(\sigma_N\in\{-1,1\}\) of \(V_N-b_N\). We have
+\(|\tau_N-b_N|<2E_N+2\eta_N<1\). By~\eqref{eq:adaptiveerror}
+and \(|V_N-\alpha y_N|<y_N2^{-P_N}\),
+\begin{align}
+ \left|\alpha y_N-b_N-\sigma_N\alpha/2\right|
+ &<2\eta_N+(1+2y_N)2^{-P_N}\notag\\
+ &\le204\cdot 2^{-16-\lambda_N}
+ <\frac1{256(N+2)} .\label{eq:parity}
+\end{align}
+
+Suppose \(N\) and \(M=N+j\) both require fallback, where
+\(1\le j\le\fl{\log_{10}(N+2)}\). Then
+\(d=10^j2^{G_M-G_N}\) is even and \(d\le2(N+2)\), since
+\(\lambda_M-\lambda_N\in\{0,1\}\). We have
+\(\tau_M=d\tau_N\) and \(db_N\in H_M\mathbb Z\).
+Now
+\[
+ |db_N-b_M|<d+1<H_M,\qquad H_M\ge256(M+2).
+\]
+Hence \(db_N=b_M\). Subtracting \(d\) times~\eqref{eq:parity}
+at \(N\) from the corresponding approximation at \(M\) gives
+\[
+ \alpha\left|y_M-dy_N-\frac{\sigma_M-d\sigma_N}{2}\right|
+ <\frac{d+1}{256(N+2)}<\frac3{256}<\frac\alpha2 .
+\]
+This is impossible. The difference \(y_M-dy_N\) is integral and the
+numerator of the fraction is odd. Applying this argument at the
+earlier of any two fallbacks proves the interval assertion, since
+the proposed gap is nondecreasing. The counting bound follows.
+\end{proof}
+
+\subsection{What the spacing saves}
+Let \(C_N\) be the incremental bit cost of the direct first-pass
+residue and test, excluding the common factor and bound construction.
+Use the same direct routine on a fallback. Let \(T_D,T_B\) be total
+costs including all later passes, for independent requests with
+no reuse between positions.
+
+\begin{corollary}[Cost of identical decisions]\label{cor:comparison}
+For fixed \(w\),
+\begin{equation}\label{eq:gap}
+ T_D(N)-T_B(N)=\mathbf{1}_{\{N\notin\mathcal F\}}C_N
+                    +O(N\log\log N).
+\end{equation}
+If \(C_N=\omega(N\log\log N)\) on the actual inputs, the band
+algorithm costs strictly less in total over every sufficiently late
+pair \(N,N+1\). If \(C_N=\Theta(N\log N)\) uniformly, the saving
+per such pair is \(\Theta(N\log N)\). In this latter case, over
+\(X\le N<2X\), the first-pass projections cost \(O(X^2\log\log X)\)
+for the band and \(\Theta(X^2\log X)\) for direct evaluation.
+\end{corollary}
+\begin{proof}
+All work except the first projection cancels, giving~\eqref{eq:gap}.
+At least one direct evaluation is avoided in every sufficiently late
+pair by Theorem~\ref{thm:spacing}. Under the uniform charge, the
+\(O(X/\log X)\) fallbacks in the stated range cost \(O(X^2)\) in
+aggregate, in addition to the \(O(X^2\log\log X)\) spent on bands.
+\end{proof}
+
+A fallback can make an individual request more expensive. The threshold
+\(2^{25}\) bounds spacing only. The charge on \(C_N\) is a hypothesis
+on a specified routine. A multiplication upper bound alone cannot
+supply its lower bound. Under both the uniform charge and the dense
+merge hypothesis of Section~\ref{sec:dense}, each total cost is
+\(\Theta(N\log^3 N)\). The fraction saved over consecutive pairs
+then tends to zero as \(\Theta(1/\log^2 N)\).
+
+\paragraph{A second way to screen the direct test.}
+A competitor can also use short slices of \(y\) in place of
+diagonals. Set \(f=\lambda+\cl{\log_2 u}+c\), and form
+\[
+ z_i=\fl{y2^{i\lambda-P+f}}\bmod 2^{G+f},\qquad
+ W=2^{-f}\left(\sum_{i=0}^{u-1}x_i z_i\bmod 2^{G+f}\right).
+\]
+Before modular reduction the floors lose less than
+\(u2^{\lambda-f}\le\eta\) in the scaled product. Each slice can be
+read in \(O(\lambda)\) bit operations. This gives the same decision
+rule, spacing proof and \(O(N\log\log N)\) screening cost.
+Consequently Corollary~\ref{cor:comparison} gives no separation
+between the band and an arbitrary algorithm for the test.
+
+\subsection{Roots computed with a small rounding error}\label{sec:rootvariant}
+The half-integer argument extends to a root that may differ from
+nearest rounding. Suppose the first pass supplies integers with
+\[
+ |x-2^P\alpha|<2,\qquad |y-y_*|\le\rho,\qquad
+ \rho\in\{33/64,65/64\}.
+\]
+Both evaluations use the same \(\rho\), chosen according to the
+root routine at each position. The first bound follows from
+\eqref{eq:inputs} and the series tail estimate. The choices of
+\(\rho\) cover, respectively, a small excess over nearest rounding
+and the one-unit guarantee in~\eqref{eq:inputs}. Use
+\[
+ E'=\frac{\rho(x+2)+2y}{2^P}
+\]
+in both first-pass tests. On later passes use the integer reference
+rules. We have \(|V-\tau|<E'\) and
+\(0<E'-\rho\alpha<(4\rho+2y)2^{-P}\). In particular \(E'<1/25\)
+by \(y\le101\cdot2^G10^n\) and the original lower bound on \(P\).
+
+\begin{proposition}\label{prop:rootvariant}
+The spacing conclusion of Theorem~\ref{thm:spacing} holds for these
+tests for \(N\ge2^{26}\). Corollary~\ref{cor:comparison} holds with
+the corresponding first-pass costs.
+\end{proposition}
+\begin{proof}
+At \(m=\fl{\log_2 N}\ge26\) we have
+\(9\cdot10^{-7}(2^m-1)>m+12\), so \(P_N\) has ten extra bits
+beyond the lower bound in the spacing proof. At a fallback,
+\[
+ |\alpha y_N-b_N-\sigma_N\rho_N\alpha|
+ <2\eta_N+(4\rho_N+4y_N)2^{-P_N}<2^{-15-\lambda_N},
+\]
+since \(1+(4\rho+404)2^{-10}<2\).
+As before \(|\tau_N-b_N|<1\), so two nearby fallbacks imply
+\(db_N=b_M\). Subtraction now gives
+\[
+ \alpha|y_M-dy_N-(\rho_M\sigma_M-d\rho_N\sigma_N)|
+ <3\cdot2^{-15}<\alpha/64 .
+\]
+This is impossible since \(64(\rho_M\sigma_M-d\rho_N\sigma_N)\)
+is odd. The cost argument is unchanged.
+\end{proof}
+
+\subsection{Comparison with prefix computation}
+An accepted full product gives the prefix integer
+\(\fl{B_wV/U}=\fl{10^{n+w}\pi}\). Balanced conversion by splitting at
+powers of ten writes \(\Theta(N)\) bits per level over
+\(\Theta(\log N)\) levels at fixed output widths. Charging each
+width-\(s\) split at \(\Theta(s\log(s+2))\) gives \(\Theta(N\log^2 N)\)
+additional work. Both window algorithms avoid this conversion.
+
+The leading cost also depends on how one computes \(\pi\). The
+arithmetic-geometric mean gives \(p\) bits in \(O(\M(p)\log p)\)
+operations~\cite{agm}. For \(q=n+w\) start at \(p=32q+O(1)\), enclose
+\(\pi\) with error at most \(2^{-p}\), and double \(p\) if the endpoints
+give different floors after scaling by \(10^q\). By
+Theorem~\ref{thm:work}, \(\operatorname{dist}(10^q\pi,\mathbb Z)>10^{-7q}\)
+for all sufficiently large \(q\), while \(10^q2^{1-p}=o(10^{-7q})\).
+The first enclosure then suffices. Including balanced conversion gives
+an \(O(N\log^2 N)\) full-prefix algorithm.
+The numerical checks use this approach for small windows.
+
+\clearpage
+\section{From Rapid to Delta}\label{app:measure}
+
+\subsection{Computing the same window}
+The C++ implementations share the shift in~\eqref{eq:inputs}, the
+band~\eqref{eq:band} and the symmetric test~\eqref{eq:cell}.
+They start at \(G=96\), double the guard on failure and report an
+unresolved cell if the next guard exceeds \(4096\).
+Every timed extraction below passed on its first attempt. No request
+used stored digits, prime products or transforms from another request.
+
+\paragraph{Rapid.}
+The implementation of Algorithm~\ref{alg:rapid} evaluates the two
+factors concurrently, using a refined reciprocal and an inverse square
+root. The tolerances in Lemma~\ref{lem:round} and~\eqref{eq:inputs}
+allow these substitutions. At \(N=10^8\) the precision is
+\(P=332\,193\,056\) bits and the series has \(7\,051\,521\) terms.
+The operands have about \(5.19\) million 64-bit limbs each.
+Equation~\eqref{eq:edges} gives \(a=5\,190\,515\) and \(e=5\,190\,518\).
+Just three diagonals, about \(15.6\) million limb products, remain.
+
+\paragraph{Delta.}
+Multiplying \(Q_j\) in~\eqref{eq:Q} by
+\(2^{3s_2(j)}3^{s_3(j)}\) gives \(R^{3j}\).
+In this normalization the denominator for twice the length is the
+square of the first denominator. In~\eqref{eq:split} one can thus take
+\(q=R^{3\ell}\), \(f=1\), \(T=qS_\ell\) and \(H=q^2\delta\).
+Delta shares powers at each level and shortens only the branch ending
+at \(K\). It releases each child after use and limits simultaneous
+large products. The Grid build chooses a transform length and number
+of primes to minimize the storage of the transforms among admissible
+plans. Its coarser rounding of the term count gives \(7\,052\,289\)
+terms at \(10^8\) with the same \(P\) as Rapid.
+
+The Wide build extends the index range to \(10^9\) by widening the
+integer arithmetic at the leaves. At that position \(P=3\,321\,929\,120\)
+and \(K+1=70\,514\,689\). Fold retains these widths, stores a reciprocal
+in transform form and permits a shorter cyclic product for the signed
+residual. The supplement derives the error bound for shortening the
+branch and the exact reconstruction used by Fold~\cite{impl}.
+
+\paragraph{Scope of the cost model.}
+Every Delta run used the original series at transformation depth zero.
+The corresponding scalable tree has the \(O(N\log^3 N)\) bit-work
+bound of Theorem~\ref{thm:work}. The separate \(O(N\log^2 N)\)
+analysis of a variable-depth Landen algorithm~\cite{landen} allows
+unbounded indices and guards. None of these timings tests that
+asymptotic regime. Corollary~\ref{cor:comparison} concerns two ways
+to decide the same test after forming the factors. The experiments
+below compare complete programs with different series routines.
+
+\subsection{Matched decimal queries}
+
+The requested answer was \(\W(N,12)\). The y-cruncher worker computed
+the prefix through place \(N+11\) in RAM and we read its final twelve
+digits. We timed the extractors from arithmetic initialization through
+certification and used the worker's \emph{Total Computation Time},
+including decimal conversion~\cite{yeefaq}. These timers exclude
+process launch, digit-file output and external comparison of the
+strings. Peak RAM is the Windows peak working set of the process.
+
+\begin{table}[!t]
+\centering
+\caption{Twelve digits of \(\pi\) from a fresh process. Each row is one
+completed round. The paired columns give seconds and peak working set
+in MiB. Rapid used the default Chudnovsky mode. Grid, Wide and Fold
+are Delta builds and have two controls each~\cite{rapiddata,deltadata}.}
+\label{tab:raw}
+\medskip
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Extractor} &
+ \multicolumn{2}{c}{\yc{} standard} &
+ \multicolumn{2}{c}{\yc{} reduced}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\(N\) & Series & Run & s & MiB & s & MiB & s & MiB\\
+\midrule
+\(10^8\) & Rapid A & 1 & 3.289 & 973.4 & 4.182 & 513.0 & -- & --\\
+\(10^8\) & Rapid A & 2 & 3.578 & 913.5 & 4.040 & 513.0 & -- & --\\
+\(10^8\) & Rapid A & 3 & 3.446 & 878.4 & 4.098 & 513.1 & -- & --\\
+\(10^8\) & Rapid A & 4 & 3.455 & 932.0 & 4.251 & 513.0 & -- & --\\
+\(10^8\) & Rapid A & 5 & 3.303 & 989.7 & 4.024 & 513.0 & -- & --\\
+\(10^8\) & Rapid A & 6 & 3.100 & 945.7 & 3.899 & 513.1 & -- & --\\
+\midrule
+\(10^8\) & Rapid B & 1 & 3.253 & 950.5 & 4.626 & 513.0 & -- & --\\
+\(10^8\) & Rapid B & 2 & 3.266 & 924.1 & 4.077 & 513.0 & -- & --\\
+\(10^8\) & Rapid B & 3 & 3.200 & 962.1 & 4.303 & 513.0 & -- & --\\
+\(10^8\) & Rapid B & 4 & 3.332 & 880.0 & 3.900 & 513.0 & -- & --\\
+\(10^8\) & Rapid B & 5 & 3.440 & 967.8 & 4.468 & 513.1 & -- & --\\
+\(10^8\) & Rapid B & 6 & 3.528 & 953.6 & 4.198 & 513.1 & -- & --\\
+\midrule
+\(10^8\) & Grid & 1 & 3.144 & 450.4 & 3.837 & 513.0 & 3.750 & 495.5\\
+\(10^8\) & Grid & 2 & 3.252 & 451.5 & 3.687 & 513.0 & 3.858 & 495.7\\
+\(10^8\) & Grid & 3 & 3.036 & 451.9 & 3.740 & 513.0 & 3.794 & 495.6\\
+\(10^8\) & Grid & 4 & 3.047 & 453.3 & 3.816 & 513.0 & 4.059 & 495.5\\
+\midrule
+\(10^9\) & Wide & 1 & 61.423 & 4905.4 & 62.726 & 4688.3 & 55.303 & 4688.3\\
+\(10^9\) & Wide & 2 & 52.978 & 4914.4 & 57.064 & 4687.8 & 57.541 & 4679.3\\
+\midrule
+\(10^9\) & Fold & 1 & 55.874 & 4232.4 & 55.667 & 4687.7 & 57.602 & 4687.5\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The host ran 64-bit Windows on an AMD Ryzen 7 5700 with eight cores
+and sixteen logical processors. Each program had access to all sixteen
+logical processors at normal priority and requested sixteen workers.
+The C++ extractors used GMP and FLINT 3.6.0. The worker was y-cruncher
+v0.8.7 build 9547-icx, 19-ZN2 Kagari~\cite{yeealg}. Each process started
+in an empty directory. The operating system's file cache remained
+available.
+
+Rapid A used each launch order once in a three-program experiment.
+Rapid B used six rounds at each of seven positions with launch order
+balanced between the two programs. Each Delta round used both
+Chudnovsky modes. The order reversed within each pair of rounds.
+The sizes were known during tuning. We compare each build only with
+the controls in its own round.
+
+\paragraph{One hundred million.}
+Every program returned \texttt{221505880957}. Rapid took less time
+and more resident memory in all twelve pairs. Its entire computation
+also took less time than the worker's \(\pi\) stage alone. The final
+projection took \(2.59\)--\(3.60\) ms. Across the full 48 pairs of the
+two Rapid series the extractor was quicker in 35, losing all twelve
+comparisons below one million~\cite{rapiddata}.
+
+Grid took less time and less peak RAM than both modes in all four
+rounds at \(10^8\). Its longest time was \(3.252\) s against a shortest
+control time of \(3.687\) s. Its largest working set was \(453.3\) MiB
+against a smallest control peak of \(495.5\) MiB. The same ordering
+held in four rounds each at \(10^7\) and \(31\,622\,777\)~\cite{deltadata}.
+
+\paragraph{One billion.}
+Every completed process returned \texttt{964388311964}. Wide was
+quicker in three of four comparisons and used more memory in all four.
+In the sole complete Fold round, Fold used \(4232.4\) MiB, about
+\(455\) MiB less than either control. It took \(0.207\) s longer than
+the standard mode and \(1.728\) s less than the reduced-memory mode.
+The reverse round stopped after the reduced-memory run, during the
+standard run. Its archive lacks the closing integrity check. Available
+physical memory on the host fell below \(1\) GiB in several runs and
+reached \(0.6\) MiB in the first Wide run. These observations leave
+the speed ordering at \(10^9\) unsettled. Agreement on a window checks
+those digits alone. It cannot verify the entire prefix.
+
+\subsection{Rounding in the two algorithms}
+The tighter test in Section~\ref{sec:matched} depends on the rounding
+of the root. For instance, take \(N=178\), \(G=108\), \(P=788\)
+and \(K=18\). The initial rule gives this guard for \(w=23\).
+The factor routines themselves are independent of \(w\) at fixed \(G\).
+For the optimized Rapid factors an integer squaring check gives
+\[
+ 0.50008<\sqrt Y-y<0.50009,\qquad E<\tau-V<1/60 .
+\]
+For the latter comparison use \(S_{19}<S_\infty<S_{18}\) and
+\((V+E)S_{18}<C\sqrt Y<(V+1/60)S_{19}\).
+Thus~\eqref{eq:adaptiveerror} would fail for these factors.
+These factors do satisfy the hypotheses of
+Proposition~\ref{prop:rootvariant}. The C++ program uses the
+wider tolerance of Proposition~\ref{prop:tail}. With \(G=108\)
+specified explicitly it certifies the twelve digits
+\texttt{559644622948}.
+
+The supplement bounds the outer root correction, for a shift of
+\(s\ge8\) bits, by \(1/2+2^{1-s}+2^{-70}<33/64\) in units of
+the result. This estimate covers the accelerated branch. A fallback
+to ball arithmetic with radius at most \(1/2\) guarantees only a
+one-unit bound after rounding the midpoint. The choice
+\(\rho=65/64\) in Proposition~\ref{prop:rootvariant} covers that case.
+Neither adaptive test was used for Table~\ref{tab:raw}.
+
+\section{Conclusion}
+Even after complete reduction the two entries on the regular levels
+through \(\sqrt K\) occupy \(\tfrac94 K(\log_2 K)^2+O(K\log K)\)
+bits in aggregate. Writing all these fractions already exceeds the
+\(O(N\log N)\) cost of multiplying the two final factors. One question is
+whether the reciprocal correction can be certified directly from
+a shorter representation of the series.
+
+For the last product, Theorem~\ref{thm:spacing} controls how
+frequently the band needs help to decide the same adaptive test
+as direct evaluation. It remains open here whether that decision
+can always be made in \(o(N\log N)\) bit operations on the first pass.
+
+\paragraph{Reproducibility.}
+The companion guide links the source, build instructions, arithmetic
+checks and records~\cite{rapiddata,deltadata}. The script
+\texttt{check\_table.py} regenerates the numerical rows of
+Table~\ref{tab:raw} from the recorded observations. The archives identify
+the timed binaries by hash. A separate Rapid build passed the window
+tests with a different binary hash.
+
+\paragraph{Use of software.}
+OpenAI Codex assisted with mathematical derivations, implementation,
+verification and drafting.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{bbp} D. H. Bailey, P. B. Borwein and S. Plouffe.
+\href{https://doi.org/10.1090/S0025-5718-97-00856-9}{On the rapid computation of various polylogarithmic constants}.
+\emph{Mathematics of Computation} \textbf{66} (1997), 903--913.
+
+\bibitem{plouffe} S. Plouffe.
+\href{https://arxiv.org/abs/0912.0303}{On the computation of the \(n\)th decimal digit of various transcendental numbers}.
+Manuscript, 1996, revised 2009. arXiv:0912.0303.
+
+\bibitem{bellard} F. Bellard.
+\href{https://bellard.org/pi/pi_n2/pi_n2.html}{Computation of the \(n\)th digit of \(\pi\) in any base in \(O(n^2)\)}.
+Technical note, 12 January 1997.
+
+\bibitem{gourdon} X. Gourdon.
+\href{http://numbers.computation.free.fr/Constants/Algorithms/nthdecimaldigit.pdf}{Computation of the \(n\)-th decimal digit of \(\pi\) with low memory}.
+Manuscript, 11 February 2003.
+
+\bibitem{kim} M. Kim.
+\href{https://hexagonmath.org/2612.00527v1}{Folding the Plouffe--Bellard digit-extraction scheme for \(\pi\):
+a Legendre-symbol block identity and an \(O(n^{3/2})\) variant}.
+Preprint, Hexagon 2612.00527v1, 2026.
+
+\bibitem{trunc} D. Harvey.
+\href{https://arxiv.org/abs/1703.00640}{Faster truncated integer multiplication}.
+Preprint, 2017, revised 2023. arXiv:1703.00640.
+
+\bibitem{chud} D. V. Chudnovsky and G. V. Chudnovsky.
+Approximations and complex multiplication according to Ramanujan.
+In \emph{Ramanujan Revisited}, Academic Press, 1988, 375--472.
+
+\bibitem{guillera} J. Guillera.
+\href{https://arxiv.org/abs/2003.06668}{Proof of Chudnovskys' series for \(1/\pi\)}.
+Preprint, 2020. arXiv:2003.06668.
+
+\bibitem{haible} B. Haible and T. Papanikolaou.
+\href{https://doi.org/10.1007/BFb0054873}{Fast multiprecision evaluation of series of rational numbers}.
+In \emph{Algorithmic Number Theory, ANTS III}, LNCS 1423, Springer, 1998, 338--350.
+
+\bibitem{xue} H. Xue.
+\href{https://gmplib.org/pi-with-gmp.html}{Computing billions of \(\pi\) digits using GMP}.
+Chudnovsky implementation, \texttt{gmp-chudnovsky.c}, GNU MP project.
+
+\bibitem{cheng} H. Cheng, G. Hanrot, E. Thom\'e, P. Zimmermann and E. Zima.
+\href{https://doi.org/10.1145/1277548.1277561}{Time- and space-efficient evaluation of some hypergeometric constants}.
+In \emph{Proceedings of ISSAC 2007}, ACM, 2007, 85--91.
+
+\bibitem{brent} R. P. Brent and P. Zimmermann.
+\emph{Modern Computer Arithmetic}. Cambridge Monographs on Applied and Computational
+Mathematics 18, Cambridge University Press, 2010.
+
+\bibitem{harvey} D. Harvey and J. van der Hoeven.
+\href{https://doi.org/10.4007/annals.2021.193.2.4}{Integer multiplication in time \(O(n\log n)\)}.
+\emph{Annals of Mathematics} \textbf{193} (2021), 563--617.
+
+\bibitem{zz} D. Zeilberger and W. Zudilin.
+\href{https://doi.org/10.2140/moscow.2020.9.407}{The irrationality measure of \(\pi\) is at most \(7.103205334137\ldots\)}.
+\emph{Moscow Journal of Combinatorics and Number Theory} \textbf{9} (2020), 407--419.
+
+\bibitem{tenenbaum} G. Tenenbaum.
+\emph{Introduction to Analytic and Probabilistic Number Theory}.
+Third edition, Graduate Studies in Mathematics 163, American Mathematical Society, 2015.
+
+\bibitem{agm} R. P. Brent.
+\href{https://maths-people.anu.edu.au/~brent/pub/pub034.html}{Fast multiple-precision evaluation of elementary functions}.
+\emph{Journal of the ACM} \textbf{23} (1976), 242--251.
+
+\bibitem{yeealg} A. J. Yee.
+\href{https://www.numberworld.org/y-cruncher/internals/formulas.html}{Formulas used by y-cruncher}
+and \href{https://www.numberworld.org/y-cruncher/internals/binary-splitting.html}{Binary splitting}.
+\emph{y-cruncher} technical documentation. Accessed 14 December 2026.
+
+\bibitem{yeefaq} A. J. Yee.
+\href{https://www.numberworld.org/y-cruncher/faq.html}{Frequently asked questions}.
+\emph{y-cruncher} documentation on computation and timing. Accessed 14 December 2026.
+
+\bibitem{impl} J. Bab\v{c}anec.
+\emph{Arithmetic in Rapid and Delta}.
+Implementation supplement to this article, 16 December 2026.
+
+\bibitem{landen} J. Bab\v{c}anec.
+\emph{A variable-argument Chudnovsky series for Delta}.
+Derivation and cost model, 16 December 2026.
+Repository note \texttt{validation/delta\_landen.md}.
+
+\bibitem{rapiddata} J. Bab\v{c}anec.
+\emph{Rapid, paired timing records}, 14 December 2026.
+Repository archives \texttt{benchmarks/rapid/original.json} and
+\texttt{benchmarks/rapid/replication.json}.
+
+\bibitem{deltadata} J. Bab\v{c}anec.
+\emph{Delta and the cost of twelve decimal digits of \(\pi\)}
+and \emph{A twelve-digit window at one billion}, 16 December 2026.
+Repository records in \texttt{validation/} with stems
+\texttt{delta\_grid}, \texttt{billion} and \texttt{billion\_fold}
+and suffix \texttt{\_2026-12-16.json}. The last record is partial.
+\end{thebibliography}
+\end{document}

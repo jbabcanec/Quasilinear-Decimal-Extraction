@@ -1,0 +1,215 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "omp_num_threads": "1",
+  "N": 10000,
+  "protocol": "Three fresh empty-directory pairs on Windows x64. GMP-only extractor on one thread and RAM Chudnovsky in Kagari on 16 tasks, decimal through N+11. Compare all 12 digits, including leading zeros. Elapsed milliseconds, peak working set and commit in MiB. Extractor internal stats in seconds.",
+  "files": {
+    "candidate": "./extract_squares.exe",
+    "decimal": "tmp/ycruncher/y-cruncher v0.8.7.9547b/Binaries/19-ZN2 ~ Kagari.exe",
+    "comparison": ".\\validation\\compare_squares.ps1",
+    "harness": "validation/compare_cold.ps1",
+    "decimal_extract_squares.cpp": "decimal_extract_squares.cpp",
+    "decimal_window_band.hpp": "decimal_window_band.hpp",
+    "validation/check_squares.py": "validation/check_squares.py",
+    "validation/check_square_sum.cpp": "validation/check_square_sum.cpp"
+  },
+  "sha256": {
+    "candidate": "1AA8BBBBD52EBDA610380DE8C7D1F80D0A3AF42D8E92C035DD5F441877D458C6",
+    "decimal": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "comparison": "AD75F0E72C61D43E4A98A959C284FD41BFFF74E548982BD4B246F45217749AA6",
+    "harness": "FE070FCB8B1190D737DD38C32098840EAF2B963AEC19F6966DDD3875D8AE1676",
+    "decimal_extract_squares.cpp": "C863AAEFAF8C2C5FD044576B681F4C1EBD1683884F7D0FE066DAB0313D1E7B10",
+    "decimal_window_band.hpp": "27C5B1E336164D5F7634AAF950C6165E8E85F1C97DDB5B88417704EB3EAFBBBB",
+    "validation/check_squares.py": "D5DFF4D7BE95F718B34CAF2D0766F115DD2504CE4DC58894DE038318A52DE7F3",
+    "validation/check_square_sum.cpp": "59C0FE438547F05BA2EFD8A930F91AB61697D031382774CF53C72C853E7F7D08"
+  },
+  "trials": [
+    {
+      "decimal_first": false,
+      "squares": {
+        "digits": "856672279661",
+        "args": [
+          "10000",
+          "--timing"
+        ],
+        "compute_ms": 229.8116,
+        "process_ms": 299.7382,
+        "peak_MiB": 6.62109375,
+        "commit_MiB": 1.390625,
+        "stats": {
+          "engine": "integer-squares",
+          "certified": true,
+          "N": 10000,
+          "threads": 1,
+          "guard": 96,
+          "passes": 1,
+          "P": 33440,
+          "evaluations": 13,
+          "calls": 52,
+          "terms": 2296,
+          "sums": 0.2256008,
+          "total": 0.2298116
+        }
+      },
+      "decimal": {
+        "digits": "856672279661",
+        "args": [
+          "pause:-2",
+          "priority:0",
+          "PII:-1",
+          "status:none",
+          "custom",
+          "pi",
+          "-dec:10011",
+          "-hex:0",
+          "-od:0",
+          "-compress:0",
+          "-verify:0",
+          "-mode:ram",
+          "-TD:16"
+        ],
+        "pi_ms": 1.0,
+        "compute_ms": 1.0,
+        "inside_wall_ms": 39.0,
+        "process_ms": 786.828,
+        "peak_MiB": 37.421875,
+        "commit_MiB": 29.3203125,
+        "spot_check_to": 10000,
+        "program": "y-cruncher v0.8.7 Build 9547-icx",
+        "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+      }
+    },
+    {
+      "decimal_first": true,
+      "squares": {
+        "digits": "856672279661",
+        "args": [
+          "10000",
+          "--timing"
+        ],
+        "compute_ms": 269.304,
+        "process_ms": 325.1367,
+        "peak_MiB": 6.66015625,
+        "commit_MiB": 1.421875,
+        "stats": {
+          "engine": "integer-squares",
+          "certified": true,
+          "N": 10000,
+          "threads": 1,
+          "guard": 96,
+          "passes": 1,
+          "P": 33440,
+          "evaluations": 13,
+          "calls": 52,
+          "terms": 2296,
+          "sums": 0.2638997,
+          "total": 0.269304
+        }
+      },
+      "decimal": {
+        "digits": "856672279661",
+        "args": [
+          "pause:-2",
+          "priority:0",
+          "PII:-1",
+          "status:none",
+          "custom",
+          "pi",
+          "-dec:10011",
+          "-hex:0",
+          "-od:0",
+          "-compress:0",
+          "-verify:0",
+          "-mode:ram",
+          "-TD:16"
+        ],
+        "pi_ms": 1.0,
+        "compute_ms": 1.0,
+        "inside_wall_ms": 37.0,
+        "process_ms": 768.009,
+        "peak_MiB": 37.5546875,
+        "commit_MiB": 29.3046875,
+        "spot_check_to": 10000,
+        "program": "y-cruncher v0.8.7 Build 9547-icx",
+        "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+      }
+    },
+    {
+      "decimal_first": false,
+      "squares": {
+        "digits": "856672279661",
+        "args": [
+          "10000",
+          "--timing"
+        ],
+        "compute_ms": 254.71779999999998,
+        "process_ms": 353.6899,
+        "peak_MiB": 6.59765625,
+        "commit_MiB": 1.39453125,
+        "stats": {
+          "engine": "integer-squares",
+          "certified": true,
+          "N": 10000,
+          "threads": 1,
+          "guard": 96,
+          "passes": 1,
+          "P": 33440,
+          "evaluations": 13,
+          "calls": 52,
+          "terms": 2296,
+          "sums": 0.2503798,
+          "total": 0.2547178
+        }
+      },
+      "decimal": {
+        "digits": "856672279661",
+        "args": [
+          "pause:-2",
+          "priority:0",
+          "PII:-1",
+          "status:none",
+          "custom",
+          "pi",
+          "-dec:10011",
+          "-hex:0",
+          "-od:0",
+          "-compress:0",
+          "-verify:0",
+          "-mode:ram",
+          "-TD:16"
+        ],
+        "pi_ms": 1.0,
+        "compute_ms": 1.0,
+        "inside_wall_ms": 32.0,
+        "process_ms": 733.4267,
+        "peak_MiB": 36.22265625,
+        "commit_MiB": 28.0703125,
+        "spot_check_to": 10000,
+        "program": "y-cruncher v0.8.7 Build 9547-icx",
+        "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+      }
+    }
+  ],
+  "summary": {
+    "squares": {
+      "samples": 3,
+      "median_compute_ms": 254.71779999999998,
+      "median_process_ms": 325.1367,
+      "median_peak_MiB": 6.62109375,
+      "max_peak_MiB": 6.66015625,
+      "median_commit_MiB": 1.39453125,
+      "max_commit_MiB": 1.421875
+    },
+    "decimal": {
+      "samples": 3,
+      "median_compute_ms": 1.0,
+      "median_process_ms": 768.009,
+      "median_peak_MiB": 37.421875,
+      "max_peak_MiB": 37.5546875,
+      "median_commit_MiB": 29.3046875,
+      "max_commit_MiB": 29.3203125,
+      "median_inside_wall_ms": 37.0,
+      "median_pi_ms": 1.0
+    }
+  }
+}

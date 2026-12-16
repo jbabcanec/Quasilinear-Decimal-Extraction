@@ -1,0 +1,759 @@
+{
+  "status": "complete",
+  "verified": true,
+  "started_utc": "2026-10-25T04:48:55.484475+00:00",
+  "current_engine": null,
+  "command": [
+    "validation/compare_weighted_external.py",
+    "--output",
+    "validation/weighted_external_2026-10-25.json"
+  ],
+  "positions": [
+    10000,
+    100000
+  ],
+  "repeats": 3,
+  "timeout_seconds": 600,
+  "comparison_width": 9,
+  "weighted_width": 12,
+  "provenance": {
+    "bellard": {
+      "url": "https://bellard.org/pi/pi1.c",
+      "retrieved_utc_date": "2026-09-07",
+      "sha256": "da875ae63345f824d65c5f8cc195d768bd76dde3ff516dc29433c5893349d708",
+      "modifications": "None; compiled with author's HAS_LONG_LONG option.",
+      "archive_policy": "Original source is fetched by the reproduction script, not redistributed in the source ZIP."
+    },
+    "gourdon": {
+      "paper": "https://plouffe.fr/simon/articles/nthdecimaldigit.pdf",
+      "local_original": "legacy/gourdon_digit_extract.cpp",
+      "local_original_sha256": "53f7597be25a0ca0b4ba84a850ab18968463820595d729d3ab4e88f2972a875c",
+      "adapter_sha256": "9fdcd79dbcf95a0ed82e248c1ecebd9a6127900ca0a6f1c79786c0c4a37b6d5b",
+      "adaptations": [
+        "Kept the modular helpers, Algorithm 2, parameter choice, and fixed64 extraction.",
+        "Removed unrelated CVZ variants, reference calculations, and repeated extraction.",
+        "Printed nine digits by exact fixed-point scaling, instead of one digit.",
+        "Kept the original default n0=12 and cached-prime sieve."
+      ]
+    }
+  },
+  "source_sha256_before": {
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\validation\\baselines\\bellard_pi1.c": "da875ae63345f824d65c5f8cc195d768bd76dde3ff516dc29433c5893349d708",
+    ".\\validation\\baselines\\gourdon_window.cpp": "9fdcd79dbcf95a0ed82e248c1ecebd9a6127900ca0a6f1c79786c0c4a37b6d5b",
+    ".\\validation\\baselines\\provenance.json": "93c68bb2c6a589d9d975a08be3348566713feda5049ed0480c1b5f10d7243d4f",
+    ".\\validation\\baselines\\README.md": "c63fdaf43882b2591141509adadaa83bbca3f653a8fc2304539c1512a38d48a1",
+    ".\\validation\\compare_weighted_external.py": "76e9c066a65ef9071390619dedbbd2f3cf04e12a351302b2a8e087c8d1e8ef90",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142"
+  },
+  "method": "Fresh builds; sequential fresh processes; rotating order; no warm-ups. All comparisons use process wall time, including startup/output. MPFR runs outside timed samples.",
+  "scope": "Gourdon entry is the documented author reimplementation, not original pidec; cached sieve does not enforce its paper's small-space bound. Bellard and Gourdon produce9digits; certified weighted produces12, all12 verified.",
+  "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+  "os": "Windows-10-10.0.26300-SP0",
+  "builds": [
+    {
+      "engine": "weighted",
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\g++.exe",
+        "-O3",
+        "-march=native",
+        "-std=c++17",
+        ".\\decimal_extract_weighted_machin.cpp",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 5.130896999966353
+    },
+    {
+      "engine": "bellard",
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+        "-O3",
+        "-march=native",
+        "-std=c17",
+        "-DHAS_LONG_LONG",
+        ".\\validation\\baselines\\bellard_pi1.c",
+        "-lm",
+        "-o",
+        ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.6378396999789402
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\g++.exe",
+        "-O3",
+        "-march=native",
+        "-std=c++17",
+        ".\\validation\\baselines\\gourdon_window.cpp",
+        "-o",
+        ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.8646759999683127
+    },
+    {
+      "engine": "mpfr",
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\g++.exe",
+        "-O3",
+        "-march=native",
+        "-std=c++17",
+        ".\\validation\\mpfr_window_interval.cpp",
+        "-lmpfr",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\weighted_external_xi4dei9g\\mpfr.exe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.6922463999362662
+    }
+  ],
+  "runs": [
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 0,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.000118,\"word\":0.0019576,\"core\":0.0023377,\"core5\":0.0011543,\"core239\":0.0011834,\"total\":0.0044282,\"block_length\":0,\"factor\":0.0002666,\"coefficients\":0.0003088,\"real\":0.0005552,\"rational\":0.0001445,\"assembly\":0.0010163,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.15689169999677688,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.000118,
+        "word": 0.0019576,
+        "core": 0.0023377,
+        "core5": 0.0011543,
+        "core239": 0.0011834,
+        "total": 0.0044282,
+        "block_length": 0,
+        "factor": 0.0002666,
+        "coefficients": 0.0003088,
+        "real": 0.0005552,
+        "rational": 0.0001445,
+        "assembly": 0.0010163,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      }
+    },
+    {
+      "engine": "bellard",
+      "N": 10000,
+      "repeat": 0,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe",
+        "10000"
+      ],
+      "stdout": "Decimal digits of pi at position 10000: 856672279\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 1.0480373000027612,
+      "digits": "856672279",
+      "computed_width": 9
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 10000,
+      "repeat": 0,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe",
+        "10000"
+      ],
+      "stdout": "856672279\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.35440559999551624,
+      "digits": "856672279",
+      "computed_width": 9
+    },
+    {
+      "engine": "bellard",
+      "N": 10000,
+      "repeat": 1,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe",
+        "10000"
+      ],
+      "stdout": "Decimal digits of pi at position 10000: 856672279\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 1.0128990000812337,
+      "digits": "856672279",
+      "computed_width": 9
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 10000,
+      "repeat": 1,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe",
+        "10000"
+      ],
+      "stdout": "856672279\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.31118229997809976,
+      "digits": "856672279",
+      "computed_width": 9
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 1,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001111,\"word\":0.0017986,\"core\":0.001954,\"core5\":0.0008143,\"core239\":0.0011397,\"total\":0.0038732,\"block_length\":0,\"factor\":0.0001817,\"coefficients\":0.0002723,\"real\":0.0004668,\"rational\":0.0001163,\"assembly\":0.000885,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.03098170005250722,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001111,
+        "word": 0.0017986,
+        "core": 0.001954,
+        "core5": 0.0008143,
+        "core239": 0.0011397,
+        "total": 0.0038732,
+        "block_length": 0,
+        "factor": 0.0001817,
+        "coefficients": 0.0002723,
+        "real": 0.0004668,
+        "rational": 0.0001163,
+        "assembly": 0.000885,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      }
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 10000,
+      "repeat": 2,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe",
+        "10000"
+      ],
+      "stdout": "856672279\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.316274999990128,
+      "digits": "856672279",
+      "computed_width": 9
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 2,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001088,\"word\":0.0019799,\"core\":0.0020674,\"core5\":0.000927,\"core239\":0.0011404,\"total\":0.0041641,\"block_length\":0,\"factor\":0.000207,\"coefficients\":0.0002922,\"real\":0.0004987,\"rational\":0.0001281,\"assembly\":0.0009032,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.024140399997122586,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001088,
+        "word": 0.0019799,
+        "core": 0.0020674,
+        "core5": 0.000927,
+        "core239": 0.0011404,
+        "total": 0.0041641,
+        "block_length": 0,
+        "factor": 0.000207,
+        "coefficients": 0.0002922,
+        "real": 0.0004987,
+        "rational": 0.0001281,
+        "assembly": 0.0009032,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      }
+    },
+    {
+      "engine": "bellard",
+      "N": 10000,
+      "repeat": 2,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe",
+        "10000"
+      ],
+      "stdout": "Decimal digits of pi at position 10000: 856672279\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 1.0239512999542058,
+      "digits": "856672279",
+      "computed_width": 9
+    },
+    {
+      "engine": "bellard",
+      "N": 100000,
+      "repeat": 0,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe",
+        "100000"
+      ],
+      "stdout": "Decimal digits of pi at position 100000: 641260024\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 95.89328560000286,
+      "digits": "641260024",
+      "computed_width": 9
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 100000,
+      "repeat": 0,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe",
+        "100000"
+      ],
+      "stdout": "641260024\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 16.782207199954428,
+      "digits": "641260024",
+      "computed_width": 9
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 0,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012101,\"word\":0.0199888,\"core\":0.0319445,\"core5\":0.011166,\"core239\":0.0207785,\"total\":0.0531772,\"block_length\":0,\"factor\":0.0013778,\"coefficients\":0.0025663,\"real\":0.0062551,\"rational\":0.0018844,\"assembly\":0.0194245,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.0769720000680536,
+      "digits": "641260024379",
+      "computed_width": 12,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012101,
+        "word": 0.0199888,
+        "core": 0.0319445,
+        "core5": 0.011166,
+        "core239": 0.0207785,
+        "total": 0.0531772,
+        "block_length": 0,
+        "factor": 0.0013778,
+        "coefficients": 0.0025663,
+        "real": 0.0062551,
+        "rational": 0.0018844,
+        "assembly": 0.0194245,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      }
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 100000,
+      "repeat": 1,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe",
+        "100000"
+      ],
+      "stdout": "641260024\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 16.83449230005499,
+      "digits": "641260024",
+      "computed_width": 9
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 1,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0013895,\"word\":0.023402,\"core\":0.0355948,\"core5\":0.012695,\"core239\":0.0228998,\"total\":0.0604194,\"block_length\":0,\"factor\":0.0015997,\"coefficients\":0.0028612,\"real\":0.007936,\"rational\":0.0021609,\"assembly\":0.0205404,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.08305530005600303,
+      "digits": "641260024379",
+      "computed_width": 12,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0013895,
+        "word": 0.023402,
+        "core": 0.0355948,
+        "core5": 0.012695,
+        "core239": 0.0228998,
+        "total": 0.0604194,
+        "block_length": 0,
+        "factor": 0.0015997,
+        "coefficients": 0.0028612,
+        "real": 0.007936,
+        "rational": 0.0021609,
+        "assembly": 0.0205404,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      }
+    },
+    {
+      "engine": "bellard",
+      "N": 100000,
+      "repeat": 1,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe",
+        "100000"
+      ],
+      "stdout": "Decimal digits of pi at position 100000: 641260024\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 96.07395130000077,
+      "digits": "641260024",
+      "computed_width": 9
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 2,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012343,\"word\":0.0200781,\"core\":0.0320724,\"core5\":0.0110333,\"core239\":0.0210391,\"total\":0.0534184,\"block_length\":0,\"factor\":0.0013179,\"coefficients\":0.0025525,\"real\":0.0062707,\"rational\":0.001872,\"assembly\":0.0196506,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.07495419995393604,
+      "digits": "641260024379",
+      "computed_width": 12,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012343,
+        "word": 0.0200781,
+        "core": 0.0320724,
+        "core5": 0.0110333,
+        "core239": 0.0210391,
+        "total": 0.0534184,
+        "block_length": 0,
+        "factor": 0.0013179,
+        "coefficients": 0.0025525,
+        "real": 0.0062707,
+        "rational": 0.001872,
+        "assembly": 0.0196506,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      }
+    },
+    {
+      "engine": "bellard",
+      "N": 100000,
+      "repeat": 2,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe",
+        "100000"
+      ],
+      "stdout": "Decimal digits of pi at position 100000: 641260024\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 96.01483480003662,
+      "digits": "641260024",
+      "computed_width": 9
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 100000,
+      "repeat": 2,
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe",
+        "100000"
+      ],
+      "stdout": "641260024\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 16.831749800010584,
+      "digits": "641260024",
+      "computed_width": 9
+    }
+  ],
+  "references": {
+    "10000": {
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\mpfr.exe",
+        "10000"
+      ],
+      "stdout": "{\"N\":10000,\"digits\":\"856672279661\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.043595800059847534,
+      "interval": {
+        "N": 10000,
+        "digits": "856672279661",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "100000": {
+      "command": [
+        ".\\tmp\\weighted_external_xi4dei9g\\mpfr.exe",
+        "100000"
+      ],
+      "stdout": "{\"N\":100000,\"digits\":\"641260024379\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.05839040002319962,
+      "interval": {
+        "N": 100000,
+        "digits": "641260024379",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    }
+  },
+  "summary": [
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeats": 3,
+      "verified": true,
+      "computed_width": 12,
+      "wall_median": 0.03098170005250722,
+      "wall_min": 0.024140399997122586,
+      "wall_max": 0.15689169999677688
+    },
+    {
+      "engine": "bellard",
+      "N": 10000,
+      "repeats": 3,
+      "verified": true,
+      "computed_width": 9,
+      "wall_median": 1.0239512999542058,
+      "wall_min": 1.0128990000812337,
+      "wall_max": 1.0480373000027612
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 10000,
+      "repeats": 3,
+      "verified": true,
+      "computed_width": 9,
+      "wall_median": 0.316274999990128,
+      "wall_min": 0.31118229997809976,
+      "wall_max": 0.35440559999551624
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeats": 3,
+      "verified": true,
+      "computed_width": 12,
+      "wall_median": 0.0769720000680536,
+      "wall_min": 0.07495419995393604,
+      "wall_max": 0.08305530005600303
+    },
+    {
+      "engine": "bellard",
+      "N": 100000,
+      "repeats": 3,
+      "verified": true,
+      "computed_width": 9,
+      "wall_median": 96.01483480003662,
+      "wall_min": 95.89328560000286,
+      "wall_max": 96.07395130000077
+    },
+    {
+      "engine": "gourdon_reimplementation",
+      "N": 100000,
+      "repeats": 3,
+      "verified": true,
+      "computed_width": 9,
+      "wall_median": 16.831749800010584,
+      "wall_min": 16.782207199954428,
+      "wall_max": 16.83449230005499
+    }
+  ],
+  "build_directory": ".\\tmp\\weighted_external_xi4dei9g",
+  "hardware": {
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "machine": "AMD64",
+    "logical_processors": 16,
+    "windows_cim": {
+      "cpu": [],
+      "physical_memory_bytes": null
+    }
+  },
+  "compiler_directory": "C:\\msys64\\ucrt64\\bin",
+  "compiler": {
+    "gcc": {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+        "--version"
+      ],
+      "stdout": "gcc.exe (Rev5, Built by MSYS2 project) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.1191409999737516
+    },
+    "g++": {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\g++.exe",
+        "--version"
+      ],
+      "stdout": "g++.exe (Rev5, Built by MSYS2 project) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.08863440004643053
+    }
+  },
+  "phase": "reference_outside_samples",
+  "current": {
+    "N": 100000
+  },
+  "updated_utc": "2026-10-25T04:54:47.180753+00:00",
+  "file_sha256_before": {
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe": "5ecbe310bb81f81986dc2385e7305746ad4e3bf2486418d8f5501d2dce10d521",
+    ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe": "9504fd4840ab60272d602be0cceb3d0aa98da74382f9b34bc801e9e979440798",
+    ".\\tmp\\weighted_external_xi4dei9g\\mpfr.exe": "73cf00bde7196f7e4d39a1e917aa947bab1c9e8ec7f1d792ff94ee02703fc5cf",
+    ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe": "e444730db3eebea0cb552911f3f480ac822cfa5906844d3caca88f8bb5a0454b",
+    ".\\validation\\baselines\\bellard_pi1.c": "da875ae63345f824d65c5f8cc195d768bd76dde3ff516dc29433c5893349d708",
+    ".\\validation\\baselines\\gourdon_window.cpp": "9fdcd79dbcf95a0ed82e248c1ecebd9a6127900ca0a6f1c79786c0c4a37b6d5b",
+    ".\\validation\\baselines\\provenance.json": "93c68bb2c6a589d9d975a08be3348566713feda5049ed0480c1b5f10d7243d4f",
+    ".\\validation\\baselines\\README.md": "c63fdaf43882b2591141509adadaa83bbca3f653a8fc2304539c1512a38d48a1",
+    ".\\validation\\compare_weighted_external.py": "76e9c066a65ef9071390619dedbbd2f3cf04e12a351302b2a8e087c8d1e8ef90",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142"
+  },
+  "file_sha256_after": {
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\weighted_external_xi4dei9g\\bellard.exe": "5ecbe310bb81f81986dc2385e7305746ad4e3bf2486418d8f5501d2dce10d521",
+    ".\\tmp\\weighted_external_xi4dei9g\\gourdon_reimplementation.exe": "9504fd4840ab60272d602be0cceb3d0aa98da74382f9b34bc801e9e979440798",
+    ".\\tmp\\weighted_external_xi4dei9g\\mpfr.exe": "73cf00bde7196f7e4d39a1e917aa947bab1c9e8ec7f1d792ff94ee02703fc5cf",
+    ".\\tmp\\weighted_external_xi4dei9g\\weighted.exe": "e444730db3eebea0cb552911f3f480ac822cfa5906844d3caca88f8bb5a0454b",
+    ".\\validation\\baselines\\bellard_pi1.c": "da875ae63345f824d65c5f8cc195d768bd76dde3ff516dc29433c5893349d708",
+    ".\\validation\\baselines\\gourdon_window.cpp": "9fdcd79dbcf95a0ed82e248c1ecebd9a6127900ca0a6f1c79786c0c4a37b6d5b",
+    ".\\validation\\baselines\\provenance.json": "93c68bb2c6a589d9d975a08be3348566713feda5049ed0480c1b5f10d7243d4f",
+    ".\\validation\\baselines\\README.md": "c63fdaf43882b2591141509adadaa83bbca3f653a8fc2304539c1512a38d48a1",
+    ".\\validation\\compare_weighted_external.py": "76e9c066a65ef9071390619dedbbd2f3cf04e12a351302b2a8e087c8d1e8ef90",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142"
+  },
+  "completed_utc": "2026-10-25T04:54:47.247851+00:00"
+}

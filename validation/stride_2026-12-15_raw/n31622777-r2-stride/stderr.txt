@@ -1,0 +1,1 @@
+{"engine":"stride","certified":true,"N":31622777,"threads":16,"guard":96,"passes":1,"paired":true,"K":2230273,"P":105048736,"tree":0.6347142,"root":0.5162737,"ratio":0.1575268,"product":0.0009347,"total":0.7957305}

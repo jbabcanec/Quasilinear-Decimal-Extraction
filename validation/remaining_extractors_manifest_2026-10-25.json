@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "compiler_directory": "C:/msys64/ucrt64/bin",
+  "engines": {
+    "weighted": {
+      "sources": [
+        "decimal_extract_weighted_machin.cpp"
+      ],
+      "runtime_files": [
+        "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+        "C:/msys64/ucrt64/bin/libgmp-10.dll",
+        "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+        "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+        "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+        "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+      ],
+      "build": [
+        [
+          "C:/msys64/ucrt64/bin/g++.exe",
+          "-O3",
+          "-march=native",
+          "-fwrapv",
+          "-ffp-contract=off",
+          "-std=c++17",
+          "{root}/decimal_extract_weighted_machin.cpp",
+          "-lgmpxx",
+          "-lgmp",
+          "-o",
+          "{build_dir}/weighted.exe"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/weighted.exe"
+      ],
+      "run": [
+        "{build_dir}/weighted.exe",
+        "{N}",
+        "--timing",
+        "--guard=192"
+      ],
+      "width": 12,
+      "kernel_field": "total"
+    },
+    "memes_go": {
+      "sources": [
+        "validation/baselines/memes_pi/cmd/decimal-window/main.go",
+        "validation/baselines/memes_pi/go.mod",
+        "validation/baselines/memes_pi/go.mod.upstream",
+        "validation/baselines/memes_pi/go.sum",
+        "validation/baselines/memes_pi/go.sum.upstream",
+        "validation/baselines/memes_pi/LICENSE",
+        "validation/baselines/memes_pi/pi.go",
+        "validation/baselines/memes_pi/provenance.json",
+        "validation/baselines/memes_pi/README.md",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/.golangci.yaml",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/CHANGELOG.md",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context.go",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context_noslog.go",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context_slog.go",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/CONTRIBUTING.md",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/discard.go",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/LICENSE",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/logr.go",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/README.md",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/SECURITY.md",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/sloghandler.go",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/slogr.go",
+        "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/slogsink.go",
+        "validation/baselines/memes_pi/vendor/modules.txt"
+      ],
+      "runtime_files": [
+        "{root}/tmp/remaining_extractors/go/toolchain/go/bin/go.exe"
+      ],
+      "build": [
+        [
+          "{root}/tmp/remaining_extractors/go/toolchain/go/bin/go.exe",
+          "build",
+          "-p=1",
+          "-trimpath",
+          "-buildvcs=false",
+          "-mod=vendor",
+          "-o",
+          "{build_dir}/memes_go.exe",
+          "./cmd/decimal-window"
+        ]
+      ],
+      "build_cwd": "{root}/validation/baselines/memes_pi",
+      "environment": {
+        "GOAMD64": "v3",
+        "CGO_ENABLED": "0",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "1",
+        "GOCACHE": "{root}/tmp/remaining_extractors/go/gocache",
+        "GOPATH": "{root}/tmp/remaining_extractors/go/gopath",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "artifacts": [
+        "{build_dir}/memes_go.exe"
+      ],
+      "run": [
+        "{build_dir}/memes_go.exe",
+        "--warmup=0",
+        "{N}"
+      ],
+      "width": 9,
+      "kernel_field": "kernel_seconds"
+    },
+    "java_bellard": {
+      "sources": [
+        "validation/baselines/java_bellard/Bpp.java",
+        "validation/baselines/java_bellard/BppCli.java",
+        "validation/baselines/java_bellard/provenance.json",
+        "validation/baselines/java_bellard/README.md",
+        "validation/baselines/java_bellard/README.upstream.md"
+      ],
+      "runtime_files": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/server/jvm.dll",
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/lib/modules"
+      ],
+      "directories": [
+        "{build_dir}/java_classes"
+      ],
+      "build": [
+        [
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "{build_dir}/java_classes",
+          "{root}/validation/baselines/java_bellard/Bpp.java",
+          "{root}/validation/baselines/java_bellard/BppCli.java"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/java_classes"
+      ],
+      "run": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        "{build_dir}/java_classes",
+        "BppCli",
+        "{N}"
+      ],
+      "width": 9,
+      "kernel_field": "kernel_seconds"
+    },
+    "arduino_gourdon": {
+      "sources": [
+        "validation/baselines/arduino_pidec/desktop.cpp",
+        "validation/baselines/arduino_pidec/prepare.py",
+        "validation/baselines/arduino_pidec/provenance.json",
+        "validation/baselines/arduino_pidec/upstream/LICENSE",
+        "validation/baselines/arduino_pidec/upstream/main.cpp",
+        "validation/baselines/arduino_pidec/upstream/README.md"
+      ],
+      "runtime_files": [
+        "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+        "C:/msys64/ucrt64/bin/libgmp-10.dll",
+        "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+        "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+        "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+        "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+      ],
+      "build": [
+        [
+          "C:/msys64/ucrt64/bin/g++.exe",
+          "-O3",
+          "-march=native",
+          "-fwrapv",
+          "-ffp-contract=off",
+          "-std=c++17",
+          "{root}/validation/baselines/arduino_pidec/desktop.cpp",
+          "-o",
+          "{build_dir}/arduino_gourdon.exe"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/arduino_gourdon.exe"
+      ],
+      "run": [
+        "{build_dir}/arduino_gourdon.exe",
+        "{N}"
+      ],
+      "kernel_field": "kernel_seconds",
+      "width_field": "width"
+    },
+    "diy_bellard": {
+      "sources": [
+        "validation/baselines/diy_bellard/desktop.cpp",
+        "validation/baselines/diy_bellard/prepare.py",
+        "validation/baselines/diy_bellard/provenance.json",
+        "validation/baselines/diy_bellard/upstream/LICENSE",
+        "validation/baselines/diy_bellard/upstream/PiDayMIDISequencer.ino"
+      ],
+      "runtime_files": [
+        "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+        "C:/msys64/ucrt64/bin/libgmp-10.dll",
+        "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+        "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+        "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+        "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+      ],
+      "build": [
+        [
+          "C:/msys64/ucrt64/bin/g++.exe",
+          "-O3",
+          "-march=native",
+          "-fwrapv",
+          "-ffp-contract=off",
+          "-std=c++17",
+          "{root}/validation/baselines/diy_bellard/desktop.cpp",
+          "-o",
+          "{build_dir}/diy_bellard.exe"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/diy_bellard.exe"
+      ],
+      "run": [
+        "{build_dir}/diy_bellard.exe",
+        "{N}"
+      ],
+      "kernel_field": "kernel_seconds",
+      "width_field": "width"
+    },
+    "racket_pidec": {
+      "sources": [
+        "validation/baselines/racket_pidec/cli.rkt",
+        "validation/baselines/racket_pidec/prepare_provenance.py",
+        "validation/baselines/racket_pidec/provenance.json",
+        "validation/baselines/racket_pidec/upstream/info.rkt",
+        "validation/baselines/racket_pidec/upstream/LICENSE",
+        "validation/baselines/racket_pidec/upstream/main.rkt"
+      ],
+      "runtime_files": [
+        "{root}/tmp/remaining_extractors/other/racket/Racket.exe"
+      ],
+      "build": [],
+      "artifacts": [
+        "{root}/validation/baselines/racket_pidec/compiled/cli_rkt.zo",
+        "{root}/validation/baselines/racket_pidec/compiled/cli_rkt.dep",
+        "{root}/validation/baselines/racket_pidec/upstream/compiled/main_rkt.zo",
+        "{root}/validation/baselines/racket_pidec/upstream/compiled/main_rkt.dep"
+      ],
+      "run": [
+        "{root}/tmp/remaining_extractors/other/racket/Racket.exe",
+        "{root}/validation/baselines/racket_pidec/cli.rkt",
+        "{N}"
+      ],
+      "environment": {
+        "PLTUSERHOME": "{root}/tmp/remaining_extractors/other"
+      },
+      "width": 9,
+      "kernel_field": "kernel_seconds"
+    }
+  },
+  "reference": {
+    "sources": [
+      "validation/mpfr_window_interval.cpp"
+    ],
+    "runtime_files": [
+      "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+      "C:/msys64/ucrt64/bin/libgmp-10.dll",
+      "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+      "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+      "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+      "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+    ],
+    "build": [
+      [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "{root}/validation/mpfr_window_interval.cpp",
+        "-lmpfr",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        "{build_dir}/mpfr.exe"
+      ]
+    ],
+    "artifacts": [
+      "{build_dir}/mpfr.exe"
+    ],
+    "run": [
+      "{build_dir}/mpfr.exe",
+      "{N}"
+    ]
+  },
+  "category": "Direct decimal window without precomputed digits or full-prefix approximation; all child execution confined to one logical CPU. Desktop adaptations labeled explicitly; returned widths preserved."
+}

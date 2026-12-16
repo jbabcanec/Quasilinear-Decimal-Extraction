@@ -1,0 +1,664 @@
+{
+  "status": "complete",
+  "verified": true,
+  "started_utc": "2026-10-26T02:34:23.125128+00:00",
+  "manifest": {
+    "schema_version": 1,
+    "compiler_directory": "C:/msys64/ucrt64/bin",
+    "engines": {
+      "weighted": {
+        "sources": [
+          "decimal_extract_weighted_machin.cpp"
+        ],
+        "runtime_files": [
+          "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+          "C:/msys64/ucrt64/bin/libgmp-10.dll",
+          "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+          "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+          "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+          "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+        ],
+        "build": [
+          [
+            "C:/msys64/ucrt64/bin/g++.exe",
+            "-O3",
+            "-march=native",
+            "-fwrapv",
+            "-ffp-contract=off",
+            "-std=c++17",
+            "{root}/decimal_extract_weighted_machin.cpp",
+            "-lgmpxx",
+            "-lgmp",
+            "-o",
+            "{build_dir}/weighted.exe"
+          ]
+        ],
+        "artifacts": [
+          "{build_dir}/weighted.exe"
+        ],
+        "run": [
+          "{build_dir}/weighted.exe",
+          "{N}",
+          "--timing",
+          "--guard=192"
+        ],
+        "width": 12,
+        "kernel_field": "total"
+      },
+      "java_bellard": {
+        "sources": [
+          "validation/baselines/java_bellard/Bpp.java",
+          "validation/baselines/java_bellard/BppCli.java",
+          "validation/baselines/java_bellard/provenance.json",
+          "validation/baselines/java_bellard/README.md",
+          "validation/baselines/java_bellard/README.upstream.md"
+        ],
+        "runtime_files": [
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/server/jvm.dll",
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/lib/modules"
+        ],
+        "directories": [
+          "{build_dir}/java_classes"
+        ],
+        "build": [
+          [
+            "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+            "-encoding",
+            "UTF-8",
+            "-d",
+            "{build_dir}/java_classes",
+            "{root}/validation/baselines/java_bellard/Bpp.java",
+            "{root}/validation/baselines/java_bellard/BppCli.java"
+          ]
+        ],
+        "artifacts": [
+          "{build_dir}/java_classes"
+        ],
+        "run": [
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+          "-XX:ActiveProcessorCount=1",
+          "-XX:+UseSerialGC",
+          "-Xbatch",
+          "-cp",
+          "{build_dir}/java_classes",
+          "BppCli",
+          "{N}",
+          "--warmup=1",
+          "--warmup-position={N}"
+        ],
+        "width": 9,
+        "kernel_field": "kernel_seconds"
+      }
+    },
+    "reference": {
+      "sources": [
+        "validation/mpfr_window_interval.cpp"
+      ],
+      "runtime_files": [
+        "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+        "C:/msys64/ucrt64/bin/libgmp-10.dll",
+        "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+        "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+        "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+        "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+      ],
+      "build": [
+        [
+          "C:/msys64/ucrt64/bin/g++.exe",
+          "-O3",
+          "-march=native",
+          "-fwrapv",
+          "-ffp-contract=off",
+          "-std=c++17",
+          "{root}/validation/mpfr_window_interval.cpp",
+          "-lmpfr",
+          "-lgmpxx",
+          "-lgmp",
+          "-o",
+          "{build_dir}/mpfr.exe"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/mpfr.exe"
+      ],
+      "run": [
+        "{build_dir}/mpfr.exe",
+        "{N}"
+      ]
+    },
+    "category": "Direct decimal window without precomputed digits or full-prefix approximation; all child execution confined to one logical CPU. Desktop adaptations labeled explicitly; returned widths preserved.",
+    "protocol_note": "Supplemental JIT check: each fresh Java process calls the unchanged extractor once at the target position as a discarded warmup, then repeats that same position for the reported kernel time. No earlier digit position is requested, no digits are reused, and no cache is added. Full-process wall time includes both computations and JVM startup. Compare Java kernel_seconds with weighted total only as an explicitly labeled kernel comparison; do not substitute this for the primary cold-process benchmark.",
+    "primary_manifest": "remaining_extractors_manifest_2026-10-25.json"
+  },
+  "selected_engines": [
+    "weighted",
+    "java_bellard"
+  ],
+  "positions": [
+    10000
+  ],
+  "check_positions": [],
+  "repeats": 3,
+  "timeout_seconds": 60.0,
+  "command": [
+    "validation/compare_remaining_extractors.py",
+    "--manifest",
+    "validation/remaining_extractors_java_warm_manifest_2026-10-25.json",
+    "--output",
+    "validation/remaining_extractors_java_warm_2026-10-25.json",
+    "--positions",
+    "10000",
+    "--check-positions",
+    "--timeout",
+    "60"
+  ],
+  "build_directory": ".\\tmp\\remaining_extractors_8tlh_j5j",
+  "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_processors": 16,
+  "source_sha256_before": {
+    "C:\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "ff139cfe956709283f7b70a06af8bc8bb9d1c3bef60ec1bc8d363c91351cfeb2",
+    "C:\\msys64\\ucrt64\\bin\\libgmp-10.dll": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+    "C:\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "b563feecd50808924f93c9c2cb495bafa3b8ac50f5c9ca55f9f730afa002886c",
+    "C:\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "b881beb5ed7e3413283ab94f24ab25cd47ed27127774867ae105642ff2fc2e47",
+    "C:\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "d9a58184f6bb27936ef03c3a3286950e4aa61c66a9f74dfa94a532b1433b368d",
+    "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "c7844629395e7813508fc9bb58c068ca9240a04d6d8529db0a75b6efc53590e7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\java.exe": "f01cac9c21a57d4d630ec8cf4fbecc51c6eafdb18d55a4734c0791e5b068d833",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\javac.exe": "7d5164cf687c147e10e9c5621f480313b539fd0cf338a58efaee310a16ea25d7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\server\\jvm.dll": "a7f8bd63bfc24477fb3ee5aee0d25d1bb02cf1f79ad1b359d331ce8b903e093b",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\lib\\modules": "2a1f9cce4e3985b284b6aaa7205abe048879af56d2b523b9bb59f68557d73db9",
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\validation\\baselines\\java_bellard\\Bpp.java": "0a793f8c46eb6c01f43b6399e596bcf8c6fc6e239b7f9013bfb94b98f9d67fc9",
+    ".\\validation\\baselines\\java_bellard\\BppCli.java": "8d7860e88b7d8147f519fe87b2f379d9de6a093972b6d58dab199a16f6278a4d",
+    ".\\validation\\baselines\\java_bellard\\provenance.json": "c62c2e3678c4eed9dfde5ccdab945e8c81d89e68c34e97fb654e2b466d868d08",
+    ".\\validation\\baselines\\java_bellard\\README.md": "f2b0cbe62598d57930b42d4840919d6b13f4366f8a537789e0d803880c1facec",
+    ".\\validation\\baselines\\java_bellard\\README.upstream.md": "64bc5c32c61a4990ff5be28788af164c5994b4246af8710314eba31a1e738694",
+    ".\\validation\\compare_remaining_extractors.py": "cda8019ab24d55a921a9bc214074174bd734c884d6c9c3e914d6755c2bfebe5c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142",
+    ".\\validation\\remaining_extractors_java_warm_manifest_2026-10-25.json": "7e73fcee0f1a06415a37ec338e4ca6e4c1edf372154a0566fbc8b52c7631f086"
+  },
+  "builds": [
+    {
+      "engine": "weighted",
+      "command": [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "./decimal_extract_weighted_machin.cpp",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\remaining_extractors_8tlh_j5j/weighted.exe"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.5921712999697775
+    },
+    {
+      "engine": "java_bellard",
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        ".\\tmp\\remaining_extractors_8tlh_j5j/java_classes",
+        "./validation/baselines/java_bellard/Bpp.java",
+        "./validation/baselines/java_bellard/BppCli.java"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.5283709999639541
+    },
+    {
+      "engine": "mpfr",
+      "command": [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "./validation/mpfr_window_interval.cpp",
+        "-lmpfr",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\remaining_extractors_8tlh_j5j/mpfr.exe"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.5370623000198975
+    }
+  ],
+  "checks": [],
+  "runs": [
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_8tlh_j5j/weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001077,\"word\":0.0017497,\"core\":0.0019527,\"core5\":0.0008155,\"core239\":0.0011372,\"total\":0.0038124,\"block_length\":0,\"factor\":0.0001899,\"coefficients\":0.0002699,\"real\":0.0004721,\"rational\":0.0001141,\"assembly\":0.000868,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.044150999980047345,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001077,
+        "word": 0.0017497,
+        "core": 0.0019527,
+        "core5": 0.0008155,
+        "core239": 0.0011372,
+        "total": 0.0038124,
+        "block_length": 0,
+        "factor": 0.0001899,
+        "coefficients": 0.0002699,
+        "real": 0.0004721,
+        "rational": 0.0001141,
+        "assembly": 0.000868,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "expected_digits": "856672279661",
+      "kernel_seconds": 0.0038124,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_8tlh_j5j/java_classes",
+        "BppCli",
+        "10000",
+        "--warmup=1",
+        "--warmup-position=10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":3.403447700,\"position\":10000,\"width\":9,\"warmup_count\":1,\"warmup_position\":10000,\"warmup_checksum\":856672279}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 6.938598099979572,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 3.4034477,
+        "position": 10000,
+        "width": 9,
+        "warmup_count": 1,
+        "warmup_position": 10000,
+        "warmup_checksum": 856672279
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 3.4034477,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_8tlh_j5j/java_classes",
+        "BppCli",
+        "10000",
+        "--warmup=1",
+        "--warmup-position=10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":3.410761300,\"position\":10000,\"width\":9,\"warmup_count\":1,\"warmup_position\":10000,\"warmup_checksum\":856672279}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 6.945708999992348,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 3.4107613,
+        "position": 10000,
+        "width": 9,
+        "warmup_count": 1,
+        "warmup_position": 10000,
+        "warmup_checksum": 856672279
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 3.4107613,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_8tlh_j5j/weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001085,\"word\":0.0017673,\"core\":0.0019453,\"core5\":0.0008056,\"core239\":0.0011397,\"total\":0.0038236,\"block_length\":0,\"factor\":0.0001894,\"coefficients\":0.0002708,\"real\":0.0004718,\"rational\":0.0001122,\"assembly\":0.0008681,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021086900029331446,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001085,
+        "word": 0.0017673,
+        "core": 0.0019453,
+        "core5": 0.0008056,
+        "core239": 0.0011397,
+        "total": 0.0038236,
+        "block_length": 0,
+        "factor": 0.0001894,
+        "coefficients": 0.0002708,
+        "real": 0.0004718,
+        "rational": 0.0001122,
+        "assembly": 0.0008681,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "expected_digits": "856672279661",
+      "kernel_seconds": 0.0038236,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_8tlh_j5j/weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001108,\"word\":0.0017843,\"core\":0.0019489,\"core5\":0.0008155,\"core239\":0.0011334,\"total\":0.0038464,\"block_length\":0,\"factor\":0.0001844,\"coefficients\":0.0002684,\"real\":0.0004853,\"rational\":0.0001125,\"assembly\":0.0008648,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.02049990009982139,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001108,
+        "word": 0.0017843,
+        "core": 0.0019489,
+        "core5": 0.0008155,
+        "core239": 0.0011334,
+        "total": 0.0038464,
+        "block_length": 0,
+        "factor": 0.0001844,
+        "coefficients": 0.0002684,
+        "real": 0.0004853,
+        "rational": 0.0001125,
+        "assembly": 0.0008648,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "expected_digits": "856672279661",
+      "kernel_seconds": 0.0038464,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_8tlh_j5j/java_classes",
+        "BppCli",
+        "10000",
+        "--warmup=1",
+        "--warmup-position=10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":3.403376900,\"position\":10000,\"width\":9,\"warmup_count\":1,\"warmup_position\":10000,\"warmup_checksum\":856672279}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 6.939595800009556,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 3.4033769,
+        "position": 10000,
+        "width": 9,
+        "warmup_count": 1,
+        "warmup_position": 10000,
+        "warmup_checksum": 856672279
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 3.4033769,
+      "outcome": "verified"
+    }
+  ],
+  "references": {
+    "10000": {
+      "command": [
+        ".\\tmp\\remaining_extractors_8tlh_j5j/mpfr.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":10000,\"digits\":\"856672279661\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.04797009995672852,
+      "interval": {
+        "N": 10000,
+        "digits": "856672279661",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    }
+  },
+  "summary": [
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        12
+      ],
+      "wall_seconds": {
+        "median": 0.021086900029331446,
+        "min": 0.02049990009982139,
+        "max": 0.044150999980047345
+      },
+      "kernel_seconds": {
+        "median": 0.0038236,
+        "min": 0.0038124,
+        "max": 0.0038464
+      }
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 6.939595800009556,
+        "min": 6.938598099979572,
+        "max": 6.945708999992348
+      },
+      "kernel_seconds": {
+        "median": 3.4034477,
+        "min": 3.4033769,
+        "max": 3.4107613
+      }
+    }
+  ],
+  "method": "Sequential fresh child processes on one inherited logical-CPU affinity; rotating engine order. Wall time includes process/runtime startup and output. Kernel fields are separately labeled. Prechecks warm file caches but each runtime process is fresh. Every completed output checked against MPFR outside the extractor. Timeouts are censored observations, never fabricated medians.",
+  "environment": {
+    "GOMAXPROCS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "phase": "benchmark",
+  "current": {
+    "engine": "java_bellard",
+    "N": 10000,
+    "repeat": 2
+  },
+  "updated_utc": "2026-10-26T02:34:41.109860+00:00",
+  "file_sha256_before": {
+    "C:\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "ff139cfe956709283f7b70a06af8bc8bb9d1c3bef60ec1bc8d363c91351cfeb2",
+    "C:\\msys64\\ucrt64\\bin\\libgmp-10.dll": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+    "C:\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "b563feecd50808924f93c9c2cb495bafa3b8ac50f5c9ca55f9f730afa002886c",
+    "C:\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "b881beb5ed7e3413283ab94f24ab25cd47ed27127774867ae105642ff2fc2e47",
+    "C:\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "d9a58184f6bb27936ef03c3a3286950e4aa61c66a9f74dfa94a532b1433b368d",
+    "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "c7844629395e7813508fc9bb58c068ca9240a04d6d8529db0a75b6efc53590e7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\java.exe": "f01cac9c21a57d4d630ec8cf4fbecc51c6eafdb18d55a4734c0791e5b068d833",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\javac.exe": "7d5164cf687c147e10e9c5621f480313b539fd0cf338a58efaee310a16ea25d7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\server\\jvm.dll": "a7f8bd63bfc24477fb3ee5aee0d25d1bb02cf1f79ad1b359d331ce8b903e093b",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\lib\\modules": "2a1f9cce4e3985b284b6aaa7205abe048879af56d2b523b9bb59f68557d73db9",
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\java_classes\\Bpp.class": "1b3e89e3767611834f33757e65ca1bc5d20377f261c2b756d029237c1863266b",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\java_classes\\BppCli.class": "30b74191e78a3d25e3b039b81a8226b3d78db66752a57478ff8303a8bac173cb",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\mpfr.exe": "987eb5c70f7b48e7131fc1fa2ef4758d7763743121db79e945cc6bae45543b85",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\weighted.exe": "8d9542db56cd065275f470c07d04b434c9d1436951ad3a0be5b70e88a159d5ec",
+    ".\\validation\\baselines\\java_bellard\\Bpp.java": "0a793f8c46eb6c01f43b6399e596bcf8c6fc6e239b7f9013bfb94b98f9d67fc9",
+    ".\\validation\\baselines\\java_bellard\\BppCli.java": "8d7860e88b7d8147f519fe87b2f379d9de6a093972b6d58dab199a16f6278a4d",
+    ".\\validation\\baselines\\java_bellard\\provenance.json": "c62c2e3678c4eed9dfde5ccdab945e8c81d89e68c34e97fb654e2b466d868d08",
+    ".\\validation\\baselines\\java_bellard\\README.md": "f2b0cbe62598d57930b42d4840919d6b13f4366f8a537789e0d803880c1facec",
+    ".\\validation\\baselines\\java_bellard\\README.upstream.md": "64bc5c32c61a4990ff5be28788af164c5994b4246af8710314eba31a1e738694",
+    ".\\validation\\compare_remaining_extractors.py": "cda8019ab24d55a921a9bc214074174bd734c884d6c9c3e914d6755c2bfebe5c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142",
+    ".\\validation\\remaining_extractors_java_warm_manifest_2026-10-25.json": "7e73fcee0f1a06415a37ec338e4ca6e4c1edf372154a0566fbc8b52c7631f086"
+  },
+  "affinity": {
+    "logical_processor": 2,
+    "previous_mask": 65535,
+    "mask": 4,
+    "method": "Windows parent process affinity, inherited by fresh child processes",
+    "parallel_execution_capacity": 1
+  },
+  "file_sha256_after": {
+    "C:\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "ff139cfe956709283f7b70a06af8bc8bb9d1c3bef60ec1bc8d363c91351cfeb2",
+    "C:\\msys64\\ucrt64\\bin\\libgmp-10.dll": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+    "C:\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "b563feecd50808924f93c9c2cb495bafa3b8ac50f5c9ca55f9f730afa002886c",
+    "C:\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "b881beb5ed7e3413283ab94f24ab25cd47ed27127774867ae105642ff2fc2e47",
+    "C:\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "d9a58184f6bb27936ef03c3a3286950e4aa61c66a9f74dfa94a532b1433b368d",
+    "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "c7844629395e7813508fc9bb58c068ca9240a04d6d8529db0a75b6efc53590e7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\java.exe": "f01cac9c21a57d4d630ec8cf4fbecc51c6eafdb18d55a4734c0791e5b068d833",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\javac.exe": "7d5164cf687c147e10e9c5621f480313b539fd0cf338a58efaee310a16ea25d7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\server\\jvm.dll": "a7f8bd63bfc24477fb3ee5aee0d25d1bb02cf1f79ad1b359d331ce8b903e093b",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\lib\\modules": "2a1f9cce4e3985b284b6aaa7205abe048879af56d2b523b9bb59f68557d73db9",
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\java_classes\\Bpp.class": "1b3e89e3767611834f33757e65ca1bc5d20377f261c2b756d029237c1863266b",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\java_classes\\BppCli.class": "30b74191e78a3d25e3b039b81a8226b3d78db66752a57478ff8303a8bac173cb",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\mpfr.exe": "987eb5c70f7b48e7131fc1fa2ef4758d7763743121db79e945cc6bae45543b85",
+    ".\\tmp\\remaining_extractors_8tlh_j5j\\weighted.exe": "8d9542db56cd065275f470c07d04b434c9d1436951ad3a0be5b70e88a159d5ec",
+    ".\\validation\\baselines\\java_bellard\\Bpp.java": "0a793f8c46eb6c01f43b6399e596bcf8c6fc6e239b7f9013bfb94b98f9d67fc9",
+    ".\\validation\\baselines\\java_bellard\\BppCli.java": "8d7860e88b7d8147f519fe87b2f379d9de6a093972b6d58dab199a16f6278a4d",
+    ".\\validation\\baselines\\java_bellard\\provenance.json": "c62c2e3678c4eed9dfde5ccdab945e8c81d89e68c34e97fb654e2b466d868d08",
+    ".\\validation\\baselines\\java_bellard\\README.md": "f2b0cbe62598d57930b42d4840919d6b13f4366f8a537789e0d803880c1facec",
+    ".\\validation\\baselines\\java_bellard\\README.upstream.md": "64bc5c32c61a4990ff5be28788af164c5994b4246af8710314eba31a1e738694",
+    ".\\validation\\compare_remaining_extractors.py": "cda8019ab24d55a921a9bc214074174bd734c884d6c9c3e914d6755c2bfebe5c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142",
+    ".\\validation\\remaining_extractors_java_warm_manifest_2026-10-25.json": "7e73fcee0f1a06415a37ec338e4ca6e4c1edf372154a0566fbc8b52c7631f086"
+  },
+  "control_verified": true,
+  "completed_utc": "2026-10-26T02:34:48.166821+00:00"
+}

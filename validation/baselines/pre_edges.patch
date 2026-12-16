@@ -1,0 +1,189 @@
+--- a/decimal_extract_window.cpp
++++ b/decimal_extract_window.cpp
+@@ -1,18 +1,15 @@
+-// Decimal window from two independently rounded factors. With --band,
+-// only the diagonals that can reach the requested position are evaluated.
++// Decimal window from the low product of two independently rounded factors.
+ // Uses the common integer operations and worker pool. No old CLI is called.
+ #include <array>
+ #include <future>
+ #include <numeric>
+ #include <flint/arb.h>
+-#include "decimal_window_band.hpp"
+ #define main three_term_reference_main
+ #include "decimal_extract_three_term.cpp"
+ #undef main
+ 
+ namespace hyperwin {
+ #include "decimal_window_split.hpp"
+-#include "decimal_window_edges.hpp"
+ 
+ struct Ball {
+     arb_t v;
+@@ -51,32 +48,6 @@
+     arb_mul_2exp_si(r.v,r.v,n+G);
+     return r.nearest();
+ }
+-// One reciprocal-square-root correction applied after decimal scaling.
+-// m carries slightly over half the target precision. The discarded low
+-// part of A only enters multiplied by the small relative correction E.
+-static mpz_class corrected_root(u64 n,u64 P,u64 G) {
+-    constexpr unsigned long D=10005;
+-    const u64 m=(P+1)/2+32;
+-    if(m<n+G+8) return shifted_root(n,P,G);
+-    Ball approx;
+-    arb_rsqrt_ui(approx.v,D,m+16);
+-    arb_mul_2exp_si(approx.v,approx.v,m);
+-    auto r=approx.nearest();
+-    auto e=big_product(r,r);
+-    e*=D;
+-    mpz_neg(e.get_mpz_t(),e.get_mpz_t());
+-    e+=mpz_class(1)<<bitcount(2*m);
+-    auto a=big_product(power(5,n),r);
+-    a*=D;
+-    const u64 drop=bits(a)>m+24?bits(a)-m-24:0;
+-    if(drop>=2*m+1)throw std::logic_error("unexpected root scale");
+-    mpz_class hi=a>>bitcount(drop);
+-    auto correction=big_product(hi,e);
+-    a+=correction>>bitcount(2*m+1-drop);
+-    a+=mpz_class(1)<<bitcount(m-n-G-1);
+-    a>>=bitcount(m-n-G);
+-    return a;
+-}
+ static mpz_class inverse_sum(PQT z,u64 P) {
+     // S_K = T/Q. Only the factor 426880/S_K is evaluated here.
+     z.q*=426880UL;
+@@ -85,40 +56,6 @@
+     arb_fmpz_div_fmpz(v.v,a.f,b.f,P+16);
+     arb_mul_2exp_si(v.v,v.v,P);
+     return v.nearest();
+-}
+-
+-// Chop numerator A and denominator T to B=P+20 bits on T. Reuse
+-// r ~= 2^(B+m)/T both for the leading m bits of the quotient and
+-// for the correction from D = 2^m A - x T. See the band derivation.
+-static mpz_class half_ratio(PQT z,u64 P) {
+-    const u64 m=(P+1)/2+24;
+-    const u64 b=bits(z.t);
+-    if(b<P+32 || P<=m) return inverse_sum(std::move(z),P);
+-    const u64 s=b-P-20;
+-    z.t>>=bitcount(s);
+-    z.q*=426880UL;
+-    z.q>>=bitcount(s);
+-    const u64 B=b-s;
+-    Ball den,inv;
+-    {
+-        const View t(z.t);
+-        arb_set_round_fmpz(den.v,t.f,m+16);
+-        arb_ui_div(inv.v,1,den.v,m+16);
+-        arb_mul_2exp_si(inv.v,inv.v,B+m);
+-    }
+-    const auto r=inv.nearest();
+-    mpz_class a=z.q>>bitcount(B-m-8);
+-    auto x=big_product(a,r);
+-    x>>=bitcount(m+8);
+-    z.q<<=bitcount(m);
+-    z.q-=big_product(x,z.t);
+-    z.q>>=bitcount(B-m-8);
+-    auto u=big_product(z.q,r);
+-    u+=mpz_class(1)<<bitcount(3*m+7-P);
+-    u>>=bitcount(3*m+8-P);
+-    x<<=bitcount(P-m);
+-    x+=u;
+-    return x;
+ }
+ 
+ // For beta=2^h, ignore x1*y1 entirely. The three partial products
+@@ -185,7 +122,7 @@
+     u64 guard=0,terms=0,precision=0,den_bits=0,passes=0;
+     double tree=0,root=0,ratio=0,product=0,total=0;
+ };
+-static std::string extract_window(u64 N,unsigned threads,u64 first,bool agm,bool edges,bool band,Timing& stats) {
++static std::string extract_window(u64 N,unsigned threads,u64 first,bool agm,Timing& stats) {
+     auto start=Clock::now();
+     flint_set_num_threads(static_cast<int>(threads));
+     if(threads>1)workers().grow(threads);
+@@ -210,7 +147,7 @@
+         } else {
+             auto radical=[&] {
+                 const auto t=Clock::now();
+-                auto y=band?corrected_root(n,P,G):shifted_root(n,P,G);
++                auto y=shifted_root(n,P,G);
+                 stats.root+=elapsed(t);
+                 return y;
+             };
+@@ -225,24 +162,17 @@
+                 });
+             }
+             t=Clock::now();
+-            auto z=edges?split_series_edges(K,threads):split_series(K,threads);
++            auto z=split_series(K,threads);
+             stats.den_bits=bits(z.q);
+             stats.tree+=elapsed(t);
+             t=Clock::now();
+-            x=band?half_ratio(std::move(z),P):inverse_sum(std::move(z),P);
++            x=inverse_sum(std::move(z),P);
+             stats.ratio+=elapsed(t);
+             y=threads>1?future.get():radical();
+         }
+         t=Clock::now();
+-        mpz_class residue;
+-        if(band) {
+-            residue=window_band::project(x,y,P,G,threads,[](size_t count,unsigned nt,auto task) {
+-                parallel_for(count,nt,task);
+-            });
+-        }else {
+-            residue=low_product(std::move(x),std::move(y),h,threads);
+-            residue>>=bitcount(P);
+-        }
++        auto residue=low_product(std::move(x),std::move(y),h,threads);
++        residue>>=bitcount(P);
+         stats.product+=elapsed(t);
+         // For AGM both factor errors total < 2 scaled units (including
+         // its tail). For Chudnovsky the two errors total < 1 and the
+@@ -252,9 +182,7 @@
+         mpz_class shifted=residue*cells;
+         mpz_class digit=shifted>>bitcount(G);
+         reduce(shifted,G);
+-        // Discarding the lower diagonals in band mode adds <1 unit.
+-        const unsigned margin=band?4:3;
+-        if(shifted<=margin*cells || unit-shifted<=margin*cells)continue;
++        if(shifted<=3*cells || unit-shifted<=3*cells)continue;
+         const auto answer=digit.get_str();
+         stats.total=elapsed(start);
+         return std::string(12-answer.size(),'0')+answer;
+@@ -265,29 +193,26 @@
+ 
+ int main(int argc,char** argv) {
+     try {
+-        if(argc<2)throw std::invalid_argument("usage: extract_window POSITION [--agm|--edges] [--band] [--threads=T] [--guard=G] [--timing]");
++        if(argc<2)throw std::invalid_argument("usage: extract_window POSITION [--agm] [--threads=T] [--guard=G] [--timing]");
+         const u64 N=parse_cli_number(argv[1],1,500000000,"position outside range");
+-        bool timing=false,agm=false,edges=false,band=false;
++        bool timing=false,agm=false;
+         unsigned threads=16;
+         u64 guard=96;
+         for(int i=2;i<argc;++i) {
+             const std::string arg=argv[i];
+             if(arg=="--timing")timing=true;
+             else if(arg=="--agm")agm=true;
+-            else if(arg=="--edges")edges=true;
+-            else if(arg=="--band")band=true;
+             else if(arg.rfind("--threads=",0)==0)threads=parse_cli_number(arg.substr(10),1,64,"invalid thread count");
+             else if(arg.rfind("--guard=",0)==0)guard=parse_cli_number(arg.substr(8),8,4096,"invalid guard precision");
+             else throw std::invalid_argument("unknown argument "+arg);
+         }
+-        if(agm && edges)throw std::invalid_argument("choose either --agm or --edges");
+         hyperwin::Timing s;
+-        std::cout<<hyperwin::extract_window(N,threads,guard,agm,edges,band,s)<<'\n';
++        std::cout<<hyperwin::extract_window(N,threads,guard,agm,s)<<'\n';
+         if(timing) {
+             std::cerr.precision(10);
+-            std::cerr<<"{\"engine\":\""<<(agm?"low-product-agm":edges?"low-product-edges":"low-product")<<"\",\"certified\":true,\"N\":"<<N<<",\"steps\":"<<s.steps
++            std::cerr<<"{\"engine\":\""<<(agm?"low-product-agm":"low-product")<<"\",\"certified\":true,\"N\":"<<N<<",\"steps\":"<<s.steps
+                 <<",\"threads\":"<<threads<<",\"guard\":"<<s.guard<<",\"passes\":"<<s.passes
+-                <<",\"band\":"<<(band?"true":"false")<<",\"K\":"<<s.terms<<",\"P\":"<<s.precision<<",\"den_bits\":"<<s.den_bits
++                <<",\"K\":"<<s.terms<<",\"P\":"<<s.precision<<",\"den_bits\":"<<s.den_bits
+                 <<",\"tree\":"<<s.tree<<",\"root\":"<<s.root<<",\"ratio\":"<<s.ratio
+                 <<",\"product\":"<<s.product<<",\"total\":"<<s.total<<"}\n";
+         }

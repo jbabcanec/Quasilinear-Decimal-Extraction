@@ -1,0 +1,1372 @@
+{
+  "status": "complete",
+  "verified": true,
+  "started_utc": "2026-10-26T01:24:42.897901+00:00",
+  "current_engine": null,
+  "command": [
+    "validation/compare_weighted_pidec.py",
+    "--output",
+    "validation/weighted_pidec_original_2026-10-25.json"
+  ],
+  "positions": [
+    10000,
+    100000
+  ],
+  "check_positions": [
+    51,
+    52,
+    100,
+    101,
+    1000,
+    1001,
+    1234,
+    9999
+  ],
+  "repeats": 3,
+  "check_only": false,
+  "timeout_seconds": 600,
+  "weighted_width": 12,
+  "pidec_width": "original adaptive 1..9",
+  "provenance": {
+    "identity": "Xavier Gourdon original pidec.cpp, retrieved directly from its historical author-hosted URL",
+    "retrieval": {
+      "requested_url": "http://numbers.computation.free.fr/Constants/Algorithms/pidec.cpp",
+      "final_url": "http://numbers.computation.free.fr/Constants/Algorithms/pidec.cpp",
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 26 Oct 2026 01:20:45 GMT",
+        "Server": "Apache",
+        "Last-Modified": "Wed, 12 Feb 2003 01:22:57 GMT",
+        "ETag": "\"1bad-3b66f0b479e40\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "7085",
+        "Connection": "close",
+        "Content-Type": "text/x-c++src"
+      },
+      "sha256": "d689bcd24d433afb268b58e91743017b606912223d0862d5a4fe7c26eabbdeb6",
+      "bytes": 7085
+    },
+    "original_file": "gourdon_pidec_original.cpp",
+    "original_sha256": "d689bcd24d433afb268b58e91743017b606912223d0862d5a4fe7c26eabbdeb6",
+    "portable_file": "gourdon_pidec_portable.cpp",
+    "portable_sha256": "a2b9a1c0c7ec69e39745a42b0158e7d340f8caf4e329345c86762d931d85d2d0",
+    "transformations": [
+      {
+        "from": "typedef __int64 ModInt;",
+        "to": "typedef long long ModInt;",
+        "reason": "Standard signed 64-bit type for GNU C++."
+      },
+      {
+        "from": "for (i=1; i<NbPrimeFactors; i++)",
+        "to": "for (long i=1; i<NbPrimeFactors; i++)",
+        "reason": "Explicit loop scope required by standard C++."
+      },
+      {
+        "from": "  printf(\"Digits of pi after n-th decimal digit : %.0lf\\n\",floor(y));",
+        "to": "  fprintf(stderr,\"PIDEC_WIDTH_SCALE=%.0f\\n\",pow);\n  printf(\"Digits of pi after n-th decimal digit : %.0lf\\n\",floor(y));",
+        "reason": "Report existing decimal scale to recover suppressed leading zeroes and adaptive output width; no numerical algorithm changes."
+      }
+    ],
+    "transformation_method": "For each transformation in order, require exactly one ASCII byte match and replace it once; preserve every other original byte.",
+    "compiler_flags": [
+      "-O3",
+      "-march=native",
+      "-fwrapv",
+      "-ffp-contract=off",
+      "-std=c++17"
+    ],
+    "compiler_rationale": "-fwrapv defines intentionally wrapping signed modular products; -ffp-contract=off preserves floating-point expression evaluation without fused multiply/add. No fast-math.",
+    "position_convention": "Requested one-based decimal position N maps to stdin n=N-1; original accepts n>=50.",
+    "width_convention": "Original returns one to nine digits and prints without leading zeroes; PIDEC_WIDTH_SCALE reports its unchanged pow value (10^width).",
+    "numerical_changes": "None: original parameters, modular operations, arithmetic, rounding guard, and adaptive output width are unchanged.",
+    "transport_note": "Fetched over HTTP; no detached author signature supplied."
+  },
+  "source_sha256_before": {
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\validation\\baselines\\gourdon_pidec_original.cpp": "d689bcd24d433afb268b58e91743017b606912223d0862d5a4fe7c26eabbdeb6",
+    ".\\validation\\baselines\\gourdon_pidec_original.provenance.json": "bc158079dd7d137d70bf7208a5751824c91a404462c28687e2ec83ccff68977d",
+    ".\\validation\\baselines\\gourdon_pidec_portable.cpp": "a2b9a1c0c7ec69e39745a42b0158e7d340f8caf4e329345c86762d931d85d2d0",
+    ".\\validation\\compare_weighted_pidec.py": "8911e47842c03bdc599355a307a8c159ba297c621b125ab1ff13e474d464551c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142"
+  },
+  "method": "Fresh builds; sequential fresh processes; alternating engine order; process wall time includes startup, input and output. Correctness checks precede samples and constitute warm-up workloads. MPFR directed-rounding references run outside timed samples.",
+  "scope": "Original Gourdon pidec with exactly two portability edits and one output-width diagnostic; all original numerical arithmetic and adaptive width unchanged. Weighted uses serial engine, guard=192. Every returned digit is independently checked.",
+  "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+  "os": "Windows-10-10.0.26300-SP0",
+  "hardware": {
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "machine": "AMD64",
+    "logical_processors": 16
+  },
+  "compiler_directory": "C:\\msys64\\ucrt64\\bin",
+  "builds": [
+    {
+      "engine": "weighted",
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        ".\\decimal_extract_weighted_machin.cpp",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe"
+      ],
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 5.120096000027843
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        ".\\validation\\baselines\\gourdon_pidec_portable.cpp",
+        "-o",
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.5680469999788329
+    },
+    {
+      "engine": "mpfr",
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        ".\\validation\\mpfr_window_interval.cpp",
+        "-lmpfr",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe"
+      ],
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.726843100041151
+    }
+  ],
+  "checks": [
+    {
+      "engine": "weighted",
+      "N": 51,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "51",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "582097494459\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":51,\"certified\":true,\"terms\":101,\"core_terms\":77,\"passes\":1,\"guard\":192,\"word_errors\":96,\"core_errors\":2,\"pre\":4.69e-05,\"word\":2.3e-05,\"core\":0.0001185,\"core5\":8.43e-05,\"core239\":3.42e-05,\"total\":0.0001896,\"block_length\":0,\"factor\":1.21e-05,\"coefficients\":9.6e-06,\"real\":3.94e-05,\"rational\":3.7e-06,\"assembly\":3.53e-05,\"blocks\":16,\"real_terms\":49,\"forests\":2,\"maximum_pending_bits\":4080}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.06481880007777363,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 51,
+        "certified": true,
+        "terms": 101,
+        "core_terms": 77,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 96,
+        "core_errors": 2,
+        "pre": 4.69e-05,
+        "word": 2.3e-05,
+        "core": 0.0001185,
+        "core5": 8.43e-05,
+        "core239": 3.42e-05,
+        "total": 0.0001896,
+        "block_length": 0,
+        "factor": 1.21e-05,
+        "coefficients": 9.6e-06,
+        "real": 3.94e-05,
+        "rational": 3.7e-06,
+        "assembly": 3.53e-05,
+        "blocks": 16,
+        "real_terms": 49,
+        "forests": 2,
+        "maximum_pending_bits": 4080
+      },
+      "digits": "582097494459",
+      "computed_width": 12,
+      "expected_digits": "582097494459"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 51,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "50\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=4, N=50, M*N+M=250\nSeries time : 0.00\nDigits of pi after n-th decimal digit : 582097494\nTotal time: 0.00\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.04317139997147024,
+      "digits": "582097494",
+      "computed_width": 9,
+      "expected_digits": "582097494"
+    },
+    {
+      "engine": "weighted",
+      "N": 52,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "52",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "820974944592\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":52,\"certified\":true,\"terms\":102,\"core_terms\":78,\"passes\":1,\"guard\":192,\"word_errors\":97,\"core_errors\":2,\"pre\":4.59e-05,\"word\":2.63e-05,\"core\":0.0001266,\"core5\":8.46e-05,\"core239\":4.2e-05,\"total\":0.0002005,\"block_length\":0,\"factor\":1.22e-05,\"coefficients\":9.6e-06,\"real\":4.5e-05,\"rational\":3.3e-06,\"assembly\":4.2e-05,\"blocks\":16,\"real_terms\":50,\"forests\":2,\"maximum_pending_bits\":4080}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.022926100064069033,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 52,
+        "certified": true,
+        "terms": 102,
+        "core_terms": 78,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 97,
+        "core_errors": 2,
+        "pre": 4.59e-05,
+        "word": 2.63e-05,
+        "core": 0.0001266,
+        "core5": 8.46e-05,
+        "core239": 4.2e-05,
+        "total": 0.0002005,
+        "block_length": 0,
+        "factor": 1.22e-05,
+        "coefficients": 9.6e-06,
+        "real": 4.5e-05,
+        "rational": 3.3e-06,
+        "assembly": 4.2e-05,
+        "blocks": 16,
+        "real_terms": 50,
+        "forests": 2,
+        "maximum_pending_bits": 4080
+      },
+      "digits": "820974944592",
+      "computed_width": 12,
+      "expected_digits": "820974944592"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 52,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "51\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=4, N=50, M*N+M=250\nSeries time : 0.00\nDigits of pi after n-th decimal digit : 820974944\nTotal time: 0.00\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.015335800009779632,
+      "digits": "820974944",
+      "computed_width": 9,
+      "expected_digits": "820974944"
+    },
+    {
+      "engine": "weighted",
+      "N": 100,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "100",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "982148086513\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100,\"certified\":true,\"terms\":146,\"core_terms\":98,\"passes\":1,\"guard\":192,\"word_errors\":141,\"core_errors\":2,\"pre\":5.61e-05,\"word\":3.58e-05,\"core\":0.0001425,\"core5\":9.61e-05,\"core239\":4.64e-05,\"total\":0.000236,\"block_length\":0,\"factor\":1.36e-05,\"coefficients\":1.06e-05,\"real\":5.35e-05,\"rational\":3.9e-06,\"assembly\":4.44e-05,\"blocks\":15,\"real_terms\":64,\"forests\":2,\"maximum_pending_bits\":5451}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.022396999993361533,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 100,
+        "certified": true,
+        "terms": 146,
+        "core_terms": 98,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 141,
+        "core_errors": 2,
+        "pre": 5.61e-05,
+        "word": 3.58e-05,
+        "core": 0.0001425,
+        "core5": 9.61e-05,
+        "core239": 4.64e-05,
+        "total": 0.000236,
+        "block_length": 0,
+        "factor": 1.36e-05,
+        "coefficients": 1.06e-05,
+        "real": 5.35e-05,
+        "rational": 3.9e-06,
+        "assembly": 4.44e-05,
+        "blocks": 15,
+        "real_terms": 64,
+        "forests": 2,
+        "maximum_pending_bits": 5451
+      },
+      "digits": "982148086513",
+      "computed_width": 12,
+      "expected_digits": "982148086513"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 100,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "99\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=6, N=76, M*N+M=532\nSeries time : 0.00\nDigits of pi after n-th decimal digit : 982148086\nTotal time: 0.00\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.015500899986363947,
+      "digits": "982148086",
+      "computed_width": 9,
+      "expected_digits": "982148086"
+    },
+    {
+      "engine": "weighted",
+      "N": 101,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "101",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "821480865132\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":101,\"certified\":true,\"terms\":147,\"core_terms\":98,\"passes\":1,\"guard\":192,\"word_errors\":142,\"core_errors\":2,\"pre\":4.7e-05,\"word\":2.91e-05,\"core\":0.0001137,\"core5\":7.73e-05,\"core239\":3.64e-05,\"total\":0.0001913,\"block_length\":0,\"factor\":1.12e-05,\"coefficients\":8.8e-06,\"real\":4.1e-05,\"rational\":3.1e-06,\"assembly\":3.54e-05,\"blocks\":15,\"real_terms\":64,\"forests\":2,\"maximum_pending_bits\":5390}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.022797800018452108,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 101,
+        "certified": true,
+        "terms": 147,
+        "core_terms": 98,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 142,
+        "core_errors": 2,
+        "pre": 4.7e-05,
+        "word": 2.91e-05,
+        "core": 0.0001137,
+        "core5": 7.73e-05,
+        "core239": 3.64e-05,
+        "total": 0.0001913,
+        "block_length": 0,
+        "factor": 1.12e-05,
+        "coefficients": 8.8e-06,
+        "real": 4.1e-05,
+        "rational": 3.1e-06,
+        "assembly": 3.54e-05,
+        "blocks": 15,
+        "real_terms": 64,
+        "forests": 2,
+        "maximum_pending_bits": 5390
+      },
+      "digits": "821480865132",
+      "computed_width": 12,
+      "expected_digits": "821480865132"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 101,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "100\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=6, N=76, M*N+M=532\nSeries time : 0.00\nDigits of pi after n-th decimal digit : 821480865\nTotal time: 0.00\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.015075600007548928,
+      "digits": "821480865",
+      "computed_width": 9,
+      "expected_digits": "821480865"
+    },
+    {
+      "engine": "weighted",
+      "N": 1000,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "1000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "938095257201\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":1000,\"certified\":true,\"terms\":979,\"core_terms\":481,\"passes\":1,\"guard\":192,\"word_errors\":972,\"core_errors\":2,\"pre\":5.1e-05,\"word\":0.0001742,\"core\":0.0002666,\"core5\":0.0001459,\"core239\":0.0001207,\"total\":0.0004938,\"block_length\":0,\"factor\":3.13e-05,\"coefficients\":3.26e-05,\"real\":8.73e-05,\"rational\":1.15e-05,\"assembly\":8.77e-05,\"blocks\":16,\"real_terms\":297,\"forests\":2,\"maximum_pending_bits\":19054}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.023340500076301396,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 1000,
+        "certified": true,
+        "terms": 979,
+        "core_terms": 481,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 972,
+        "core_errors": 2,
+        "pre": 5.1e-05,
+        "word": 0.0001742,
+        "core": 0.0002666,
+        "core5": 0.0001459,
+        "core239": 0.0001207,
+        "total": 0.0004938,
+        "block_length": 0,
+        "factor": 3.13e-05,
+        "coefficients": 3.26e-05,
+        "real": 8.73e-05,
+        "rational": 1.15e-05,
+        "assembly": 8.77e-05,
+        "blocks": 16,
+        "real_terms": 297,
+        "forests": 2,
+        "maximum_pending_bits": 19054
+      },
+      "digits": "938095257201",
+      "computed_width": 12,
+      "expected_digits": "938095257201"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 1000,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "999\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=18, N=510, M*N+M=9690\nSeries time : 0.00\nDigits of pi after n-th decimal digit : 938095257\nTotal time: 0.00\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.0162086000200361,
+      "digits": "938095257",
+      "computed_width": 9,
+      "expected_digits": "938095257"
+    },
+    {
+      "engine": "weighted",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "1001",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "380952572010\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":1001,\"certified\":true,\"terms\":981,\"core_terms\":483,\"passes\":1,\"guard\":192,\"word_errors\":974,\"core_errors\":2,\"pre\":5.54e-05,\"word\":0.000175,\"core\":0.0002691,\"core5\":0.0001524,\"core239\":0.0001167,\"total\":0.0005011,\"block_length\":0,\"factor\":3.27e-05,\"coefficients\":3.29e-05,\"real\":8.54e-05,\"rational\":1.25e-05,\"assembly\":8.82e-05,\"blocks\":16,\"real_terms\":298,\"forests\":2,\"maximum_pending_bits\":19054}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.023694499977864325,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 1001,
+        "certified": true,
+        "terms": 981,
+        "core_terms": 483,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 974,
+        "core_errors": 2,
+        "pre": 5.54e-05,
+        "word": 0.000175,
+        "core": 0.0002691,
+        "core5": 0.0001524,
+        "core239": 0.0001167,
+        "total": 0.0005011,
+        "block_length": 0,
+        "factor": 3.27e-05,
+        "coefficients": 3.29e-05,
+        "real": 8.54e-05,
+        "rational": 1.25e-05,
+        "assembly": 8.82e-05,
+        "blocks": 16,
+        "real_terms": 298,
+        "forests": 2,
+        "maximum_pending_bits": 19054
+      },
+      "digits": "380952572010",
+      "computed_width": 12,
+      "expected_digits": "380952572010"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "1000\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=18, N=510, M*N+M=9690\nSeries time : 0.00\nDigits of pi after n-th decimal digit : 38095257\nTotal time: 0.00\n",
+      "stderr": "PIDEC_WIDTH_SCALE=100000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.015775299980305135,
+      "digits": "38095257",
+      "computed_width": 8,
+      "expected_digits": "38095257"
+    },
+    {
+      "engine": "weighted",
+      "N": 1234,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "1234",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "596198946767\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":1234,\"certified\":true,\"terms\":1196,\"core_terms\":581,\"passes\":1,\"guard\":192,\"word_errors\":1189,\"core_errors\":2,\"pre\":5.52e-05,\"word\":0.0002023,\"core\":0.0002992,\"core5\":0.0001557,\"core239\":0.0001435,\"total\":0.0005584,\"block_length\":0,\"factor\":3.7e-05,\"coefficients\":3.87e-05,\"real\":9.2e-05,\"rational\":1.21e-05,\"assembly\":0.0001017,\"blocks\":16,\"real_terms\":358,\"forests\":2,\"maximum_pending_bits\":22139}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.024561599944718182,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 1234,
+        "certified": true,
+        "terms": 1196,
+        "core_terms": 581,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 1189,
+        "core_errors": 2,
+        "pre": 5.52e-05,
+        "word": 0.0002023,
+        "core": 0.0002992,
+        "core5": 0.0001557,
+        "core239": 0.0001435,
+        "total": 0.0005584,
+        "block_length": 0,
+        "factor": 3.7e-05,
+        "coefficients": 3.87e-05,
+        "real": 9.2e-05,
+        "rational": 1.21e-05,
+        "assembly": 0.0001017,
+        "blocks": 16,
+        "real_terms": 358,
+        "forests": 2,
+        "maximum_pending_bits": 22139
+      },
+      "digits": "596198946767",
+      "computed_width": 12,
+      "expected_digits": "596198946767"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 1234,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "1233\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=20, N=614, M*N+M=12894\nSeries time : 0.00\nDigits of pi after n-th decimal digit : 596198946\nTotal time: 0.00\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.01701940002385527,
+      "digits": "596198946",
+      "computed_width": 9,
+      "expected_digits": "596198946"
+    },
+    {
+      "engine": "weighted",
+      "N": 9999,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "9999",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "785667227966\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":9999,\"certified\":true,\"terms\":9308,\"core_terms\":4311,\"passes\":1,\"guard\":192,\"word_errors\":9300,\"core_errors\":2,\"pre\":0.0001108,\"word\":0.0017918,\"core\":0.0019487,\"core5\":0.0008294,\"core239\":0.0011193,\"total\":0.0038626,\"block_length\":0,\"factor\":0.0001925,\"coefficients\":0.0002706,\"real\":0.0004597,\"rational\":0.0001109,\"assembly\":0.0008789,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.0264854000415653,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 9999,
+        "certified": true,
+        "terms": 9308,
+        "core_terms": 4311,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9300,
+        "core_errors": 2,
+        "pre": 0.0001108,
+        "word": 0.0017918,
+        "core": 0.0019487,
+        "core5": 0.0008294,
+        "core239": 0.0011193,
+        "total": 0.0038626,
+        "block_length": 0,
+        "factor": 0.0001925,
+        "coefficients": 0.0002706,
+        "real": 0.0004597,
+        "rational": 0.0001109,
+        "assembly": 0.0008789,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "digits": "785667227966",
+      "computed_width": 12,
+      "expected_digits": "785667227966"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 9999,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "9998\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=76, N=3828, M*N+M=294756\nSeries time : 0.01\nDigits of pi after n-th decimal digit : 78566722\nTotal time: 0.04\n",
+      "stderr": "PIDEC_WIDTH_SCALE=100000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.05932150001171976,
+      "digits": "78566722",
+      "computed_width": 8,
+      "expected_digits": "78566722"
+    }
+  ],
+  "runs": [
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001097,\"word\":0.0017963,\"core\":0.0022374,\"core5\":0.0009453,\"core239\":0.0012921,\"total\":0.0041462,\"block_length\":0,\"factor\":0.0002054,\"coefficients\":0.000283,\"real\":0.0005395,\"rational\":0.0001334,\"assembly\":0.0010374,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.028755999985150993,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001097,
+        "word": 0.0017963,
+        "core": 0.0022374,
+        "core5": 0.0009453,
+        "core239": 0.0012921,
+        "total": 0.0041462,
+        "block_length": 0,
+        "factor": 0.0002054,
+        "coefficients": 0.000283,
+        "real": 0.0005395,
+        "rational": 0.0001334,
+        "assembly": 0.0010374,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "digits": "856672279661",
+      "computed_width": 12,
+      "expected_digits": "856672279661"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "9999\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=76, N=3828, M*N+M=294756\nSeries time : 0.01\nDigits of pi after n-th decimal digit : 856672279\nTotal time: 0.04\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.05828670004848391,
+      "digits": "856672279",
+      "computed_width": 9,
+      "expected_digits": "856672279"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "9999\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=76, N=3828, M*N+M=294756\nSeries time : 0.01\nDigits of pi after n-th decimal digit : 856672279\nTotal time: 0.04\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.06108090002089739,
+      "digits": "856672279",
+      "computed_width": 9,
+      "expected_digits": "856672279"
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001129,\"word\":0.0018341,\"core\":0.0019851,\"core5\":0.0008615,\"core239\":0.0011236,\"total\":0.0039409,\"block_length\":0,\"factor\":0.0001857,\"coefficients\":0.000272,\"real\":0.0004865,\"rational\":0.0001171,\"assembly\":0.0008872,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.025801499956287444,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001129,
+        "word": 0.0018341,
+        "core": 0.0019851,
+        "core5": 0.0008615,
+        "core239": 0.0011236,
+        "total": 0.0039409,
+        "block_length": 0,
+        "factor": 0.0001857,
+        "coefficients": 0.000272,
+        "real": 0.0004865,
+        "rational": 0.0001171,
+        "assembly": 0.0008872,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "digits": "856672279661",
+      "computed_width": 12,
+      "expected_digits": "856672279661"
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001112,\"word\":0.001765,\"core\":0.0019259,\"core5\":0.00081,\"core239\":0.0011159,\"total\":0.0038108,\"block_length\":0,\"factor\":0.0001879,\"coefficients\":0.0002681,\"real\":0.0004563,\"rational\":0.0001085,\"assembly\":0.0008742,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.024721099995076656,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001112,
+        "word": 0.001765,
+        "core": 0.0019259,
+        "core5": 0.00081,
+        "core239": 0.0011159,
+        "total": 0.0038108,
+        "block_length": 0,
+        "factor": 0.0001879,
+        "coefficients": 0.0002681,
+        "real": 0.0004563,
+        "rational": 0.0001085,
+        "assembly": 0.0008742,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "digits": "856672279661",
+      "computed_width": 12,
+      "expected_digits": "856672279661"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "9999\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=76, N=3828, M*N+M=294756\nSeries time : 0.01\nDigits of pi after n-th decimal digit : 856672279\nTotal time: 0.04\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.0592652999330312,
+      "digits": "856672279",
+      "computed_width": 9,
+      "expected_digits": "856672279"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 100000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "99999\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=392, N=30048, M*N+M=11808864\nSeries time : 0.68\nDigits of pi after n-th decimal digit : 641260024\nTotal time: 2.46\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.476941699977033,
+      "digits": "641260024",
+      "computed_width": 9,
+      "expected_digits": "641260024"
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012025,\"word\":0.0197238,\"core\":0.0322181,\"core5\":0.0111264,\"core239\":0.0210917,\"total\":0.0531805,\"block_length\":0,\"factor\":0.0013848,\"coefficients\":0.0025376,\"real\":0.0062233,\"rational\":0.0018671,\"assembly\":0.0197377,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.07615520001854748,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012025,
+        "word": 0.0197238,
+        "core": 0.0322181,
+        "core5": 0.0111264,
+        "core239": 0.0210917,
+        "total": 0.0531805,
+        "block_length": 0,
+        "factor": 0.0013848,
+        "coefficients": 0.0025376,
+        "real": 0.0062233,
+        "rational": 0.0018671,
+        "assembly": 0.0197377,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      },
+      "digits": "641260024379",
+      "computed_width": 12,
+      "expected_digits": "641260024379"
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012335,\"word\":0.0197445,\"core\":0.0319576,\"core5\":0.0110644,\"core239\":0.0208932,\"total\":0.0529749,\"block_length\":0,\"factor\":0.0014567,\"coefficients\":0.0025333,\"real\":0.0062153,\"rational\":0.0018421,\"assembly\":0.0194705,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.073029899969697,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012335,
+        "word": 0.0197445,
+        "core": 0.0319576,
+        "core5": 0.0110644,
+        "core239": 0.0208932,
+        "total": 0.0529749,
+        "block_length": 0,
+        "factor": 0.0014567,
+        "coefficients": 0.0025333,
+        "real": 0.0062153,
+        "rational": 0.0018421,
+        "assembly": 0.0194705,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      },
+      "digits": "641260024379",
+      "computed_width": 12,
+      "expected_digits": "641260024379"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 100000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "99999\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=392, N=30048, M*N+M=11808864\nSeries time : 0.65\nDigits of pi after n-th decimal digit : 641260024\nTotal time: 2.42\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.4454632999841124,
+      "digits": "641260024",
+      "computed_width": 9,
+      "expected_digits": "641260024"
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 100000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe"
+      ],
+      "stdin": "99999\n",
+      "stdout": "Pidec, direct computation of decimal digits of pi at a given position n.\n(http://numbers.computation.free.fr/Constants/constants.html for more details)\nEnter n : Parameters : M=392, N=30048, M*N+M=11808864\nSeries time : 0.89\nDigits of pi after n-th decimal digit : 641260024\nTotal time: 3.09\n",
+      "stderr": "PIDEC_WIDTH_SCALE=1000000000\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 3.107362400041893,
+      "digits": "641260024",
+      "computed_width": 9,
+      "expected_digits": "641260024"
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "stdin": null,
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012997,\"word\":0.0205036,\"core\":0.0336374,\"core5\":0.011683,\"core239\":0.0219544,\"total\":0.0554708,\"block_length\":0,\"factor\":0.0016097,\"coefficients\":0.0025949,\"real\":0.0064644,\"rational\":0.0019475,\"assembly\":0.0205521,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.0776895999442786,
+      "engine_stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012997,
+        "word": 0.0205036,
+        "core": 0.0336374,
+        "core5": 0.011683,
+        "core239": 0.0219544,
+        "total": 0.0554708,
+        "block_length": 0,
+        "factor": 0.0016097,
+        "coefficients": 0.0025949,
+        "real": 0.0064644,
+        "rational": 0.0019475,
+        "assembly": 0.0205521,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      },
+      "digits": "641260024379",
+      "computed_width": 12,
+      "expected_digits": "641260024379"
+    }
+  ],
+  "references": {
+    "51": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "51"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":51,\"digits\":\"582097494459\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.14853189990390092,
+      "interval": {
+        "N": 51,
+        "digits": "582097494459",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "52": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "52"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":52,\"digits\":\"820974944592\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.024220199906267226,
+      "interval": {
+        "N": 52,
+        "digits": "820974944592",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "100": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "100"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":100,\"digits\":\"982148086513\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.023853500024415553,
+      "interval": {
+        "N": 100,
+        "digits": "982148086513",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "101": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "101"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":101,\"digits\":\"821480865132\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.022750700009055436,
+      "interval": {
+        "N": 101,
+        "digits": "821480865132",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "1000": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "1000"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":1000,\"digits\":\"938095257201\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.02326079993508756,
+      "interval": {
+        "N": 1000,
+        "digits": "938095257201",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "1001": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "1001"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":1001,\"digits\":\"380952572010\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.028585199965164065,
+      "interval": {
+        "N": 1001,
+        "digits": "380952572010",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "1234": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "1234"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":1234,\"digits\":\"596198946767\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.022371200029738247,
+      "interval": {
+        "N": 1234,
+        "digits": "596198946767",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "9999": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "9999"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":9999,\"digits\":\"785667227966\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.024160899920389056,
+      "interval": {
+        "N": 9999,
+        "digits": "785667227966",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "10000": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "10000"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":10000,\"digits\":\"856672279661\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.024673900101333857,
+      "interval": {
+        "N": 10000,
+        "digits": "856672279661",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "100000": {
+      "command": [
+        ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe",
+        "100000"
+      ],
+      "stdin": null,
+      "stdout": "{\"N\":100000,\"digits\":\"641260024379\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.05800900002941489,
+      "interval": {
+        "N": 100000,
+        "digits": "641260024379",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    }
+  },
+  "summary": [
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeats": 3,
+      "verified": true,
+      "computed_widths": [
+        12
+      ],
+      "wall_median": 0.025801499956287444,
+      "wall_min": 0.024721099995076656,
+      "wall_max": 0.028755999985150993
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 10000,
+      "repeats": 3,
+      "verified": true,
+      "computed_widths": [
+        9
+      ],
+      "wall_median": 0.0592652999330312,
+      "wall_min": 0.05828670004848391,
+      "wall_max": 0.06108090002089739
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeats": 3,
+      "verified": true,
+      "computed_widths": [
+        12
+      ],
+      "wall_median": 0.07615520001854748,
+      "wall_min": 0.073029899969697,
+      "wall_max": 0.0776895999442786
+    },
+    {
+      "engine": "gourdon_pidec_original",
+      "N": 100000,
+      "repeats": 3,
+      "verified": true,
+      "computed_widths": [
+        9
+      ],
+      "wall_median": 2.476941699977033,
+      "wall_min": 2.4454632999841124,
+      "wall_max": 3.107362400041893
+    }
+  ],
+  "build_directory": ".\\tmp\\weighted_pidec_pik7feyd",
+  "compiler": {
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.exe",
+      "--version"
+    ],
+    "stdin": null,
+    "stdout": "g++.exe (Rev5, Built by MSYS2 project) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 0.10880189994350076
+  },
+  "phase": "benchmark",
+  "current": {
+    "N": 100000,
+    "repeat": 2
+  },
+  "updated_utc": "2026-10-26T01:24:59.076113+00:00",
+  "file_sha256_before": {
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe": "5346242d9e474a9677bb1ba10a206784bb770e5d032b8d989d1eb548df8691ab",
+    ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe": "aa2939478c3945a7a171576c4dbee5793b5658087fbb5a37594570c55f86c933",
+    ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe": "289c07b314d33ef73d95ab2a89dbf158ba27c5e5b916740abd6ee57b684cabc1",
+    ".\\validation\\baselines\\gourdon_pidec_original.cpp": "d689bcd24d433afb268b58e91743017b606912223d0862d5a4fe7c26eabbdeb6",
+    ".\\validation\\baselines\\gourdon_pidec_original.provenance.json": "bc158079dd7d137d70bf7208a5751824c91a404462c28687e2ec83ccff68977d",
+    ".\\validation\\baselines\\gourdon_pidec_portable.cpp": "a2b9a1c0c7ec69e39745a42b0158e7d340f8caf4e329345c86762d931d85d2d0",
+    ".\\validation\\compare_weighted_pidec.py": "8911e47842c03bdc599355a307a8c159ba297c621b125ab1ff13e474d464551c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142"
+  },
+  "correctness_checks_passed": true,
+  "file_sha256_after": {
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\weighted_pidec_pik7feyd\\gourdon_pidec_original.exe": "5346242d9e474a9677bb1ba10a206784bb770e5d032b8d989d1eb548df8691ab",
+    ".\\tmp\\weighted_pidec_pik7feyd\\mpfr.exe": "aa2939478c3945a7a171576c4dbee5793b5658087fbb5a37594570c55f86c933",
+    ".\\tmp\\weighted_pidec_pik7feyd\\weighted.exe": "289c07b314d33ef73d95ab2a89dbf158ba27c5e5b916740abd6ee57b684cabc1",
+    ".\\validation\\baselines\\gourdon_pidec_original.cpp": "d689bcd24d433afb268b58e91743017b606912223d0862d5a4fe7c26eabbdeb6",
+    ".\\validation\\baselines\\gourdon_pidec_original.provenance.json": "bc158079dd7d137d70bf7208a5751824c91a404462c28687e2ec83ccff68977d",
+    ".\\validation\\baselines\\gourdon_pidec_portable.cpp": "a2b9a1c0c7ec69e39745a42b0158e7d340f8caf4e329345c86762d931d85d2d0",
+    ".\\validation\\compare_weighted_pidec.py": "8911e47842c03bdc599355a307a8c159ba297c621b125ab1ff13e474d464551c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142"
+  },
+  "completed_utc": "2026-10-26T01:24:59.170564+00:00"
+}

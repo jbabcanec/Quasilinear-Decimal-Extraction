@@ -1,0 +1,54 @@
+{
+  "identity": "Xavier Gourdon original pidec.cpp, retrieved directly from its historical author-hosted URL",
+  "retrieval": {
+    "requested_url": "http://numbers.computation.free.fr/Constants/Algorithms/pidec.cpp",
+    "final_url": "http://numbers.computation.free.fr/Constants/Algorithms/pidec.cpp",
+    "status": 200,
+    "headers": {
+      "Date": "Mon, 26 Oct 2026 01:20:45 GMT",
+      "Server": "Apache",
+      "Last-Modified": "Wed, 12 Feb 2003 01:22:57 GMT",
+      "ETag": "\"1bad-3b66f0b479e40\"",
+      "Accept-Ranges": "bytes",
+      "Content-Length": "7085",
+      "Connection": "close",
+      "Content-Type": "text/x-c++src"
+    },
+    "sha256": "d689bcd24d433afb268b58e91743017b606912223d0862d5a4fe7c26eabbdeb6",
+    "bytes": 7085
+  },
+  "original_file": "gourdon_pidec_original.cpp",
+  "original_sha256": "d689bcd24d433afb268b58e91743017b606912223d0862d5a4fe7c26eabbdeb6",
+  "portable_file": "gourdon_pidec_portable.cpp",
+  "portable_sha256": "a2b9a1c0c7ec69e39745a42b0158e7d340f8caf4e329345c86762d931d85d2d0",
+  "transformations": [
+    {
+      "from": "typedef __int64 ModInt;",
+      "to": "typedef long long ModInt;",
+      "reason": "Standard signed 64-bit type for GNU C++."
+    },
+    {
+      "from": "for (i=1; i<NbPrimeFactors; i++)",
+      "to": "for (long i=1; i<NbPrimeFactors; i++)",
+      "reason": "Explicit loop scope required by standard C++."
+    },
+    {
+      "from": "  printf(\"Digits of pi after n-th decimal digit : %.0lf\\n\",floor(y));",
+      "to": "  fprintf(stderr,\"PIDEC_WIDTH_SCALE=%.0f\\n\",pow);\n  printf(\"Digits of pi after n-th decimal digit : %.0lf\\n\",floor(y));",
+      "reason": "Report existing decimal scale to recover suppressed leading zeroes and adaptive output width; no numerical algorithm changes."
+    }
+  ],
+  "transformation_method": "For each transformation in order, require exactly one ASCII byte match and replace it once; preserve every other original byte.",
+  "compiler_flags": [
+    "-O3",
+    "-march=native",
+    "-fwrapv",
+    "-ffp-contract=off",
+    "-std=c++17"
+  ],
+  "compiler_rationale": "-fwrapv defines intentionally wrapping signed modular products; -ffp-contract=off preserves floating-point expression evaluation without fused multiply/add. No fast-math.",
+  "position_convention": "Requested one-based decimal position N maps to stdin n=N-1; original accepts n>=50.",
+  "width_convention": "Original returns one to nine digits and prints without leading zeroes; PIDEC_WIDTH_SCALE reports its unchanged pow value (10^width).",
+  "numerical_changes": "None: original parameters, modular operations, arithmetic, rounding guard, and adaptive output width are unchanged.",
+  "transport_note": "Fetched over HTTP; no detached author signature supplied."
+}

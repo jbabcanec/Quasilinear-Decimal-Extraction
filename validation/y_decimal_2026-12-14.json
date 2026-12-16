@@ -1,0 +1,1703 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "protocol": "Fresh processes. Chudnovsky decimal target N+11 with no hex, RAM, 16 tasks, optional output verification disabled. With -od:1 use uncompressed decimal text. No-save and saved output jobs differ only in output flag. BBP requests 10 hex digits at floor((N-1)*log(10)/log(16)), separate units. Peaks are Windows working set high-water and private commit high-water. All times in milliseconds. No cache flush. y-cruncher CPU-selected worker invoked directly. Internal times exclude program launch. The raw-file control is a separate C++ seek on saved text, not y-cruncher viewer timing.",
+  "common_y_args": [
+    "pause:-2",
+    "priority:0",
+    "PII:-1",
+    "status:none"
+  ],
+  "sha256": {
+    "19-ZN2 ~ Kagari.exe": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "extract_hot.exe": "E823A4A243A5B0C8396D16AB2A45D1CFC762532E4AECC0044F0A36FD380677AD",
+    "extract_fused_flint.exe": "D43FFD89066819DEE9B8D6A7706130829E1D46CDD277F718CE80C16BFEFDE415",
+    "decimal_file_window.exe": "1AD4AAE23F7BF7F94DB8D51A045F8B3B32C9973AD30DB024444B3BD94A4C576B",
+    "decimal_file_window.cpp": "24CD5C7B4BBDD077D78CC44DE2C5ED377D3F4EFCF814020650A7CD806EFD0302",
+    "compare_y_decimal.ps1": "AABFBEC8B4CD5E9029809E04FF264655979CFBB84D480614B73FE7614F0DDD49",
+    "hot_2026-12-14.json": "4F7F6FA24CBD7E881C5FE3114E895D3EE370C90B3A91580AC46FCA73AD61B227"
+  },
+  "runs": [
+    {
+      "N": 1000000,
+      "digits": "130927562832",
+      "hex_offset": 830481,
+      "decimal_places": 1000011,
+      "trials": [
+        {
+          "trial": 1,
+          "fused": {
+            "digits": "130927562832",
+            "compute_ms": 66.6674,
+            "process_ms": 138.3697,
+            "peak_MiB": 54.71484375,
+            "commit_MiB": 2117.4921875
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "pi_ms": 35.0,
+            "compute_ms": 40.0,
+            "inside_wall_ms": 117.0,
+            "process_ms": 798.5471,
+            "peak_MiB": 67.7890625,
+            "commit_MiB": 57.93359375,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 89.0,
+            "process_ms": 783.5279,
+            "peak_MiB": 35.4296875,
+            "commit_MiB": 28.3515625
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 101.0,
+            "process_ms": 785.527,
+            "peak_MiB": 35.52734375,
+            "commit_MiB": 28.359375
+          },
+          "write": {
+            "digits": "130927562832",
+            "pi_ms": 25.0,
+            "compute_ms": 28.0,
+            "inside_wall_ms": 113.0,
+            "process_ms": 785.0521,
+            "peak_MiB": 67.82421875,
+            "commit_MiB": 57.97265625,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 1000013
+          }
+        },
+        {
+          "trial": 2,
+          "write": {
+            "digits": "130927562832",
+            "pi_ms": 27.0,
+            "compute_ms": 30.0,
+            "inside_wall_ms": 127.0,
+            "process_ms": 791.7208,
+            "peak_MiB": 67.69921875,
+            "commit_MiB": 57.96875,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 1000013
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 289.0,
+            "process_ms": 969.7526,
+            "peak_MiB": 34.828125,
+            "commit_MiB": 27.6796875
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 136.0,
+            "process_ms": 795.7158,
+            "peak_MiB": 34.93359375,
+            "commit_MiB": 27.953125
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "pi_ms": 24.0,
+            "compute_ms": 27.0,
+            "inside_wall_ms": 90.0,
+            "process_ms": 864.5855,
+            "peak_MiB": 67.73046875,
+            "commit_MiB": 57.7265625,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "fused": {
+            "digits": "130927562832",
+            "compute_ms": 68.0908,
+            "process_ms": 126.9081,
+            "peak_MiB": 48.96875,
+            "commit_MiB": 2113.625
+          }
+        },
+        {
+          "trial": 3,
+          "fused": {
+            "digits": "130927562832",
+            "compute_ms": 48.529500000000006,
+            "process_ms": 93.035,
+            "peak_MiB": 49.96484375,
+            "commit_MiB": 2115.66796875
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "pi_ms": 24.0,
+            "compute_ms": 28.0,
+            "inside_wall_ms": 77.0,
+            "process_ms": 673.3762,
+            "peak_MiB": 67.73828125,
+            "commit_MiB": 57.9921875,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 55.0,
+            "process_ms": 647.7895,
+            "peak_MiB": 34.88671875,
+            "commit_MiB": 27.77734375
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 20.0,
+            "process_ms": 584.0805,
+            "peak_MiB": 36.5078125,
+            "commit_MiB": 29.57421875
+          },
+          "write": {
+            "digits": "130927562832",
+            "pi_ms": 24.0,
+            "compute_ms": 28.0,
+            "inside_wall_ms": 109.0,
+            "process_ms": 684.796,
+            "peak_MiB": 67.6640625,
+            "commit_MiB": 57.94921875,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 1000013
+          }
+        },
+        {
+          "trial": 4,
+          "write": {
+            "digits": "130927562832",
+            "pi_ms": 24.0,
+            "compute_ms": 28.0,
+            "inside_wall_ms": 118.0,
+            "process_ms": 698.9473,
+            "peak_MiB": 67.796875,
+            "commit_MiB": 58.59375,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 1000013
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 23.0,
+            "process_ms": 613.6548,
+            "peak_MiB": 35.40234375,
+            "commit_MiB": 28.2890625
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 12.0,
+            "process_ms": 580.682,
+            "peak_MiB": 36.51953125,
+            "commit_MiB": 29.5546875
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "pi_ms": 24.0,
+            "compute_ms": 27.0,
+            "inside_wall_ms": 76.0,
+            "process_ms": 645.4495,
+            "peak_MiB": 67.78515625,
+            "commit_MiB": 58.0078125,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "fused": {
+            "digits": "130927562832",
+            "compute_ms": 45.4994,
+            "process_ms": 82.0862,
+            "peak_MiB": 53.671875,
+            "commit_MiB": 2118.64453125
+          }
+        },
+        {
+          "trial": 5,
+          "fused": {
+            "digits": "130927562832",
+            "compute_ms": 48.001200000000004,
+            "process_ms": 88.2809,
+            "peak_MiB": 48.23046875,
+            "commit_MiB": 2111.671875
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "pi_ms": 24.0,
+            "compute_ms": 27.0,
+            "inside_wall_ms": 79.0,
+            "process_ms": 655.9198,
+            "peak_MiB": 67.78125,
+            "commit_MiB": 58.00390625,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 13.0,
+            "process_ms": 585.6011,
+            "peak_MiB": 35.41015625,
+            "commit_MiB": 28.29296875
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "befdddb2ca",
+            "compute_ms": 18.0,
+            "process_ms": 582.7322,
+            "peak_MiB": 35.484375,
+            "commit_MiB": 28.390625
+          },
+          "write": {
+            "digits": "130927562832",
+            "pi_ms": 25.0,
+            "compute_ms": 28.0,
+            "inside_wall_ms": 108.0,
+            "process_ms": 686.4577,
+            "peak_MiB": 67.68359375,
+            "commit_MiB": 58.00390625,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 1000013
+          }
+        }
+      ],
+      "prepared": [
+        {
+          "N": 1000000,
+          "digits": "130927562832",
+          "text": {
+            "compute_ms": 0.1455,
+            "process_ms": 30.9869,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.96875
+          },
+          "hot": {
+            "compute_ms": 1.9103,
+            "process_ms": 32.6961,
+            "peak_MiB": 6.5859375,
+            "commit_MiB": 2.20703125
+          }
+        },
+        {
+          "N": 670000,
+          "digits": "959461254950",
+          "hot": {
+            "compute_ms": 1.7155,
+            "process_ms": 31.6428,
+            "peak_MiB": 6.5078125,
+            "commit_MiB": 2.12109375
+          },
+          "text": {
+            "compute_ms": 0.3597,
+            "process_ms": 30.5729,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          }
+        },
+        {
+          "N": 800037,
+          "digits": "605812279660",
+          "text": {
+            "compute_ms": 0.3584,
+            "process_ms": 31.2919,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 1.9401,
+            "process_ms": 31.1911,
+            "peak_MiB": 6.5234375,
+            "commit_MiB": 2.1796875
+          }
+        },
+        {
+          "N": 930074,
+          "digits": "018343792808",
+          "hot": {
+            "compute_ms": 1.8879,
+            "process_ms": 33.7809,
+            "peak_MiB": 6.38671875,
+            "commit_MiB": 1.984375
+          },
+          "text": {
+            "compute_ms": 0.6769,
+            "process_ms": 33.2278,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 750111,
+          "digits": "956621953145",
+          "text": {
+            "compute_ms": 0.321,
+            "process_ms": 30.567,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 1.7419,
+            "process_ms": 31.649,
+            "peak_MiB": 6.546875,
+            "commit_MiB": 2.18359375
+          }
+        },
+        {
+          "N": 880148,
+          "digits": "648590916868",
+          "hot": {
+            "compute_ms": 1.7748,
+            "process_ms": 32.0691,
+            "peak_MiB": 6.3515625,
+            "commit_MiB": 1.9765625
+          },
+          "text": {
+            "compute_ms": 0.4142,
+            "process_ms": 32.7878,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 700185,
+          "digits": "323320090426",
+          "text": {
+            "compute_ms": 0.3463,
+            "process_ms": 30.3938,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98828125
+          },
+          "hot": {
+            "compute_ms": 1.8194,
+            "process_ms": 31.049,
+            "peak_MiB": 6.609375,
+            "commit_MiB": 2.234375
+          }
+        },
+        {
+          "N": 830222,
+          "digits": "072008841839",
+          "hot": {
+            "compute_ms": 1.8093,
+            "process_ms": 31.5339,
+            "peak_MiB": 6.359375,
+            "commit_MiB": 1.98828125
+          },
+          "text": {
+            "compute_ms": 0.4024,
+            "process_ms": 31.0147,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          }
+        },
+        {
+          "N": 960259,
+          "digits": "704393480054",
+          "text": {
+            "compute_ms": 0.2207,
+            "process_ms": 33.5442,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 1.8938,
+            "process_ms": 43.1803,
+            "peak_MiB": 6.76953125,
+            "commit_MiB": 2.390625
+          }
+        },
+        {
+          "N": 780296,
+          "digits": "961446403902",
+          "hot": {
+            "compute_ms": 1.9768,
+            "process_ms": 39.2489,
+            "peak_MiB": 6.421875,
+            "commit_MiB": 2.046875
+          },
+          "text": {
+            "compute_ms": 0.4524,
+            "process_ms": 35.9355,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 910333,
+          "digits": "294907246105",
+          "text": {
+            "compute_ms": 0.3749,
+            "process_ms": 34.5016,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.96875
+          },
+          "hot": {
+            "compute_ms": 1.942,
+            "process_ms": 32.0282,
+            "peak_MiB": 6.640625,
+            "commit_MiB": 2.25390625
+          }
+        },
+        {
+          "N": 730370,
+          "digits": "275789006884",
+          "hot": {
+            "compute_ms": 1.7525,
+            "process_ms": 31.642,
+            "peak_MiB": 6.53125,
+            "commit_MiB": 2.16015625
+          },
+          "text": {
+            "compute_ms": 0.4193,
+            "process_ms": 36.3526,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 860407,
+          "digits": "404159609558",
+          "text": {
+            "compute_ms": 0.4039,
+            "process_ms": 37.7314,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 1.8512,
+            "process_ms": 35.8713,
+            "peak_MiB": 6.5546875,
+            "commit_MiB": 2.1484375
+          }
+        },
+        {
+          "N": 680444,
+          "digits": "706824864146",
+          "hot": {
+            "compute_ms": 1.7349,
+            "process_ms": 32.1255,
+            "peak_MiB": 6.50390625,
+            "commit_MiB": 2.125
+          },
+          "text": {
+            "compute_ms": 0.3481,
+            "process_ms": 34.0103,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          }
+        },
+        {
+          "N": 810481,
+          "digits": "935768321975",
+          "text": {
+            "compute_ms": 0.4021,
+            "process_ms": 34.0314,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 2.1209,
+            "process_ms": 37.4106,
+            "peak_MiB": 6.484375,
+            "commit_MiB": 2.05859375
+          }
+        },
+        {
+          "N": 940518,
+          "digits": "883177146897",
+          "hot": {
+            "compute_ms": 1.8822,
+            "process_ms": 35.5328,
+            "peak_MiB": 6.5390625,
+            "commit_MiB": 2.13671875
+          },
+          "text": {
+            "compute_ms": 0.1549,
+            "process_ms": 34.9189,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 760555,
+          "digits": "675550338852",
+          "text": {
+            "compute_ms": 0.3211,
+            "process_ms": 33.4128,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 1.8153,
+            "process_ms": 33.1294,
+            "peak_MiB": 6.65625,
+            "commit_MiB": 2.296875
+          }
+        },
+        {
+          "N": 890592,
+          "digits": "728583402007",
+          "hot": {
+            "compute_ms": 1.6013,
+            "process_ms": 32.9295,
+            "peak_MiB": 6.42578125,
+            "commit_MiB": 2.05859375
+          },
+          "text": {
+            "compute_ms": 0.2689,
+            "process_ms": 33.1716,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          }
+        },
+        {
+          "N": 710629,
+          "digits": "071913988126",
+          "text": {
+            "compute_ms": 0.2883,
+            "process_ms": 30.8627,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 1.9262,
+            "process_ms": 31.907,
+            "peak_MiB": 6.4921875,
+            "commit_MiB": 2.09375
+          }
+        },
+        {
+          "N": 840666,
+          "digits": "464040239924",
+          "hot": {
+            "compute_ms": 1.9455,
+            "process_ms": 35.9603,
+            "peak_MiB": 6.453125,
+            "commit_MiB": 2.08203125
+          },
+          "text": {
+            "compute_ms": 0.3068,
+            "process_ms": 31.6598,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.97265625
+          }
+        },
+        {
+          "N": 970703,
+          "digits": "676475330103",
+          "text": {
+            "compute_ms": 0.1684,
+            "process_ms": 31.81,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 1.8787,
+            "process_ms": 33.1665,
+            "peak_MiB": 6.765625,
+            "commit_MiB": 2.390625
+          }
+        },
+        {
+          "N": 790740,
+          "digits": "637841381860",
+          "hot": {
+            "compute_ms": 1.8424,
+            "process_ms": 31.6523,
+            "peak_MiB": 6.58203125,
+            "commit_MiB": 2.19921875
+          },
+          "text": {
+            "compute_ms": 0.4034,
+            "process_ms": 30.9666,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 920777,
+          "digits": "570563411576",
+          "text": {
+            "compute_ms": 0.3631,
+            "process_ms": 31.1043,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 1.9252,
+            "process_ms": 35.9215,
+            "peak_MiB": 6.3671875,
+            "commit_MiB": 1.9765625
+          }
+        },
+        {
+          "N": 740814,
+          "digits": "336732020915",
+          "hot": {
+            "compute_ms": 1.8241,
+            "process_ms": 37.8655,
+            "peak_MiB": 6.55859375,
+            "commit_MiB": 2.17578125
+          },
+          "text": {
+            "compute_ms": 0.4068,
+            "process_ms": 31.3401,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 870851,
+          "digits": "208633855782",
+          "text": {
+            "compute_ms": 0.3103,
+            "process_ms": 30.1324,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 1.7032,
+            "process_ms": 31.6461,
+            "peak_MiB": 6.484375,
+            "commit_MiB": 2.1015625
+          }
+        },
+        {
+          "N": 690888,
+          "digits": "057282009457",
+          "hot": {
+            "compute_ms": 1.6595,
+            "process_ms": 31.8974,
+            "peak_MiB": 6.5078125,
+            "commit_MiB": 2.109375
+          },
+          "text": {
+            "compute_ms": 0.318,
+            "process_ms": 31.8296,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 820925,
+          "digits": "416122528772",
+          "text": {
+            "compute_ms": 0.2813,
+            "process_ms": 30.6187,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 2.0061,
+            "process_ms": 35.4633,
+            "peak_MiB": 6.6171875,
+            "commit_MiB": 2.23046875
+          }
+        },
+        {
+          "N": 950962,
+          "digits": "497446698060",
+          "hot": {
+            "compute_ms": 1.7467,
+            "process_ms": 36.3719,
+            "peak_MiB": 6.48828125,
+            "commit_MiB": 2.09765625
+          },
+          "text": {
+            "compute_ms": 0.1262,
+            "process_ms": 32.3586,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 770999,
+          "digits": "384013730036",
+          "text": {
+            "compute_ms": 0.3881,
+            "process_ms": 30.6376,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 1.8503,
+            "process_ms": 33.3287,
+            "peak_MiB": 6.51953125,
+            "commit_MiB": 2.12109375
+          }
+        },
+        {
+          "N": 901036,
+          "digits": "246396992453",
+          "hot": {
+            "compute_ms": 1.7263,
+            "process_ms": 31.42,
+            "peak_MiB": 6.3515625,
+            "commit_MiB": 1.96484375
+          },
+          "text": {
+            "compute_ms": 0.3518,
+            "process_ms": 30.2401,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 721073,
+          "digits": "300082989115",
+          "text": {
+            "compute_ms": 0.2989,
+            "process_ms": 33.1019,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 1.8623,
+            "process_ms": 30.8174,
+            "peak_MiB": 6.484375,
+            "commit_MiB": 2.08203125
+          }
+        },
+        {
+          "N": 851110,
+          "digits": "114878220482",
+          "hot": {
+            "compute_ms": 1.9102,
+            "process_ms": 31.444,
+            "peak_MiB": 6.62890625,
+            "commit_MiB": 2.24609375
+          },
+          "text": {
+            "compute_ms": 0.3228,
+            "process_ms": 29.8951,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          }
+        }
+      ],
+      "previous_setup_s": 1.5122488,
+      "previous_setup_peak_MiB": 14.56640625,
+      "residue_bytes": 1573184,
+      "text_bytes": 1000013,
+      "summary": {
+        "fused": {
+          "samples": 5,
+          "median_compute_ms": 48.529500000000006,
+          "median_process_ms": 93.035,
+          "median_peak_MiB": 49.96484375,
+          "median_commit_MiB": 2115.66796875,
+          "max_peak_MiB": 54.71484375
+        },
+        "decimal": {
+          "samples": 5,
+          "median_compute_ms": 27.0,
+          "median_process_ms": 673.3762,
+          "median_peak_MiB": 67.78125,
+          "median_commit_MiB": 57.9921875,
+          "median_inside_wall_ms": 79.0,
+          "max_peak_MiB": 67.7890625
+        },
+        "write": {
+          "samples": 5,
+          "median_compute_ms": 28.0,
+          "median_process_ms": 698.9473,
+          "median_peak_MiB": 67.69921875,
+          "median_commit_MiB": 57.97265625,
+          "median_inside_wall_ms": 113.0,
+          "max_peak_MiB": 67.82421875
+        },
+        "default_hex": {
+          "samples": 5,
+          "median_compute_ms": 55.0,
+          "median_process_ms": 647.7895,
+          "median_peak_MiB": 35.41015625,
+          "median_commit_MiB": 28.29296875,
+          "max_peak_MiB": 36.51953125
+        },
+        "bellard_hex": {
+          "samples": 5,
+          "median_compute_ms": 23.0,
+          "median_process_ms": 613.6548,
+          "median_peak_MiB": 35.484375,
+          "median_commit_MiB": 28.359375,
+          "max_peak_MiB": 36.5078125
+        },
+        "text": {
+          "samples": 32,
+          "median_compute_ms": 0.3472,
+          "median_process_ms": 31.7349,
+          "median_peak_MiB": 5.890625,
+          "median_commit_MiB": 0.9765625,
+          "max_peak_MiB": 5.890625
+        },
+        "hot": {
+          "samples": 32,
+          "median_compute_ms": 1.8507500000000001,
+          "median_process_ms": 32.4108,
+          "median_peak_MiB": 6.513671875,
+          "median_commit_MiB": 2.123046875,
+          "max_peak_MiB": 6.76953125
+        }
+      }
+    },
+    {
+      "N": 10000000,
+      "digits": "725915133612",
+      "hex_offset": 8304819,
+      "decimal_places": 10000011,
+      "trials": [
+        {
+          "trial": 1,
+          "fused": {
+            "digits": "725915133612",
+            "compute_ms": 585.0165000000001,
+            "process_ms": 636.5231,
+            "peak_MiB": 270.0625,
+            "commit_MiB": 2332.20703125
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "pi_ms": 541.0,
+            "compute_ms": 577.0,
+            "inside_wall_ms": 669.0,
+            "process_ms": 1398.6231,
+            "peak_MiB": 136.4296875,
+            "commit_MiB": 126.45703125,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 76.0,
+            "process_ms": 695.4066,
+            "peak_MiB": 34.92578125,
+            "commit_MiB": 28.078125
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 231.0,
+            "process_ms": 891.6256,
+            "peak_MiB": 35.78515625,
+            "commit_MiB": 28.7109375
+          },
+          "write": {
+            "digits": "725915133612",
+            "pi_ms": 373.0,
+            "compute_ms": 399.0,
+            "inside_wall_ms": 537.0,
+            "process_ms": 1253.7354,
+            "peak_MiB": 136.3984375,
+            "commit_MiB": 126.39453125,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 10000013
+          }
+        },
+        {
+          "trial": 2,
+          "write": {
+            "digits": "725915133612",
+            "pi_ms": 256.0,
+            "compute_ms": 280.0,
+            "inside_wall_ms": 403.0,
+            "process_ms": 1066.0449,
+            "peak_MiB": 136.3359375,
+            "commit_MiB": 126.34765625,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 10000013
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 132.0,
+            "process_ms": 784.2564,
+            "peak_MiB": 36.4921875,
+            "commit_MiB": 29.61328125
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 270.0,
+            "process_ms": 988.0656,
+            "peak_MiB": 36.33203125,
+            "commit_MiB": 29.55859375
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "pi_ms": 409.0,
+            "compute_ms": 449.0,
+            "inside_wall_ms": 549.0,
+            "process_ms": 1252.3208,
+            "peak_MiB": 136.32421875,
+            "commit_MiB": 126.3671875,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "fused": {
+            "digits": "725915133612",
+            "compute_ms": 753.0890999999999,
+            "process_ms": 829.8709,
+            "peak_MiB": 284.984375,
+            "commit_MiB": 2345.81640625
+          }
+        },
+        {
+          "trial": 3,
+          "fused": {
+            "digits": "725915133612",
+            "compute_ms": 705.2756,
+            "process_ms": 781.4257,
+            "peak_MiB": 283.625,
+            "commit_MiB": 2344.33984375
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "pi_ms": 257.0,
+            "compute_ms": 281.0,
+            "inside_wall_ms": 359.0,
+            "process_ms": 1065.2407,
+            "peak_MiB": 136.52734375,
+            "commit_MiB": 126.4296875,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 36.0,
+            "process_ms": 636.4443,
+            "peak_MiB": 34.9140625,
+            "commit_MiB": 28.12109375
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 108.0,
+            "process_ms": 698.5254,
+            "peak_MiB": 34.9765625,
+            "commit_MiB": 28.1015625
+          },
+          "write": {
+            "digits": "725915133612",
+            "pi_ms": 236.0,
+            "compute_ms": 256.0,
+            "inside_wall_ms": 362.0,
+            "process_ms": 966.4723,
+            "peak_MiB": 136.46484375,
+            "commit_MiB": 126.390625,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 10000013
+          }
+        },
+        {
+          "trial": 4,
+          "write": {
+            "digits": "725915133612",
+            "pi_ms": 242.0,
+            "compute_ms": 266.0,
+            "inside_wall_ms": 374.0,
+            "process_ms": 1017.5751,
+            "peak_MiB": 136.34375,
+            "commit_MiB": 126.40234375,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 10000013
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 204.0,
+            "process_ms": 798.8015,
+            "peak_MiB": 36.43359375,
+            "commit_MiB": 29.64453125
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 42.0,
+            "process_ms": 643.8286,
+            "peak_MiB": 36.34375,
+            "commit_MiB": 29.62890625
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "pi_ms": 303.0,
+            "compute_ms": 334.0,
+            "inside_wall_ms": 420.0,
+            "process_ms": 1046.9832,
+            "peak_MiB": 136.40234375,
+            "commit_MiB": 126.4453125,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "fused": {
+            "digits": "725915133612",
+            "compute_ms": 603.562,
+            "process_ms": 656.9426,
+            "peak_MiB": 285.5234375,
+            "commit_MiB": 2345.57421875
+          }
+        },
+        {
+          "trial": 5,
+          "fused": {
+            "digits": "725915133612",
+            "compute_ms": 570.774,
+            "process_ms": 625.7125,
+            "peak_MiB": 281.55859375,
+            "commit_MiB": 2344.8984375
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "pi_ms": 232.0,
+            "compute_ms": 252.0,
+            "inside_wall_ms": 318.0,
+            "process_ms": 943.034,
+            "peak_MiB": 136.39453125,
+            "commit_MiB": 126.43359375,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "default_hex": {
+            "formula": "Huvent's 8-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 23.0,
+            "process_ms": 640.1206,
+            "peak_MiB": 36.44921875,
+            "commit_MiB": 29.6171875
+          },
+          "bellard_hex": {
+            "formula": "Bellard's 7-term BBP",
+            "digits": "a5c870db62",
+            "compute_ms": 45.0,
+            "process_ms": 624.1606,
+            "peak_MiB": 35.76953125,
+            "commit_MiB": 28.7265625
+          },
+          "write": {
+            "digits": "725915133612",
+            "pi_ms": 291.0,
+            "compute_ms": 319.0,
+            "inside_wall_ms": 424.0,
+            "process_ms": 1019.6075,
+            "peak_MiB": 136.38671875,
+            "commit_MiB": 126.4765625,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "file_bytes": 10000013
+          }
+        }
+      ],
+      "prepared": [
+        {
+          "N": 10000000,
+          "digits": "725915133612",
+          "text": {
+            "compute_ms": 0.1412,
+            "process_ms": 31.4465,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 3.6162,
+            "process_ms": 34.1386,
+            "peak_MiB": 6.78125,
+            "commit_MiB": 2.4140625
+          }
+        },
+        {
+          "N": 6700000,
+          "digits": "002061207255",
+          "hot": {
+            "compute_ms": 3.4362,
+            "process_ms": 34.3928,
+            "peak_MiB": 6.7890625,
+            "commit_MiB": 2.4296875
+          },
+          "text": {
+            "compute_ms": 0.3364,
+            "process_ms": 31.5898,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.984375
+          }
+        },
+        {
+          "N": 8000037,
+          "digits": "199476119014",
+          "text": {
+            "compute_ms": 0.4054,
+            "process_ms": 30.7709,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 3.1692,
+            "process_ms": 34.01,
+            "peak_MiB": 6.80859375,
+            "commit_MiB": 2.44140625
+          }
+        },
+        {
+          "N": 9300074,
+          "digits": "881046564265",
+          "hot": {
+            "compute_ms": 3.5447,
+            "process_ms": 32.9013,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          },
+          "text": {
+            "compute_ms": 0.39,
+            "process_ms": 30.6304,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 7500111,
+          "digits": "024153041421",
+          "text": {
+            "compute_ms": 0.327,
+            "process_ms": 29.7229,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 3.3499,
+            "process_ms": 32.0406,
+            "peak_MiB": 6.7890625,
+            "commit_MiB": 2.421875
+          }
+        },
+        {
+          "N": 8800148,
+          "digits": "675044784358",
+          "hot": {
+            "compute_ms": 3.3469,
+            "process_ms": 32.9764,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          },
+          "text": {
+            "compute_ms": 0.3759,
+            "process_ms": 30.2259,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 7000185,
+          "digits": "388698818162",
+          "text": {
+            "compute_ms": 0.326,
+            "process_ms": 37.3013,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 3.3936,
+            "process_ms": 31.8645,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          }
+        },
+        {
+          "N": 8300222,
+          "digits": "477651500170",
+          "hot": {
+            "compute_ms": 4.0092,
+            "process_ms": 33.7329,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.42578125
+          },
+          "text": {
+            "compute_ms": 0.316,
+            "process_ms": 30.7082,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.96875
+          }
+        },
+        {
+          "N": 9600259,
+          "digits": "829274711408",
+          "text": {
+            "compute_ms": 0.3558,
+            "process_ms": 30.3559,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 4.0569,
+            "process_ms": 33.8181,
+            "peak_MiB": 6.7890625,
+            "commit_MiB": 2.41796875
+          }
+        },
+        {
+          "N": 7800296,
+          "digits": "946784000017",
+          "hot": {
+            "compute_ms": 3.5109,
+            "process_ms": 33.2635,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.41796875
+          },
+          "text": {
+            "compute_ms": 0.5927,
+            "process_ms": 31.816,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 9100333,
+          "digits": "867287033831",
+          "text": {
+            "compute_ms": 0.3264,
+            "process_ms": 30.6924,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 3.7934,
+            "process_ms": 37.3956,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          }
+        },
+        {
+          "N": 7300370,
+          "digits": "587823231712",
+          "hot": {
+            "compute_ms": 3.556,
+            "process_ms": 32.8349,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.41796875
+          },
+          "text": {
+            "compute_ms": 0.3283,
+            "process_ms": 30.9701,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 8600407,
+          "digits": "108362639209",
+          "text": {
+            "compute_ms": 0.3214,
+            "process_ms": 29.6225,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 3.5846,
+            "process_ms": 32.8909,
+            "peak_MiB": 6.7890625,
+            "commit_MiB": 2.421875
+          }
+        },
+        {
+          "N": 6800444,
+          "digits": "311015575726",
+          "hot": {
+            "compute_ms": 3.7189,
+            "process_ms": 32.4841,
+            "peak_MiB": 6.79296875,
+            "commit_MiB": 2.42578125
+          },
+          "text": {
+            "compute_ms": 0.7181,
+            "process_ms": 30.6505,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.96875
+          }
+        },
+        {
+          "N": 8100481,
+          "digits": "875703000397",
+          "text": {
+            "compute_ms": 0.3656,
+            "process_ms": 29.2189,
+            "peak_MiB": 5.88671875,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 3.1973,
+            "process_ms": 33.1122,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          }
+        },
+        {
+          "N": 9400518,
+          "digits": "488574176342",
+          "hot": {
+            "compute_ms": 3.5518,
+            "process_ms": 33.0707,
+            "peak_MiB": 6.81640625,
+            "commit_MiB": 2.453125
+          },
+          "text": {
+            "compute_ms": 0.4166,
+            "process_ms": 31.3763,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.984375
+          }
+        },
+        {
+          "N": 7600555,
+          "digits": "569861916000",
+          "text": {
+            "compute_ms": 0.3418,
+            "process_ms": 30.3077,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 3.2822,
+            "process_ms": 32.2982,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          }
+        },
+        {
+          "N": 8900592,
+          "digits": "892353525842",
+          "hot": {
+            "compute_ms": 3.2598,
+            "process_ms": 32.658,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          },
+          "text": {
+            "compute_ms": 0.3367,
+            "process_ms": 31.5331,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.984375
+          }
+        },
+        {
+          "N": 7100629,
+          "digits": "970353278263",
+          "text": {
+            "compute_ms": 0.2984,
+            "process_ms": 30.1553,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 3.2813,
+            "process_ms": 32.9365,
+            "peak_MiB": 6.7890625,
+            "commit_MiB": 2.42578125
+          }
+        },
+        {
+          "N": 8400666,
+          "digits": "548705584145",
+          "hot": {
+            "compute_ms": 3.6058,
+            "process_ms": 35.1161,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.41796875
+          },
+          "text": {
+            "compute_ms": 0.3214,
+            "process_ms": 32.4154,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.984375
+          }
+        },
+        {
+          "N": 9700703,
+          "digits": "351427654174",
+          "text": {
+            "compute_ms": 0.3192,
+            "process_ms": 31.8708,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.97265625
+          },
+          "hot": {
+            "compute_ms": 4.0632,
+            "process_ms": 35.1634,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          }
+        },
+        {
+          "N": 7900740,
+          "digits": "690628707821",
+          "hot": {
+            "compute_ms": 3.5291,
+            "process_ms": 34.3087,
+            "peak_MiB": 6.8125,
+            "commit_MiB": 2.4453125
+          },
+          "text": {
+            "compute_ms": 0.3794,
+            "process_ms": 33.2175,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          }
+        },
+        {
+          "N": 9200777,
+          "digits": "241855841465",
+          "text": {
+            "compute_ms": 1.206,
+            "process_ms": 33.5256,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 3.6299,
+            "process_ms": 33.7359,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.41796875
+          }
+        },
+        {
+          "N": 7400814,
+          "digits": "095744815412",
+          "hot": {
+            "compute_ms": 3.8202,
+            "process_ms": 33.8769,
+            "peak_MiB": 6.78125,
+            "commit_MiB": 2.41015625
+          },
+          "text": {
+            "compute_ms": 0.3594,
+            "process_ms": 32.1757,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.97265625
+          }
+        },
+        {
+          "N": 8700851,
+          "digits": "780480492050",
+          "text": {
+            "compute_ms": 0.3361,
+            "process_ms": 34.3269,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 4.0651,
+            "process_ms": 34.6928,
+            "peak_MiB": 6.8125,
+            "commit_MiB": 2.4453125
+          }
+        },
+        {
+          "N": 6900888,
+          "digits": "937732813477",
+          "hot": {
+            "compute_ms": 3.9733,
+            "process_ms": 33.8568,
+            "peak_MiB": 6.7890625,
+            "commit_MiB": 2.42578125
+          },
+          "text": {
+            "compute_ms": 0.3194,
+            "process_ms": 30.756,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          }
+        },
+        {
+          "N": 8200925,
+          "digits": "553053580961",
+          "text": {
+            "compute_ms": 0.3026,
+            "process_ms": 31.9934,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          },
+          "hot": {
+            "compute_ms": 3.7457,
+            "process_ms": 35.8329,
+            "peak_MiB": 6.79296875,
+            "commit_MiB": 2.42578125
+          }
+        },
+        {
+          "N": 9500962,
+          "digits": "436914716699",
+          "hot": {
+            "compute_ms": 3.6044,
+            "process_ms": 33.9317,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          },
+          "text": {
+            "compute_ms": 0.3085,
+            "process_ms": 32.073,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 7700999,
+          "digits": "203629047085",
+          "text": {
+            "compute_ms": 0.3026,
+            "process_ms": 31.9662,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 3.5992,
+            "process_ms": 33.7093,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.42578125
+          }
+        },
+        {
+          "N": 9001036,
+          "digits": "678995254877",
+          "hot": {
+            "compute_ms": 3.6932,
+            "process_ms": 33.8391,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.421875
+          },
+          "text": {
+            "compute_ms": 0.3906,
+            "process_ms": 30.7611,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        },
+        {
+          "N": 7201073,
+          "digits": "817911996410",
+          "text": {
+            "compute_ms": 0.3117,
+            "process_ms": 30.682,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.98046875
+          },
+          "hot": {
+            "compute_ms": 3.304,
+            "process_ms": 33.4146,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.4140625
+          }
+        },
+        {
+          "N": 8501110,
+          "digits": "261108047304",
+          "hot": {
+            "compute_ms": 3.4132,
+            "process_ms": 32.8188,
+            "peak_MiB": 6.78515625,
+            "commit_MiB": 2.42578125
+          },
+          "text": {
+            "compute_ms": 0.3672,
+            "process_ms": 30.0677,
+            "peak_MiB": 5.890625,
+            "commit_MiB": 0.9765625
+          }
+        }
+      ],
+      "previous_setup_s": 45.4607917,
+      "previous_setup_peak_MiB": 28.140625,
+      "residue_bytes": 13306276,
+      "text_bytes": 10000013,
+      "summary": {
+        "fused": {
+          "samples": 5,
+          "median_compute_ms": 603.562,
+          "median_process_ms": 656.9426,
+          "median_peak_MiB": 283.625,
+          "median_commit_MiB": 2344.8984375,
+          "max_peak_MiB": 285.5234375
+        },
+        "decimal": {
+          "samples": 5,
+          "median_compute_ms": 334.0,
+          "median_process_ms": 1065.2407,
+          "median_peak_MiB": 136.40234375,
+          "median_commit_MiB": 126.43359375,
+          "median_inside_wall_ms": 420.0,
+          "max_peak_MiB": 136.52734375
+        },
+        "write": {
+          "samples": 5,
+          "median_compute_ms": 280.0,
+          "median_process_ms": 1019.6075,
+          "median_peak_MiB": 136.38671875,
+          "median_commit_MiB": 126.39453125,
+          "median_inside_wall_ms": 403.0,
+          "max_peak_MiB": 136.46484375
+        },
+        "default_hex": {
+          "samples": 5,
+          "median_compute_ms": 42.0,
+          "median_process_ms": 643.8286,
+          "median_peak_MiB": 36.33203125,
+          "median_commit_MiB": 29.55859375,
+          "max_peak_MiB": 36.44921875
+        },
+        "bellard_hex": {
+          "samples": 5,
+          "median_compute_ms": 132.0,
+          "median_process_ms": 784.2564,
+          "median_peak_MiB": 35.78515625,
+          "median_commit_MiB": 28.7265625,
+          "max_peak_MiB": 36.4921875
+        },
+        "text": {
+          "samples": 32,
+          "median_compute_ms": 0.33625,
+          "median_process_ms": 30.8705,
+          "median_peak_MiB": 5.890625,
+          "median_commit_MiB": 0.9765625,
+          "max_peak_MiB": 5.890625
+        },
+        "hot": {
+          "samples": 32,
+          "median_compute_ms": 3.5703,
+          "median_process_ms": 33.7211,
+          "median_peak_MiB": 6.78515625,
+          "median_commit_MiB": 2.421875,
+          "max_peak_MiB": 6.81640625
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,768 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Denominator products and finite Landen transformations of the Chudnovsky series},
+ pdfauthor={Joseph Bab\v{c}anec},pdfsubject={Working draft on the arithmetic of the Chudnovsky series}}
+\urlstyle{same}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Th}{\vartheta}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\title{Denominator products and finite Landen\\
+transformations of the Chudnovsky series}
+\author{Joseph Bab\v{c}anec}
+\date{Working draft \enspace$\cdot$\enspace 16 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How much work can be saved by splitting a hypergeometric sum unevenly?
+We study the exact transfer denominators in the Chudnovsky series,
+allowing cancellation and arbitrary adjacent splits within a forest
+of short intervals. For operands of lengths \(s\le t\), every
+admissible family incurs a total charge of \(\Omega(K\log^3 K)\)
+for \(K\) terms when each product costs \(t\log(1+s)\), and
+\(\Omega(K\log^3 K/\log\log K)\) when it costs \(t+s\log(1+s)\).
+For each charge we construct an admissible family attaining that
+order. Large prime divisors survive local cancellation, and an
+entropy estimate accounts for unbalanced splits.
+
+We then transport the linear weight of the infinite series through
+finitely many Landen transformations. This yields a certified decimal
+window at position \(N\) in \(O(N\log^2 N)\) bit operations under
+quasilinear arithmetic, including retries. Its separation from the two
+charges concerns the specified denominator representation. The
+transformation has the classical arithmetic--geometric mean complexity.
+\end{abstract}
+
+\section{Two ways to evaluate a weighted series}
+
+Put \(A=13591409\), \(B=545140134\), \(J=53360^3\), \(C=72J=640320^3/24\),
+and write \(\Th=z\,d/dz\). With the rising factorial denoted by
+\((a)_k\), the Chudnovsky identity~\cite{chud,guillera} takes the form
+\begin{equation}\label{eq:original}
+ F(z)=\sum_{k\ge0}\frac{(1/6)_k(1/2)_k(5/6)_k}{(k!)^3}\,z^k,\qquad
+ S=(A+B\Th)F(-1/J),\qquad \pi=\frac{426880\sqrt{10005}}{S}.
+\end{equation}
+Here and below \(\Th\) acts before evaluation at the indicated
+argument. The ratio of the unweighted terms at indices \(k\) and
+\(k-1\) is
+\[
+ r_k=-\frac{(6k-5)(2k-1)(6k-1)}{C k^3}.
+\]
+An interval \(I=(l,h]\) transfers an incoming term to the next
+interval by multiplication by \(Z_I=\prod_{k=l+1}^h r_k\).
+For adjacent children \(I_1,I_2\) one has \(Z_I=Z_{I_1}Z_{I_2}\).
+For instance, the local sum
+\(H_I=\sum_{k=l+1}^h(A+Bk)Z_{(l,k]}\) then satisfies
+\(H_I=H_{I_1}+Z_{I_1}H_{I_2}\).
+
+Factor removal in this recursion has a substantial literature
+\cite{xue,cheng,bellard}. The denominator of \(Z_I\) and the
+denominator of \(H_I\) can behave differently. We charge only the
+former. Thus no estimate for cancellation in an addition is required,
+and all weighted sums may be approximate. We ask what the
+denominator products alone cost when the split positions are free.
+Section~\ref{sec:forest} gives matching lower and upper bounds for
+two explicit functions of the operand lengths.
+
+There is another choice before any split is made. One can change
+the argument of \(F\) and transport the functional \(A+B\Th\) with it.
+Section~\ref{sec:transport} gives a finite transformation, retaining
+the derivative at the new argument. Section~\ref{sec:cost} bounds
+the arithmetic for evaluating the transformed expression, and
+Section~\ref{sec:window} applies it to a fixed-width decimal window.
+This comparison concerns the evaluation of the infinite sum to
+prescribed accuracy. The transformed series need not reproduce an
+exact finite truncation of \eqref{eq:original}.
+
+All logarithms are to base two. For an integer \(x>0\) let
+\(\bits(x)=1+\floor{\log x}\), with \(\bits(0)=0\).
+Orders of growth refer to a fixed choice of the exponents below.
+
+\section{The cost of dense denominator products}\label{sec:forest}
+
+\begin{definition}\label{def:forest}
+Fix \(0\le\beta<\alpha\le\gamma<1\). An admissible forest for
+\(1,\ldots,K\) has disjoint interval roots covering all but \(o(K)\)
+indices. There are \(O(K^{1-\alpha})\) roots, each of width at most
+\(K^\gamma\). Each internal node joins two adjacent nonempty
+intervals. Each leaf has width at most \(K^\beta\).
+
+At a merge, form the denominator of the transfer by multiplying
+two positive integers, one from each child. Factors may be cancelled
+against transfer numerators within the root, including across
+siblings. Powers of a fixed finite set of primes may be implicit.
+Every uncancelled denominator factor outside this set remains in the
+operand of its child, with multiplicity. A merge requiring no
+nontrivial factors on one side may be omitted.
+\end{definition}
+
+For input bit lengths \(s\le t\) define two charges
+\begin{equation}\label{eq:charges}
+  c_1(s,t)=t\log(1+s),\qquad
+  c_2(s,t)=t+s\log(1+s).
+\end{equation}
+Let \(W_i\) be the sum of \(c_i\) over the products in the forest.
+In \(c_1\) the longer input can be regarded as a sequence of
+\(s\)-bit blocks, each charged at the cost of a balanced product.
+In \(c_2\) the longer input contributes only its length in addition
+to one balanced charge. We study the resulting sums as functions
+of integer lengths. Interpreting either as a lower bound on running
+time requires that the implementation incur at least a fixed multiple
+of that charge, additively over the products.
+
+\begin{theorem}\label{thm:forest}
+Put \(L=\log K\). Every admissible forest satisfies
+\[
+ W_1=\Omega(KL^3),\qquad
+ W_2=\Omega(KL^3/\log L).
+\]
+For each charge there exist admissible forests attaining its order,
+even with singleton leaves and no cancellation.
+\end{theorem}
+
+\subsection{Prime factors that cannot disappear}
+
+\begin{lemma}\label{lem:primes}
+Fix \(\gamma<\lambda<1\). One can mark \(M=\Omega(K)\) indices in
+the forest so that a child containing \(a\) marks contributes an
+operand of at least \(3\lambda La\) bits whenever both children
+contain marks.
+\end{lemma}
+
+\begin{proof}
+Consider primes \(K^\lambda<p\le K\). For sufficiently large \(K\)
+these avoid the implicit primes and the divisors of \(C\).
+The estimates
+\(\sum_{p\le x}\log p=O(x)\) and
+\(\sum_{p\le x}(\log p)/p=\log x+O(1)\)
+give
+\begin{equation}\label{eq:mass}
+ \sum_{K^\lambda<p\le K}\floor{K/p}\log p
+   =(1-\lambda)KL+O(K).
+\end{equation}
+For completeness, the first estimate follows by bounding the
+product of primes in \((m,2m]\) by \(\binom{2m}{m}\le4^m\) and
+summing over dyadic intervals. In the prime factorization of
+\(\floor{x}!\), replacing \(\floor{x/p}\) by \(x/p\) costs \(O(x)\)
+in logarithmic weight. All higher powers contribute at most
+\(x\sum_p(\log p)/(p(p-1))=O(x)\). The second estimate follows
+from \(\log(\floor{x}!)=x\log x+O(x)\).
+
+Each index \(k\) contributes at most \(\log k\le L\) to
+\eqref{eq:mass}. The indices missed by the roots contribute
+\(o(KL)\). Mark every covered index with at least one such prime
+divisor and select one witness \(p\mid k\). This gives \(\Omega(K)\)
+marks. No two indices in a root can have the same witness, since
+their distance is less than \(p\).
+
+For every index \(i\) in the root of \(k\), the three numerator factors
+reduce modulo \(p\) to
+\[
+ 6(i-k)-5,\qquad 2(i-k)-1,\qquad 6(i-k)-1 .
+\]
+These are nonzero integers of absolute value at most
+\(6K^\gamma+5<p\) for large \(K\). Hence no available numerator
+in the root cancels any part of \(p^3\) in \(Ck^3\).
+The product of the distinct witness cubes for a child with \(a\)
+marks has logarithm at least \(3\lambda La\). Reuse of a prime in
+different roots does not affect the argument.
+\end{proof}
+
+\subsection{Paying for the splits}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:forest}]
+Choose \(\beta<\delta<\alpha\). Descend from each root, stopping on
+the first nodes whose mark count \(m\) is at most \(K^\delta\).
+Every leaf meets this stopping condition. At an expanded node let
+\(a\ge b\) be its child counts, \(m=a+b\). For \(f(m)=m\log m\)
+and \(f(0)=0\), set
+\[
+ E=f(m)-f(a)-f(b)=mH_2(b/m),
+\]
+where \(H_2(x)=-x\log x-(1-x)\log(1-x)\) with the continuous
+endpoint convention. If there are \(R\) roots, convexity and
+telescoping give
+\begin{equation}\label{eq:telescoping}
+ \sum E\ge M\log(M/R)-M\delta L
+       \ge M\big((\alpha-\delta)L-O(1)\big)=\Omega(KL).
+\end{equation}
+Nodes with \(b=0\) have \(E=0\). For \(b>0\), Lemma~\ref{lem:primes}
+gives \(t=\Omega(mL)\) and \(s=\Omega(bL)\), irrespective of
+which input is longer. We use
+\begin{equation}\label{eq:entropy}
+ b\log(m/b)\le E\le \min\{m,b\log(e m/b)\}.
+\end{equation}
+The last bound follows from
+\(-(1-x)\log(1-x)\le x\log e\).
+
+If \(b<m/L\), monotonicity of \(b\log(e m/b)\) gives
+\(E\le m\log(eL)/L\). Since \(s=\Omega(L)\), the first charge is
+\(\Omega(mL\log L)=\Omega(EL^2)\), and the second is
+\(\Omega(mL)=\Omega(EL^2/\log L)\).
+
+If \(b\ge m/L\), then \(b>K^\delta/L\), so
+\(\log(1+s)=\Omega(L)\). The first charge is
+\(\Omega(mL^2)\), sufficient because \(E\le m\). The second is
+\(\Omega(bL^2)\), sufficient because \(E\le b\log(eL)\).
+Summing over the expanded nodes in \eqref{eq:telescoping}
+proves both lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of sharpness]
+Partition the indices into roots of width \(\floor{K^\alpha}\)
+and a possible shorter final interval. Form all denominators
+without cancellation. A node of \(m\) indices has at most
+\(O(mL)\) denominator bits, since \(Ck^3\le CK^3\).
+Here \(m\) counts all indices, independently of marks.
+Halving with rounding gives \(O(L)\) levels. At each level the
+widths sum to at most \(K\), and \(c_1=O(mL^2)\) per node.
+This proves \(W_1=O(KL^3)\).
+
+For \(c_2\), whenever \(m\ge2L\), split off \(b=\floor{m/L}\)
+indices and recurse on both children. Now \(t=O(mL)\) and
+\(s=O(bL)=O(m)\), so \(c_2=O(mL)\). At the same time
+\[
+ E\ge b\log(m/b)\ge \frac{m\log L}{2L}.
+\]
+Thus \(c_2=O(EL^2/\log L)\). The drop telescopes to at most
+\(K L\) over all these splits. Complete the subtrees of width
+less than \(2L\) by halving with rounding. Each of their
+\(O(\log L)\) levels costs \(O(KL\log L)\) in total, which adds
+\(O(KL(\log L)^2)=o(KL^3/\log L)\).
+\end{proof}
+
+For instance, cutting a tree that halves down to fixed-width leaves
+at maximal nodes of width at most \(K^{1/3}\) gives an admissible
+forest provided the cancellation and charging rules hold within each
+cut root. The work above this cut can be discarded in the
+lower bound. A representation keeping the witness primes factored,
+sharing products between roots, or replacing exact transfer denominators
+by approximations need not satisfy Definition~\ref{def:forest}.
+
+\section{Finite transport of the Chudnovsky weight}\label{sec:transport}
+
+We return to the infinite series. The transformations below are
+classical hypergeometric and arithmetic--geometric mean identities
+\cite{borwein}. We give the substitutions explicitly to fix both the
+branches and the derivative term. Set \(\Lambda=27J\), and take the
+unique solution of
+\[
+ \Lambda y=(1-4y)^3,\qquad 0<y<1/\Lambda.
+\]
+Existence and uniqueness follow by monotonicity. Put
+\[
+ W=1-4y,\quad R=\sqrt{1-y},\quad t=(1-R)/2,\qquad
+ V=A-\frac{2By}{1+8y},\qquad C_*=\frac{BW}{R(1+8y)} .
+\]
+All square roots are positive. Define
+\[
+ G(a)={}_2F_1(1/2,1/2;1;a),\qquad
+ D(a)=2a(1-a)\frac{G'(a)}{G(a)} .
+\]
+
+\begin{lemma}\label{lem:pull}
+For \(0\le a\le t\) write \(x=4a(1-a)\), \(r=1-2a\), \(w=1-4x\),
+and \(z=-27x/w^3\). Then
+\begin{equation}\label{eq:pull}
+ F(z)=\sqrt w\,G(a)^2,\qquad
+ \frac{\Th F(z)}{F(z)}=\frac{-2x+wD(a)/r}{1+8x}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function \(f={}_2F_1(1/12,5/12;1;z)\) satisfies
+\(f''+p f'+qf=0\) with
+\[
+ p=\frac{1-3z/2}{z(1-z)},\qquad q=-\frac{5}{144z(1-z)} .
+\]
+Differentiation shows that \(Y=f^2\) solves
+\[
+ Y'''+3pY''+(p'+2p^2+4q)Y'+(2q'+4pq)Y=0.
+\]
+Substitution gives the operator
+\(\Th^3-z(\Th+1/6)(\Th+1/2)(\Th+5/6)\) after multiplying
+by \(z^3(1-z)\). The coefficient recurrence and \(Y(0)=1\)
+prove \(Y=F\), the needed case of Clausen's identity.
+
+For the change to \(x\), use
+\[
+ z'=-27(1+8x)/w^4,\qquad 1-z=(1-x)(1+8x)^2/w^3 .
+\]
+The equation for \(f(z(x))\) has coefficients
+\(P=p(z)z'-z''/z'\) and \(Q=q(z)(z')^2\).
+Writing \(f(z(x))=w^{1/4}h(x)\) replaces them by
+\[
+ P-2/w=\frac{1-3x/2}{x(1-x)},\qquad
+ Q-P/w-3/w^2=-\frac{1}{16x(1-x)} .
+\]
+Now \(g(a)=h(4a(1-a))\) satisfies
+\begin{equation}\label{eq:G}
+ a(1-a)g''+(1-2a)g'-g/4=0.
+\end{equation}
+The analytic solution with constant term \(1\) is \(G\).
+The nonsingular interior of the specified segment allows continuation
+from zero. Squaring and taking a logarithmic derivative proves
+\eqref{eq:pull}, using \(d\log|z|/d\log x=(1+8x)/w\) and
+\(x\,d\log(G(a)^2)/dx=D(a)/r\). At zero the identities follow
+by continuity.
+\end{proof}
+
+In particular \(z(t)=-1/J\) and
+\begin{equation}\label{eq:sumG}
+ S=\sqrt W\,G(t)^2\{V+C_*D(t)\}.
+\end{equation}
+To transport both quantities in \eqref{eq:sumG}, start at
+\(u_0=1\), \(v_0=1-t\), \(D_0=t/2\). Define
+\begin{equation}\label{eq:means}
+\begin{aligned}
+ d_j&=u_j-v_j,& t_j&=d_j/u_j,& T_j&=D_j-2^{j-1}d_j,\\
+ v_{j+1}&=\sqrt{u_jv_j},&
+ u_{j+1}&=(u_j+v_j+2v_{j+1})/4,&
+ D_{j+1}&=D_j-2^j d_{j+1}.
+\end{aligned}
+\end{equation}
+The scalar \(D_j\) is an accumulator, distinct from \(D(t_j)\).
+Set
+\begin{equation}\label{eq:parameters}
+\begin{aligned}
+ y_j&=4t_j(1-t_j),& R_j&=1-2t_j,& W_j&=1-4y_j,\\
+ z_j&=-27y_j/W_j^3,& p_j&=\sqrt{W/W_j}/u_j,&
+ c_j&=2^j u_jR_j/W_j .
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:transport}
+For every \(j\ge0\) one has \(S=(A_j+B_j\Th)F(z_j)\), where
+\begin{equation}\label{eq:weights}
+ A_j=p_j\{V+C_*(T_j+2y_jc_j)\},\qquad
+ B_j=p_j C_*c_j(1+8y_j).
+\end{equation}
+In particular \(A_0=A\) and \(B_0=B\). The derivative acts on
+\(F\) alone.
+\end{theorem}
+
+\begin{proof}
+For \(b=\sqrt{1-a}\), \(h=(1+b)/2\) and \(a'=((1-b)/(1+b))^2\),
+the Landen identity is \(G(a)=G(a')/h\). To verify it, put
+\(\rho=(1-b)/(1+b)\). Equation~\eqref{eq:G} shows that both
+\(G(4\rho/(1+\rho)^2)\) and \((1+\rho)G(\rho^2)\) solve
+\[
+ \rho(1-\rho)(1+\rho)^2 g''
+ +(1-2\rho-\rho^2)(1+\rho)g'-(1-\rho)g=0.
+\]
+Both are analytic with value \(1\) at zero, which determines all
+coefficients recursively. For \(a=t_j\) we have
+\(u_{j+1}=u_j h^2\), \(t_{j+1}=a'\), and hence
+\(G(t)^2=G(t_j)^2/u_j\).
+
+Logarithmic differentiation gives
+\(D(a)=b(1-b)+2h^2D(a')\). Writing \(E(a)=a/2-D(a)\) yields
+\[
+ E(a)=(1-b)^2/4+2h^2E(a').
+\]
+Since \(u_j(1-b)^2/4=d_{j+1}\), iteration gives
+\[
+ D(t)=D_j-2^j u_j E(t_j)=T_j+2^j u_jD(t_j).
+\]
+The last term retains the derivative at the finite stopping point.
+Solving \eqref{eq:pull} for \(D(t_j)\), inserting it in
+\eqref{eq:sumG} and collecting terms gives \eqref{eq:weights}.
+At \(j=0\), \(T_0=0\), \(p_0=1\), \(c_0=R/W\), proving the
+initial values.
+\end{proof}
+
+One check on the derivative coefficient follows from the factorization
+of \(1-z\) in Lemma~\ref{lem:pull}. It gives
+\(B_j=2^j B\sqrt{(1-z_j)/(1-z_0)}\).
+
+\section{A precision bound for the transformed series}\label{sec:cost}
+
+Given a target of \(P\ge1\) bits, let \(\ell=\bits(P+128)\).
+For \(1\le j\le\ell\) set
+\begin{equation}\label{eq:terms}
+ h_j=57\cdot2^j-11,\qquad
+ K_j=\ceil{\frac{P+128+2\ell}{h_j}}.
+\end{equation}
+The count \(K_j\) includes index zero. Write
+\(F(z)=\sum_{k\ge0}a_k z^k\).
+
+\begin{lemma}\label{lem:tail}
+One has \(|z_j|<2^{-h_j}\) and
+\[
+ \left|S-\sum_{k=0}^{K_j-1}(A_j+B_j k)a_k z_j^k\right|
+ <2^{-P-93}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since \(R>3/4\), we have
+\(t=y/(2(1+R))<2/(7\Lambda)<2^{-53}\) and
+\(t/15<2^{-57}\). The recurrence
+\[
+ t_{j+1}=\frac{t_j^2}{(1+\sqrt{1-t_j})^4}<\frac{t_j^2}{15}
+\]
+implies \(t_j<15\cdot2^{-57\cdot2^j}\).
+The variables \(u_j,v_j\) stay between \(1-t\) and \(1\), while
+\(R_j,W_j>0.99\). Hence \(|z_j|<128t_j<2^{-h_j}\).
+Also \(2^jt_j\le t\), and
+\(\sum_{i\ge1}2^{i-1}d_i<t\), since \(d_i\le t_i<t_{i-1}/4\).
+Thus \(|T_j|<1\), \(p_j<2\), \(0<C_*<2B\), \(0<V<A\),
+\(c_j<2^{j+1}\) and \(2y_j c_j<1\).
+From \eqref{eq:weights} both weights have modulus below \(2^{34+j}\).
+
+The coefficients decrease from \(a_0=1\), with ratio
+\begin{equation}\label{eq:rho}
+ \rho_k=\frac{a_{k+1}}{a_k}
+ =\frac{(6k+1)(2k+1)(6k+5)}{72(k+1)^3}<1.
+\end{equation}
+For \(K=K_j\), summing a geometric series and its derivative at
+\(|z_j|<1/2\) bounds the tail by
+\[
+ 2\big(|A_j|+|B_j|(K+1)\big)|z_j|^K
+ <2^{35+j+\ell-h_j K}\le 2^{-P-93},
+\]
+where \(K+2\le P+128<2^\ell\) by \eqref{eq:terms}.
+\end{proof}
+
+For the arithmetic upper bounds we allow \(O(p\log(2+p))\) bit
+operations for multiplying \(p\)-bit integers, as in~\cite{harvey}.
+Division and square root to \(p\) bits are assumed to cost the
+same order, using precision doubling~\cite{brentzimmermann}. Write
+\(\M(p)=p\log(2+p)\) for this budget. Space estimates count live
+operands at fixed parallelism, with the arithmetic workspace additional.
+
+\begin{proposition}\label{prop:eval}
+For \(1\le j\le\ell\), an integer \(X\) satisfying
+\[
+ \left|X-2^P\,426880/S\right|\le1
+\]
+can be computed in \(O((1+j+K_j)\M(P))\) bit operations with
+\(O(P)\) live operand bits. In particular, \(j=\ell\) gives
+\(O(P\log^2 P)\) bit operations.
+\end{proposition}
+
+\begin{proof}
+Start with the root \(W\) of \(q(w)=4w^3+\Lambda(w-1)\).
+The derivative is at least \(\Lambda\) on the real line. Thus any
+approximation \(\widehat w\) is certified by the radius
+\(|q(\widehat w)|/\Lambda\). Newton iteration from \(1\) converges
+quadratically, since \(1-W<4/\Lambda\) and the quadratic error
+coefficient on \([0,2]\) is bounded by \(24/\Lambda\).
+Rounding each new iterate to a grid of twice the previous precision
+with a fixed number of extra bits preserves doubling. Indeed an
+input error \(2^{-b}\) contributes at most
+\((24/\Lambda)2^{-2b}\), leaving room for an arithmetic error
+of \(2^{-2b-1}\). A fixed number of operations on bounded arguments
+with denominators separated from zero suffices per step. Geometric
+summation gives \(O(\M(p))\) work for \(p\) bits.
+
+Use \eqref{eq:means}--\eqref{eq:weights}, then evaluate the finite
+sum by the reverse recurrence
+\[
+ H_{K_j}=0,\qquad H_k=A_j+B_j k+z_j\rho_k H_{k+1}
+ \quad (K_j-1\ge k\ge0).
+\]
+Only a constant number of arithmetic registers is needed.
+We justify working with \(p=P+O(\log(P+2))\) fractional bits.
+Use outward-rounded intervals with grid spacing \(2^{-p}\) and
+\(O(\log(P+2))\) integer bits. On a fixed neighborhood of
+\([0.99,1]^2\) the two mean updates have bounded first derivatives
+and all radicands are separated from zero. Thus their errors after
+\(j\) steps are bounded by \(C_1^{j+1}2^{-p}\) for a fixed
+\(C_1>1\), by the interval operations in \eqref{eq:means}.
+The accumulator sums these errors with weights at most \(2^j\).
+Since \(2^\ell=O(P+1)\), both bounds are polynomial in \(P+2\)
+times \(2^{-p}\). The finitely many operations for the transported
+parameters preserve a bound of this form. In particular the
+subtraction \(u_j-v_j\) needs only an absolute error bound.
+
+By \eqref{eq:rho}, for sufficient precision the interval multiplier
+of \(H_{k+1}\) has modulus below \(1/2\). The exact \(H_k\) are
+polynomially bounded by geometric summation. Each new rounding or
+coefficient error therefore contributes at most
+\(C_2(P+2)^d2^{-p}\) to one step, for fixed \(C_2,d\).
+The propagated errors sum geometrically. Taking the constant in
+the extra precision large enough keeps all intervals in the
+neighborhoods just used, and makes the rounding error below
+\(2^{-P-10}\). Lemma~\ref{lem:tail} bounds the additional analytic
+error. As \(S>10^7\) from the first two alternating terms, division
+and scaling enclose \(2^P\,426880/S\) within radius \(1/2\).
+Rounding the midpoint to a nearest integer gives the claim.
+
+Each update or Horner step takes \(O(\M(P))\) work. Finally
+\(2^\ell>P+128\) gives \(K_\ell=1\).
+\end{proof}
+
+\subsection{Selecting a depth}
+
+The choice \(j=\ell\) proves the bound directly. To allow the original
+rational series at small precisions, consider the following alternative
+rule. Let \(K_0=\Theta(P)\) be a sufficiently large rounded number of
+\emph{nonconstant} terms for the original sum. For example, fix
+\begin{equation}\label{eq:tile}
+ K_0=1024\ceil{\frac{100(P+256+2\ell)}{4711\cdot1024}} .
+\end{equation}
+Since \(J^{100}>2^{4711}\), the first omitted term at \(K_0+1\)
+has modulus at most
+\((A+B(K_0+1))2^{-47.11(K_0+1)}<2^{-P-93}\).
+The terms decrease in modulus since \((1+B/A)/J<1\).
+The alternating tail is therefore small enough for the same
+factor accuracy. Exact binary splitting and one rounded division
+suffice at this depth.
+
+With \(D_*=\max(1,\bits(K_0-1))\), minimize the nonnegative
+integer scores
+\begin{equation}\label{eq:selector}
+\begin{aligned}
+ \mathcal C_0&=\sum_{i=1}^{D_*}(58+3i)(D_*+6-i),\\
+ \mathcal C_j&=47(D_*+6)(6j+K_j),\qquad 1\le j\le\ell,
+\end{aligned}
+\end{equation}
+breaking ties in favor of the smaller depth. The constants represent
+a work estimate. The scale \(58\) approximates \(\log(640320^3)\),
+\(47\) approximates \(\log J\), and a mean update is assigned six
+product equivalents. The linear dependence on \(i\) allows for larger
+unmatched factors at smaller widths. These choices are independent
+of any stored digits or timing samples.
+
+\begin{corollary}\label{cor:selector}
+The selected evaluation costs \(O(P\log^2 P)\) bit operations and
+has \(O(P)\) live operand bits in addition to arithmetic workspace.
+\end{corollary}
+
+\begin{proof}
+On a balanced depth-zero split, each interval of width \(m\) has
+unreduced entries of \(O(m\log(P+2))\) bits, by clearing the
+denominators of \eqref{eq:original}. The intervals on a level
+have total width at most \(K_0\). Thus the upper bound over
+\(O(\log P)\) levels is \(O(P\log^3 P)=O(P\mathcal C_0)\).
+For \(j>0\), Proposition~\ref{prop:eval} gives \(O(P\mathcal C_j)\).
+Selection takes only polynomial time in \(\log(P+2)\), and
+\(\mathcal C_\ell=O(\log^2 P)\). Since
+\(\mathcal C_0=\Theta(\log^3 P)\), all sufficiently large
+precisions use a positive depth, so the space assertion follows
+from the same proposition.
+\end{proof}
+
+The scores have a very late transition. For example, at
+\(P=332\,193\,056\), formula~\eqref{eq:tile} gives
+\(K_0=7\,052\,288\). The scores are \(33\,718\) at depth zero
+and \(171\,738\) for the best positive depth, \(j=19\).
+At \(P=2^{496}\), the scores are \(68\,507\,266\) and
+\(68\,465\,229\), respectively, with \(j=487\).
+These are exact integer comparisons of the proxy. They cannot
+locate a running-time crossover. A fixed positive depth, forced
+independently of \(P\), would still require \(\Theta(P)\) Horner steps.
+
+\section{A decimal window and the scope of the comparison}\label{sec:window}
+
+For \(N\ge1\) and a fixed width \(w\ge1\), put \(n=N-1\). The
+requested integer is
+\[
+ \mathcal W(N,w)=\floor{10^w\{10^n\pi\}},
+\]
+printed in \(w\) places, where \(\{\cdot\}\) denotes fractional part.
+The procedure below forms neither the prefix integer
+\(\floor{10^n\pi}\) nor its decimal string. It does form
+position-sized auxiliary approximations, including one to
+\(\pi/\sqrt{10005}\). The polylogarithmic space objective of
+Bailey, Borwein and Plouffe~\cite{bbp} is a stronger requirement.
+
+\begin{theorem}\label{thm:window}
+Under the arithmetic assumptions of Section~\ref{sec:cost},
+the decimal window can be certified in \(O(N\log^2 N)\) bit
+operations with \(O(N)\) live operand bits plus workspace.
+This includes the cost of resolving an ambiguous first pass.
+\end{theorem}
+
+\begin{proof}
+The quotient followed by a radical multiplication occurs in
+Xue's Chudnovsky implementation~\cite{xue}. Scaling the radical
+by a decimal power occurs in Craig-Wood's fixed-point
+implementation~\cite{craigwood}. Here we combine these choices
+and retain only a residue of the product.
+
+Use an integer guard \(g\), initially
+\(4w+32+\bits(n+1)\). Choose \(P=4n+g+16\), so \(P+g\)
+is even and \(P\ge n\log 10+g+16\).
+Set \(U=426880/S\), \(V_*=\sqrt{10005}\), and compute
+\[
+ |X-2^P U|\le1,\qquad
+ Y=\floor{\sqrt{10005\cdot 2^{2g}10^{2n}}}.
+\]
+The first step uses Proposition~\ref{prop:eval} or
+Corollary~\ref{cor:selector}. The shifted radical costs
+\(O(\M(P))\), since forming the power by successive squaring
+from the leading exponent bits has geometrically increasing lengths.
+As \(U<0.043\), \(V_*<101\) and \(UV_*=\pi\),
+\[
+ |XY/2^P-2^g10^n\pi|
+ \le |U|+2^{-16}|V_*|+2^{-P}<1 .
+\]
+Compute only \(XY\bmod 2^{P+g}\). For
+\(b=2^{(P+g)/2}\), write \(X=X_0+bX_1\), \(Y=Y_0+bY_1\)
+with \(0\le X_0,Y_0<b\). The required residue equals
+\[
+ \big(X_0Y_0+b((X_0Y_1+X_1Y_0)\bmod b)\big)\bmod b^2 .
+\]
+This costs \(O(\M(P))\), omitting \(X_1Y_1\).
+Shifting the residue right by \(P\) bits gives an integer \(f\)
+at circular distance less than two units from \(2^g10^n\pi\)
+modulo \(2^g\).
+
+Accept \(\floor{10^w f/2^g}\) if the residue \(10^w f\bmod 2^g\)
+is farther than \(4\cdot10^w\) from both endpoints \(0,2^g\).
+The error interval then lies in a unique decimal cell. Otherwise
+repeat with \(g=32(n+w+2)\), doubling thereafter if necessary.
+The irrationality measure bound \(\mu(\pi)<8\)~\cite{zz} gives,
+for all sufficiently large \(n\) and all integers \(k\),
+\[
+ |10^n\pi-k/10^w|>10^{-7n-8w}.
+\]
+Indeed reduce \(k/10^{n+w}\) to denominator \(q\le10^{n+w}\)
+and apply \(|\pi-p/q|>q^{-8}\) for sufficiently large \(q\).
+The remaining bounded denominators stay a positive distance from
+\(\pi\). The second guard makes \(6\cdot2^{-g}\) smaller than
+the displayed distance, so that pass must accept for large \(n\).
+For each remaining position irrationality gives eventual acceptance.
+Thus \(P=O(N)\) and the total cost has the asserted order.
+\end{proof}
+
+\begin{corollary}\label{cor:comparison}
+Consider an ordinary consecutive truncation of \eqref{eq:original}
+to \(N\) decimal places in absolute error. Suppose its transfer
+denominators contain an admissible forest and its additive bit cost
+dominates a fixed positive multiple of \(W_i\). The ratio of the cost
+in Theorem~\ref{thm:window} to that cost is \(O(1/\log N)\) for
+\(i=1\) and \(O(\log\log N/\log N)\) for \(i=2\).
+\end{corollary}
+
+\begin{proof}
+The ratio of successive absolute weighted terms tends to \(1/J\)
+by \eqref{eq:rho}. Eventually it lies between two positive constants
+strictly less than one. The alternating tail is between the first
+omitted magnitude and that magnitude minus the next one. Hence its
+negative logarithm is \(\Theta(K)\) after \(K\) nonconstant terms.
+Taking the reciprocal and multiplying by a fixed constant preserves
+this error order because \(S\ne0\). The least sufficient \(K\)
+is therefore \(\Theta(N)\). Apply Theorems~\ref{thm:forest}
+and~\ref{thm:window}.
+\end{proof}
+
+The charged work already occurs before the final division or any
+radix conversion. The separation comes from changing the analytic
+argument. The same asymptotic upper bound for high-precision
+\(\pi\) is classical for the arithmetic--geometric mean~\cite{brent}.
+For example, the two factors in the final Gauss--Legendre quotient
+can also be kept separate for a window computation.
+
+The public description of y-cruncher identifies a hypergeometric
+splitting recurrence for this series~\cite{yee}. Establishing a
+lower bound for any executable would require evidence for its
+representation, product schedule and charges at unbounded sizes.
+The recorded Delta comparisons used the untransformed depth-zero
+branch throughout. They provide no measurement of the asymptotic
+separation. The finite implementation also imposes position and
+guard limits. Theorem~\ref{thm:window} uses growing indices and an
+unbounded retry rule.
+
+\paragraph{Draft preparation.}
+OpenAI Codex assisted with derivations, implementation and drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{bbp}
+D.~H. Bailey, P.~B. Borwein and S.~Plouffe.
+\href{https://doi.org/10.1090/S0025-5718-97-00856-9}{On the rapid computation
+of various polylogarithmic constants}.
+\emph{Mathematics of Computation} \textbf{66} (1997), 903--913.
+
+\bibitem{bellard}
+F.~Bellard.
+\href{https://bellard.org/pi/pi2700e9/pipcrecord.pdf}{Computation of
+2700 billion decimal digits of Pi using a desktop computer}.
+Technical note, revision 4, 2010, Section~2.
+
+\bibitem{borwein}
+J.~M. Borwein and P.~B. Borwein.
+\emph{Pi and the AGM: A Study in Analytic Number Theory and
+Computational Complexity}. Wiley, 1987.
+
+\bibitem{brent}
+R.~P. Brent.
+\href{https://arxiv.org/abs/1004.3412}{Multiple-precision zero-finding
+methods and the complexity of elementary function evaluation}.
+In \emph{Analytic Computational Complexity}, Academic Press, 1976,
+151--176, Section~8.
+
+\bibitem{brentzimmermann}
+R.~P. Brent and P.~Zimmermann.
+\emph{Modern Computer Arithmetic}. Cambridge University Press, 2010.
+
+\bibitem{cheng}
+H.~Cheng, G.~Hanrot, E.~Thom\'e, P.~Zimmermann and E.~Zima.
+\href{https://doi.org/10.1145/1277548.1277561}{Time- and space-efficient
+evaluation of some hypergeometric constants}.
+In \emph{Proceedings of ISSAC 2007}, ACM, 2007, 85--91.
+
+\bibitem{chud}
+D.~V. Chudnovsky and G.~V. Chudnovsky.
+Approximations and complex multiplication according to Ramanujan.
+In \emph{Ramanujan Revisited}, Academic Press, 1988, 375--472.
+
+\bibitem{craigwood}
+N.~Craig-Wood.
+\href{https://www.craig-wood.com/nick/articles/pi-chudnovsky/pi_chudnovsky_bs_gmpy.py}{Chudnovsky
+binary splitting in Python with GMP}. Source code, function
+\texttt{pi\_chudnovsky\_bs}.
+
+\bibitem{guillera}
+J.~Guillera.
+\href{https://arxiv.org/abs/2003.06668}{Proof of Chudnovskys'
+series for \(1/\pi\)}. Preprint, 2020.
+
+\bibitem{harvey}
+D.~Harvey and J.~van der Hoeven.
+\href{https://doi.org/10.4007/annals.2021.193.2.4}{Integer multiplication
+in time \(O(n\log n)\)}.
+\emph{Annals of Mathematics} \textbf{193} (2021), 563--617.
+
+\bibitem{xue}
+H.~Xue.
+\href{https://gmplib.org/download/misc/gmp-chudnovsky.c}{\texttt{gmp-chudnovsky.c}}.
+GNU MP project, 2002 and 2005.
+
+\bibitem{yee}
+A.~J. Yee.
+\href{https://www.numberworld.org/y-cruncher/internals/binary-splitting.html}{Binary splitting}
+and \href{https://www.numberworld.org/y-cruncher/internals/formulas.html}{Formulas used by y-cruncher}.
+Technical documentation for y-cruncher.
+
+\bibitem{zz}
+D.~Zeilberger and W.~Zudilin.
+\href{https://doi.org/10.2140/moscow.2020.9.407}{The irrationality measure
+of \(\pi\) is at most \(7.103205334137\ldots\)}.
+\emph{Moscow Journal of Combinatorics and Number Theory}
+\textbf{9} (2020), 407--419.
+\end{thebibliography}
+\end{document}

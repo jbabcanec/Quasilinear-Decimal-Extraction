@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "engine": "memes_pi_go",
+  "repository": "https://github.com/memes/pi",
+  "commit": "7eab76e1f855d0a7bf80f8dfb7835bfc92c404ce",
+  "commit_date_utc": "2026-09-16T19:46:14Z",
+  "retrieved_at_utc": "2026-10-26T02:06:04.195649+00:00",
+  "source_url": "https://raw.githubusercontent.com/memes/pi/7eab76e1f855d0a7bf80f8dfb7835bfc92c404ce/v2/pi.go",
+  "source_path": "validation/baselines/memes_pi/pi.go",
+  "source_sha256": "bb5985f1ccd8aea1adc1cb287d9958b1daee83891493bed4763e8599ba8520e7",
+  "source_modifications": [],
+  "adapter": "validation/baselines/memes_pi/cmd/decimal-window/main.go",
+  "indexing": {
+    "cli": "one-based after decimal point",
+    "library": "zero-based",
+    "call": "pi.BBPDigits(N - 1)",
+    "computed_width": 9
+  },
+  "eligibility": {
+    "prior_digits_input": false,
+    "full_prefix_computation": false,
+    "network_or_cache_in_timed_path": false,
+    "algorithm": "Bellard pi.c modular prime-power recurrence",
+    "review": "The selected source imports fmt, math, math/big, and logr only. Its computation accumulates modular contributions and produces a fixed nine-digit fraction; it never stores a full pi prefix."
+  },
+  "single_thread": {
+    "GOMAXPROCS": 1,
+    "compute_goroutines": 1,
+    "process_affinity": "To be imposed and recorded by benchmark harness"
+  },
+  "dependency": {
+    "module": "github.com/go-logr/logr",
+    "version": "v1.4.4",
+    "verification": "Go module download checked vendored source against copied upstream go.sum; retained as go.sum.upstream",
+    "vendored": true
+  },
+  "toolchain": {
+    "version": "go1.27.3 windows/amd64",
+    "url": "https://go.dev/dl/go1.27.3.windows-amd64.zip",
+    "official_metadata": "https://go.dev/dl/?mode=json",
+    "archive_sha256": "f26081f438319757f8a1b46d7d0b2c5ec7583d4038e485e0aa725cfde7885fff",
+    "archive_actual_sha256": "f26081f438319757f8a1b46d7d0b2c5ec7583d4038e485e0aa725cfde7885fff",
+    "archive_size": 79010309,
+    "path": "tmp/remaining_extractors/go/toolchain/go/bin/go.exe",
+    "go_exe_sha256": "83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d"
+  },
+  "build": {
+    "cwd": "validation/baselines/memes_pi",
+    "env": {
+      "GOAMD64": "v3",
+      "CGO_ENABLED": "0",
+      "GOTOOLCHAIN": "local",
+      "GOMAXPROCS": "1"
+    },
+    "argv": [
+      "{go}",
+      "build",
+      "-p=1",
+      "-trimpath",
+      "-buildvcs=false",
+      "-mod=vendor",
+      "-o",
+      "{exe}",
+      "./cmd/decimal-window"
+    ],
+    "optimization": "Default optimized Go compiler; no -N or -l; AMD64 v3 supported by host"
+  },
+  "run": {
+    "executable": "tmp/remaining_extractors/go/memes_pi.exe",
+    "argv": [
+      "{exe}",
+      "--warmup={K}",
+      "{N}"
+    ],
+    "default_warmup": 0,
+    "stdout": "Nine decimal digits followed by newline",
+    "stderr": "JSON with kernel_seconds, warmup, warmup_seconds, position, computed_width, gomaxprocs"
+  },
+  "executable_sha256": "052f85af92003b36f30ed50152ad4628cfb1343d5432a296d99c8ca6333dcf93",
+  "source_files_sha256": {
+    "validation/baselines/memes_pi/cmd/decimal-window/main.go": "71b1a5f39bf6cb126aa3b8f7bcf19bad1d641e45cbf168daadba39734307ed36",
+    "validation/baselines/memes_pi/go.mod": "0bb1df039b1cb3b0a384feee6db6e9a2e8e0f62eacfe28993d62a14928a220e3",
+    "validation/baselines/memes_pi/go.mod.upstream": "3cbadd870e8d7a3440427a3566306b80b5af649c01fe12ee0e4ad2a9e8a34198",
+    "validation/baselines/memes_pi/go.sum": "ba551710c6d15856b97d4eac89a63df7aa1ff2a7bbf68430335e220d04ec6fee",
+    "validation/baselines/memes_pi/go.sum.upstream": "d5f118c644139467f5b24563bc9123d20435b99e6eefbadc83b39c581014a49b",
+    "validation/baselines/memes_pi/LICENSE": "96e9fe9d56fcdeeb7b1d31be56de3b090f4d0cad8f7c68c1dd619a84bcbe6761",
+    "validation/baselines/memes_pi/pi.go": "bb5985f1ccd8aea1adc1cb287d9958b1daee83891493bed4763e8599ba8520e7",
+    "validation/baselines/memes_pi/README.md": "c9b72960c1313351a5a9c2c761f32ba83d472190cb4b69d18457ab6864f12f92",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/.golangci.yaml": "bc994eeea684dac8bad3b5b77b97f5be1da5fa634be280de446cd758deaf4181",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/CHANGELOG.md": "b42d6d5d5b223141009b572cc1dd85373f5173b466f624194ebec31e803e6005",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context.go": "f6cfef95b6e3a080551a40e2c24a9fb4577cbbf0362d42a9ccca1ef33cb19a1f",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context_noslog.go": "91d1498d8a84605f8f8e47099cf9c88b0ee83f56144490e0da7983fa600d9f5a",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context_slog.go": "82d65edb4fc6d9c364d663431e706c4fb45922c67b5cb8e6c653edd82234b9ee",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/CONTRIBUTING.md": "51d092b88ea1e94f7691d3af881838159cf7e5966b9d5fd13261c8b30775507f",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/discard.go": "720e772ee384154b4b3b4aef0d764332eeb731f8dac7a8e4175adc9a7bf63268",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/logr.go": "cce9b9499b3111c29e6cc9a816618b4af3a70fa6d44667134215477191f976bc",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/README.md": "4a180987c4e756ca00c842f1f1b474eb148bd07d47154e858d998d2dd1ccb9b4",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/SECURITY.md": "1caa1873a28c8c973d0726487b737fc0737c4ed79ac3df4b2963842e4d1785f6",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/sloghandler.go": "4c700ef7443140b8338df5a7463b40954bbeba1b8d1106d3c36abd126050f8f0",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/slogr.go": "b7094c50e8ebe87e6a4241d7efcd6de097520e4bab9a135e06305645c4b758db",
+    "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/slogsink.go": "a10143d1b668499a9a38f553849e3bc2e77aef51a9a136991e8d14581ecbef96",
+    "validation/baselines/memes_pi/vendor/modules.txt": "ddc7f2345a77ab4ba4b8c921a5ccc7979e9ecefb641b48f1d73dcaddd63fad64"
+  },
+  "smoke_checks": [
+    {
+      "N": 1,
+      "digits": "141592653"
+    },
+    {
+      "N": 10,
+      "digits": "589793238"
+    },
+    {
+      "N": 100,
+      "warmup": 1,
+      "digits": "982148086"
+    }
+  ],
+  "smoke_checks_status": "Adapter execution sanity only; benchmark must independently verify each timed output"
+}

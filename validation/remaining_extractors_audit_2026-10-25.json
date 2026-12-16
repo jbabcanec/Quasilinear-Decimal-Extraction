@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-25",
+  "reports": [
+    {
+      "file": "remaining_extractors_2026-10-25.json",
+      "sha256": "db48f8a3fc904868afbe9a2f3eb2532867c39feb8ef2b2f8a63045f7fa9eb4d0",
+      "passed": true,
+      "status": "complete",
+      "verified_flag": false,
+      "cpu_mask": 4,
+      "tracked_files_verified_against_disk": 73,
+      "sources_verified_against_build_hashes": 62,
+      "reference_count": 7,
+      "counts": {
+        "verified": 62,
+        "timeout": 6
+      },
+      "phase_counts": {
+        "checks": {
+          "verified": 23,
+          "timeout": 1
+        },
+        "runs": {
+          "verified": 39,
+          "timeout": 5
+        }
+      },
+      "timeout_seconds": 180.0,
+      "summary_entries_recomputed": 18
+    },
+    {
+      "file": "remaining_extractors_million_2026-10-25.json",
+      "sha256": "90538669c90c7a4f84024cd4b340669def3f0802a8c212d668bbe79ce0c1c328",
+      "passed": true,
+      "status": "complete",
+      "verified_flag": false,
+      "cpu_mask": 4,
+      "tracked_files_verified_against_disk": 73,
+      "sources_verified_against_build_hashes": 62,
+      "reference_count": 1,
+      "counts": {
+        "verified": 3,
+        "timeout": 5
+      },
+      "phase_counts": {
+        "checks": {},
+        "runs": {
+          "verified": 3,
+          "timeout": 5
+        }
+      },
+      "timeout_seconds": 10.0,
+      "summary_entries_recomputed": 6
+    },
+    {
+      "file": "remaining_extractors_java_warm_2026-10-25.json",
+      "sha256": "b932db2f7bd1b38325b85aa732b7fd64e4bcc47f1b75681707d2fc681c13fd23",
+      "passed": true,
+      "status": "complete",
+      "verified_flag": true,
+      "cpu_mask": 4,
+      "tracked_files_verified_against_disk": 23,
+      "sources_verified_against_build_hashes": 19,
+      "reference_count": 1,
+      "counts": {
+        "verified": 6
+      },
+      "phase_counts": {
+        "checks": {},
+        "runs": {
+          "verified": 6
+        }
+      },
+      "timeout_seconds": 60.0,
+      "summary_entries_recomputed": 2
+    },
+    {
+      "file": "remaining_extractors_small_2026-10-25.json",
+      "sha256": "592db3a38f173802a52fd19ae75d617607ddfc1d23ccb0745b8d471e68c35af1",
+      "passed": true,
+      "status": "complete",
+      "verified_flag": true,
+      "cpu_mask": 4,
+      "tracked_files_verified_against_disk": 19,
+      "sources_verified_against_build_hashes": 16,
+      "reference_count": 2,
+      "counts": {
+        "verified": 84
+      },
+      "phase_counts": {
+        "checks": {},
+        "runs": {
+          "verified": 84
+        }
+      },
+      "timeout_seconds": 30.0,
+      "summary_entries_recomputed": 4
+    }
+  ],
+  "issues": [],
+  "small_position_comparisons": [
+    {
+      "N": 51,
+      "metric": "wall_seconds",
+      "pairs": 21,
+      "weighted_wins": 4,
+      "arduino_gourdon_wins": 17,
+      "ties": 0,
+      "two_sided_exact_sign_test_p": 0.007197380065917969,
+      "median_paired_weighted_minus_arduino_seconds": 0.000762699986808002,
+      "weighted": {
+        "median": 0.016722100088372827,
+        "min": 0.016031899955123663,
+        "max": 0.0480430000461638
+      },
+      "arduino_gourdon": {
+        "median": 0.016203899984247983,
+        "min": 0.015345299965701997,
+        "max": 0.0443488999735564
+      }
+    },
+    {
+      "N": 51,
+      "metric": "kernel_seconds",
+      "pairs": 21,
+      "weighted_wins": 0,
+      "arduino_gourdon_wins": 21,
+      "ties": 0,
+      "two_sided_exact_sign_test_p": 9.5367431640625e-07,
+      "median_paired_weighted_minus_arduino_seconds": 0.0001579,
+      "weighted": {
+        "median": 0.0001751,
+        "min": 0.0001725,
+        "max": 0.0001853
+      },
+      "arduino_gourdon": {
+        "median": 1.75e-05,
+        "min": 1.71e-05,
+        "max": 3.24e-05
+      }
+    },
+    {
+      "N": 1000,
+      "metric": "wall_seconds",
+      "pairs": 21,
+      "weighted_wins": 9,
+      "arduino_gourdon_wins": 12,
+      "ties": 0,
+      "two_sided_exact_sign_test_p": 0.6636238098144531,
+      "median_paired_weighted_minus_arduino_seconds": 0.00012320000678300858,
+      "weighted": {
+        "median": 0.01704559999052435,
+        "min": 0.0163840000750497,
+        "max": 0.020298399962484837
+      },
+      "arduino_gourdon": {
+        "median": 0.016947500058449805,
+        "min": 0.016302700038067997,
+        "max": 0.020101600093767047
+      }
+    },
+    {
+      "N": 1000,
+      "metric": "kernel_seconds",
+      "pairs": 21,
+      "weighted_wins": 21,
+      "arduino_gourdon_wins": 0,
+      "ties": 0,
+      "two_sided_exact_sign_test_p": 9.5367431640625e-07,
+      "median_paired_weighted_minus_arduino_seconds": -0.00039300000000000007,
+      "weighted": {
+        "median": 0.000486,
+        "min": 0.0004804,
+        "max": 0.0005173
+      },
+      "arduino_gourdon": {
+        "median": 0.0008781,
+        "min": 0.0008719,
+        "max": 0.0009241
+      }
+    }
+  ],
+  "small_position_statistics_note": "Paired comparisons group the same repetition index in the rotating-order batch. The exact sign-test p values assume independent signs; consecutive process timings can be correlated. They are descriptive checks and do not establish a general hardware-independent winner. Kernel widths differ: weighted 12 digits, Arduino 9.",
+  "warm_java_kernel_comparison": {
+    "N": 10000,
+    "weighted_kernel_seconds": 0.0038236,
+    "java_warmed_kernel_seconds": 3.4034477,
+    "java_over_weighted_ratio": 890.1160424730621,
+    "scope": "Final kernel only, excluding the same-position Java warmup; not process wall time."
+  },
+  "all_counts": {
+    "verified": 155,
+    "timeout": 11
+  },
+  "passed": true,
+  "audit_script_sha256": "b305a8de439d2c72363f908034fd8454b841f872c800a40f0f5ea7b2e300c673",
+  "notes": [
+    "Read-only audit of existing reports, references, source hashes, and build artifacts. No extractor or MPFR computation rerun.",
+    "Hashes before and after must match each other and the files currently on disk.",
+    "Timeouts do not certify digits or final completion times; verified=false in affected reports is expected."
+  ]
+}

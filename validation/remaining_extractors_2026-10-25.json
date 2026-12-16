@@ -1,0 +1,3450 @@
+{
+  "status": "complete",
+  "verified": false,
+  "started_utc": "2026-10-26T02:11:24.813368+00:00",
+  "manifest": {
+    "schema_version": 1,
+    "compiler_directory": "C:/msys64/ucrt64/bin",
+    "engines": {
+      "weighted": {
+        "sources": [
+          "decimal_extract_weighted_machin.cpp"
+        ],
+        "runtime_files": [
+          "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+          "C:/msys64/ucrt64/bin/libgmp-10.dll",
+          "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+          "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+          "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+          "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+        ],
+        "build": [
+          [
+            "C:/msys64/ucrt64/bin/g++.exe",
+            "-O3",
+            "-march=native",
+            "-fwrapv",
+            "-ffp-contract=off",
+            "-std=c++17",
+            "{root}/decimal_extract_weighted_machin.cpp",
+            "-lgmpxx",
+            "-lgmp",
+            "-o",
+            "{build_dir}/weighted.exe"
+          ]
+        ],
+        "artifacts": [
+          "{build_dir}/weighted.exe"
+        ],
+        "run": [
+          "{build_dir}/weighted.exe",
+          "{N}",
+          "--timing",
+          "--guard=192"
+        ],
+        "width": 12,
+        "kernel_field": "total"
+      },
+      "memes_go": {
+        "sources": [
+          "validation/baselines/memes_pi/cmd/decimal-window/main.go",
+          "validation/baselines/memes_pi/go.mod",
+          "validation/baselines/memes_pi/go.mod.upstream",
+          "validation/baselines/memes_pi/go.sum",
+          "validation/baselines/memes_pi/go.sum.upstream",
+          "validation/baselines/memes_pi/LICENSE",
+          "validation/baselines/memes_pi/pi.go",
+          "validation/baselines/memes_pi/provenance.json",
+          "validation/baselines/memes_pi/README.md",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/.golangci.yaml",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/CHANGELOG.md",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context.go",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context_noslog.go",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/context_slog.go",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/CONTRIBUTING.md",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/discard.go",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/LICENSE",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/logr.go",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/README.md",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/SECURITY.md",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/sloghandler.go",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/slogr.go",
+          "validation/baselines/memes_pi/vendor/github.com/go-logr/logr/slogsink.go",
+          "validation/baselines/memes_pi/vendor/modules.txt"
+        ],
+        "runtime_files": [
+          "{root}/tmp/remaining_extractors/go/toolchain/go/bin/go.exe"
+        ],
+        "build": [
+          [
+            "{root}/tmp/remaining_extractors/go/toolchain/go/bin/go.exe",
+            "build",
+            "-p=1",
+            "-trimpath",
+            "-buildvcs=false",
+            "-mod=vendor",
+            "-o",
+            "{build_dir}/memes_go.exe",
+            "./cmd/decimal-window"
+          ]
+        ],
+        "build_cwd": "{root}/validation/baselines/memes_pi",
+        "environment": {
+          "GOAMD64": "v3",
+          "CGO_ENABLED": "0",
+          "GOTOOLCHAIN": "local",
+          "GOMAXPROCS": "1",
+          "GOCACHE": "{root}/tmp/remaining_extractors/go/gocache",
+          "GOPATH": "{root}/tmp/remaining_extractors/go/gopath",
+          "GOPROXY": "off",
+          "GOSUMDB": "off"
+        },
+        "artifacts": [
+          "{build_dir}/memes_go.exe"
+        ],
+        "run": [
+          "{build_dir}/memes_go.exe",
+          "--warmup=0",
+          "{N}"
+        ],
+        "width": 9,
+        "kernel_field": "kernel_seconds"
+      },
+      "java_bellard": {
+        "sources": [
+          "validation/baselines/java_bellard/Bpp.java",
+          "validation/baselines/java_bellard/BppCli.java",
+          "validation/baselines/java_bellard/provenance.json",
+          "validation/baselines/java_bellard/README.md",
+          "validation/baselines/java_bellard/README.upstream.md"
+        ],
+        "runtime_files": [
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/server/jvm.dll",
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/lib/modules"
+        ],
+        "directories": [
+          "{build_dir}/java_classes"
+        ],
+        "build": [
+          [
+            "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+            "-encoding",
+            "UTF-8",
+            "-d",
+            "{build_dir}/java_classes",
+            "{root}/validation/baselines/java_bellard/Bpp.java",
+            "{root}/validation/baselines/java_bellard/BppCli.java"
+          ]
+        ],
+        "artifacts": [
+          "{build_dir}/java_classes"
+        ],
+        "run": [
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+          "-XX:ActiveProcessorCount=1",
+          "-XX:+UseSerialGC",
+          "-Xbatch",
+          "-cp",
+          "{build_dir}/java_classes",
+          "BppCli",
+          "{N}"
+        ],
+        "width": 9,
+        "kernel_field": "kernel_seconds"
+      },
+      "arduino_gourdon": {
+        "sources": [
+          "validation/baselines/arduino_pidec/desktop.cpp",
+          "validation/baselines/arduino_pidec/prepare.py",
+          "validation/baselines/arduino_pidec/provenance.json",
+          "validation/baselines/arduino_pidec/upstream/LICENSE",
+          "validation/baselines/arduino_pidec/upstream/main.cpp",
+          "validation/baselines/arduino_pidec/upstream/README.md"
+        ],
+        "runtime_files": [
+          "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+          "C:/msys64/ucrt64/bin/libgmp-10.dll",
+          "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+          "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+          "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+          "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+        ],
+        "build": [
+          [
+            "C:/msys64/ucrt64/bin/g++.exe",
+            "-O3",
+            "-march=native",
+            "-fwrapv",
+            "-ffp-contract=off",
+            "-std=c++17",
+            "{root}/validation/baselines/arduino_pidec/desktop.cpp",
+            "-o",
+            "{build_dir}/arduino_gourdon.exe"
+          ]
+        ],
+        "artifacts": [
+          "{build_dir}/arduino_gourdon.exe"
+        ],
+        "run": [
+          "{build_dir}/arduino_gourdon.exe",
+          "{N}"
+        ],
+        "kernel_field": "kernel_seconds",
+        "width_field": "width"
+      },
+      "diy_bellard": {
+        "sources": [
+          "validation/baselines/diy_bellard/desktop.cpp",
+          "validation/baselines/diy_bellard/prepare.py",
+          "validation/baselines/diy_bellard/provenance.json",
+          "validation/baselines/diy_bellard/upstream/LICENSE",
+          "validation/baselines/diy_bellard/upstream/PiDayMIDISequencer.ino"
+        ],
+        "runtime_files": [
+          "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+          "C:/msys64/ucrt64/bin/libgmp-10.dll",
+          "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+          "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+          "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+          "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+        ],
+        "build": [
+          [
+            "C:/msys64/ucrt64/bin/g++.exe",
+            "-O3",
+            "-march=native",
+            "-fwrapv",
+            "-ffp-contract=off",
+            "-std=c++17",
+            "{root}/validation/baselines/diy_bellard/desktop.cpp",
+            "-o",
+            "{build_dir}/diy_bellard.exe"
+          ]
+        ],
+        "artifacts": [
+          "{build_dir}/diy_bellard.exe"
+        ],
+        "run": [
+          "{build_dir}/diy_bellard.exe",
+          "{N}"
+        ],
+        "kernel_field": "kernel_seconds",
+        "width_field": "width"
+      },
+      "racket_pidec": {
+        "sources": [
+          "validation/baselines/racket_pidec/cli.rkt",
+          "validation/baselines/racket_pidec/prepare_provenance.py",
+          "validation/baselines/racket_pidec/provenance.json",
+          "validation/baselines/racket_pidec/upstream/info.rkt",
+          "validation/baselines/racket_pidec/upstream/LICENSE",
+          "validation/baselines/racket_pidec/upstream/main.rkt"
+        ],
+        "runtime_files": [
+          "{root}/tmp/remaining_extractors/other/racket/Racket.exe"
+        ],
+        "build": [],
+        "artifacts": [
+          "{root}/validation/baselines/racket_pidec/compiled/cli_rkt.zo",
+          "{root}/validation/baselines/racket_pidec/compiled/cli_rkt.dep",
+          "{root}/validation/baselines/racket_pidec/upstream/compiled/main_rkt.zo",
+          "{root}/validation/baselines/racket_pidec/upstream/compiled/main_rkt.dep"
+        ],
+        "run": [
+          "{root}/tmp/remaining_extractors/other/racket/Racket.exe",
+          "{root}/validation/baselines/racket_pidec/cli.rkt",
+          "{N}"
+        ],
+        "environment": {
+          "PLTUSERHOME": "{root}/tmp/remaining_extractors/other"
+        },
+        "width": 9,
+        "kernel_field": "kernel_seconds"
+      }
+    },
+    "reference": {
+      "sources": [
+        "validation/mpfr_window_interval.cpp"
+      ],
+      "runtime_files": [
+        "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+        "C:/msys64/ucrt64/bin/libgmp-10.dll",
+        "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+        "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+        "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+        "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+      ],
+      "build": [
+        [
+          "C:/msys64/ucrt64/bin/g++.exe",
+          "-O3",
+          "-march=native",
+          "-fwrapv",
+          "-ffp-contract=off",
+          "-std=c++17",
+          "{root}/validation/mpfr_window_interval.cpp",
+          "-lmpfr",
+          "-lgmpxx",
+          "-lgmp",
+          "-o",
+          "{build_dir}/mpfr.exe"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/mpfr.exe"
+      ],
+      "run": [
+        "{build_dir}/mpfr.exe",
+        "{N}"
+      ]
+    },
+    "category": "Direct decimal window without precomputed digits or full-prefix approximation; all child execution confined to one logical CPU. Desktop adaptations labeled explicitly; returned widths preserved."
+  },
+  "selected_engines": [
+    "weighted",
+    "memes_go",
+    "java_bellard",
+    "arduino_gourdon",
+    "diy_bellard",
+    "racket_pidec"
+  ],
+  "positions": [
+    1000,
+    10000,
+    100000
+  ],
+  "check_positions": [
+    54,
+    71,
+    1001,
+    9999
+  ],
+  "repeats": 3,
+  "timeout_seconds": 180.0,
+  "command": [
+    "validation/compare_remaining_extractors.py",
+    "--manifest",
+    "validation/remaining_extractors_manifest_2026-10-25.json",
+    "--output",
+    "validation/remaining_extractors_2026-10-25.json",
+    "--timeout",
+    "180"
+  ],
+  "build_directory": ".\\tmp\\remaining_extractors_dgl70q03",
+  "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_processors": 16,
+  "source_sha256_before": {
+    "C:\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "ff139cfe956709283f7b70a06af8bc8bb9d1c3bef60ec1bc8d363c91351cfeb2",
+    "C:\\msys64\\ucrt64\\bin\\libgmp-10.dll": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+    "C:\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "b563feecd50808924f93c9c2cb495bafa3b8ac50f5c9ca55f9f730afa002886c",
+    "C:\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "b881beb5ed7e3413283ab94f24ab25cd47ed27127774867ae105642ff2fc2e47",
+    "C:\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "d9a58184f6bb27936ef03c3a3286950e4aa61c66a9f74dfa94a532b1433b368d",
+    "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "c7844629395e7813508fc9bb58c068ca9240a04d6d8529db0a75b6efc53590e7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\java.exe": "f01cac9c21a57d4d630ec8cf4fbecc51c6eafdb18d55a4734c0791e5b068d833",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\javac.exe": "7d5164cf687c147e10e9c5621f480313b539fd0cf338a58efaee310a16ea25d7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\server\\jvm.dll": "a7f8bd63bfc24477fb3ee5aee0d25d1bb02cf1f79ad1b359d331ce8b903e093b",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\lib\\modules": "2a1f9cce4e3985b284b6aaa7205abe048879af56d2b523b9bb59f68557d73db9",
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\remaining_extractors\\go\\toolchain\\go\\bin\\go.exe": "83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d",
+    ".\\tmp\\remaining_extractors\\other\\racket\\Racket.exe": "f2a6b0965bd92507e94120ab2940f17729ce7094ba05fa3bf47d610c6a510336",
+    ".\\validation\\baselines\\arduino_pidec\\desktop.cpp": "366b09614fae43a5e005859e967f7479e3d143e462360f4a9166867c7e8c5e4f",
+    ".\\validation\\baselines\\arduino_pidec\\prepare.py": "47ab137d4ca274bce969e6c18f28e79ce693b1b952a141f23d2b8a355495eb28",
+    ".\\validation\\baselines\\arduino_pidec\\provenance.json": "6eb55931f3441fbe0b56dde1a644547ee25796fdf0f0ef11eb54570ff6d93acd",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\LICENSE": "2cd4ee7efcc17326c1cf1813a65a0023c82f783d22cf92f02b0c1796e6142a5c",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\main.cpp": "625c7a755d01401665b49ac27543f7f15bf9ee29d464286308881f2660ca1ee8",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\README.md": "aee0fc37da763cf3a3bc48fb5b0de6e065dd2f3466d69e43bc70d79a6dc94d00",
+    ".\\validation\\baselines\\diy_bellard\\desktop.cpp": "0ce56dd5947dab48c85b7d02f3e1c2d02d418a1a789f1ab3efc38af1ffbc74de",
+    ".\\validation\\baselines\\diy_bellard\\prepare.py": "1f77efef64d589bdc649eee6ef7cae15952858f7b2c870da778c5fe20842762b",
+    ".\\validation\\baselines\\diy_bellard\\provenance.json": "6d48433af7af98beaaf247ceadfd27ee51dc8e7122c6285b1207de2c8539c94a",
+    ".\\validation\\baselines\\diy_bellard\\upstream\\LICENSE": "7a831473de787f4c2b962ae394be4ecfda617ab73a326f43b1d70b50c88ccf91",
+    ".\\validation\\baselines\\diy_bellard\\upstream\\PiDayMIDISequencer.ino": "148f4be4af82a934a482b7ebf805e60837c908f241d1fbf848208aee967bbe4d",
+    ".\\validation\\baselines\\java_bellard\\Bpp.java": "0a793f8c46eb6c01f43b6399e596bcf8c6fc6e239b7f9013bfb94b98f9d67fc9",
+    ".\\validation\\baselines\\java_bellard\\BppCli.java": "8d7860e88b7d8147f519fe87b2f379d9de6a093972b6d58dab199a16f6278a4d",
+    ".\\validation\\baselines\\java_bellard\\provenance.json": "c62c2e3678c4eed9dfde5ccdab945e8c81d89e68c34e97fb654e2b466d868d08",
+    ".\\validation\\baselines\\java_bellard\\README.md": "f2b0cbe62598d57930b42d4840919d6b13f4366f8a537789e0d803880c1facec",
+    ".\\validation\\baselines\\java_bellard\\README.upstream.md": "64bc5c32c61a4990ff5be28788af164c5994b4246af8710314eba31a1e738694",
+    ".\\validation\\baselines\\memes_pi\\cmd\\decimal-window\\main.go": "71b1a5f39bf6cb126aa3b8f7bcf19bad1d641e45cbf168daadba39734307ed36",
+    ".\\validation\\baselines\\memes_pi\\go.mod": "0bb1df039b1cb3b0a384feee6db6e9a2e8e0f62eacfe28993d62a14928a220e3",
+    ".\\validation\\baselines\\memes_pi\\go.mod.upstream": "3cbadd870e8d7a3440427a3566306b80b5af649c01fe12ee0e4ad2a9e8a34198",
+    ".\\validation\\baselines\\memes_pi\\go.sum": "ba551710c6d15856b97d4eac89a63df7aa1ff2a7bbf68430335e220d04ec6fee",
+    ".\\validation\\baselines\\memes_pi\\go.sum.upstream": "d5f118c644139467f5b24563bc9123d20435b99e6eefbadc83b39c581014a49b",
+    ".\\validation\\baselines\\memes_pi\\LICENSE": "96e9fe9d56fcdeeb7b1d31be56de3b090f4d0cad8f7c68c1dd619a84bcbe6761",
+    ".\\validation\\baselines\\memes_pi\\pi.go": "bb5985f1ccd8aea1adc1cb287d9958b1daee83891493bed4763e8599ba8520e7",
+    ".\\validation\\baselines\\memes_pi\\provenance.json": "83518b90db51a41e9cd424b1b57fcd69bca315eb210deea08cc8dd46dbc4303e",
+    ".\\validation\\baselines\\memes_pi\\README.md": "c9b72960c1313351a5a9c2c761f32ba83d472190cb4b69d18457ab6864f12f92",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\.golangci.yaml": "bc994eeea684dac8bad3b5b77b97f5be1da5fa634be280de446cd758deaf4181",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\CHANGELOG.md": "b42d6d5d5b223141009b572cc1dd85373f5173b466f624194ebec31e803e6005",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context.go": "f6cfef95b6e3a080551a40e2c24a9fb4577cbbf0362d42a9ccca1ef33cb19a1f",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context_noslog.go": "91d1498d8a84605f8f8e47099cf9c88b0ee83f56144490e0da7983fa600d9f5a",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context_slog.go": "82d65edb4fc6d9c364d663431e706c4fb45922c67b5cb8e6c653edd82234b9ee",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\CONTRIBUTING.md": "51d092b88ea1e94f7691d3af881838159cf7e5966b9d5fd13261c8b30775507f",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\discard.go": "720e772ee384154b4b3b4aef0d764332eeb731f8dac7a8e4175adc9a7bf63268",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\logr.go": "cce9b9499b3111c29e6cc9a816618b4af3a70fa6d44667134215477191f976bc",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\README.md": "4a180987c4e756ca00c842f1f1b474eb148bd07d47154e858d998d2dd1ccb9b4",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\SECURITY.md": "1caa1873a28c8c973d0726487b737fc0737c4ed79ac3df4b2963842e4d1785f6",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\sloghandler.go": "4c700ef7443140b8338df5a7463b40954bbeba1b8d1106d3c36abd126050f8f0",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\slogr.go": "b7094c50e8ebe87e6a4241d7efcd6de097520e4bab9a135e06305645c4b758db",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\slogsink.go": "a10143d1b668499a9a38f553849e3bc2e77aef51a9a136991e8d14581ecbef96",
+    ".\\validation\\baselines\\memes_pi\\vendor\\modules.txt": "ddc7f2345a77ab4ba4b8c921a5ccc7979e9ecefb641b48f1d73dcaddd63fad64",
+    ".\\validation\\baselines\\racket_pidec\\cli.rkt": "f29e423464c3f96e3fe40ca8dbeb7cf3aca18a5b1035e208d456dd3886ad6116",
+    ".\\validation\\baselines\\racket_pidec\\prepare_provenance.py": "f598add9b791ba53d002b5de537df6b45a845e9043f9413f8d30fd67915e4d1e",
+    ".\\validation\\baselines\\racket_pidec\\provenance.json": "73d768d0537870a7dddf3ac8d6d5a44c78cfdafeee08cda6c4ba99ea5cd648ec",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\info.rkt": "167989ba6ab829f9090aeda692af7477c903f87dc90f168dca38ccbd98fcb791",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\LICENSE": "7a25a92c70d204a088a50a7a8d049b8f3b90278ec187125f5c20953c65cc817a",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\main.rkt": "24d2384d8a824276f3778454905ee219972384aa08a75b86e1c5b99b746a4b25",
+    ".\\validation\\compare_remaining_extractors.py": "cda8019ab24d55a921a9bc214074174bd734c884d6c9c3e914d6755c2bfebe5c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142",
+    ".\\validation\\remaining_extractors_manifest_2026-10-25.json": "62d3b71d13c9de7477e5e9ed2c513e3d797dc87e5bd0d374ec4834b843ec908e"
+  },
+  "builds": [
+    {
+      "engine": "weighted",
+      "command": [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "./decimal_extract_weighted_machin.cpp",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 3.0686327998992056
+    },
+    {
+      "engine": "memes_go",
+      "command": [
+        "./tmp/remaining_extractors/go/toolchain/go/bin/go.exe",
+        "build",
+        "-p=1",
+        "-trimpath",
+        "-buildvcs=false",
+        "-mod=vendor",
+        "-o",
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "./cmd/decimal-window"
+      ],
+      "cwd": ".\\validation\\baselines\\memes_pi",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 18.627927999943495
+    },
+    {
+      "engine": "java_bellard",
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "./validation/baselines/java_bellard/Bpp.java",
+        "./validation/baselines/java_bellard/BppCli.java"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.5448816999560222
+    },
+    {
+      "engine": "arduino_gourdon",
+      "command": [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "./validation/baselines/arduino_pidec/desktop.cpp",
+        "-o",
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.4863569000735879
+    },
+    {
+      "engine": "diy_bellard",
+      "command": [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "./validation/baselines/diy_bellard/desktop.cpp",
+        "-o",
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.5073148999363184
+    },
+    {
+      "engine": "mpfr",
+      "command": [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "./validation/mpfr_window_interval.cpp",
+        "-lmpfr",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.7535107999574393
+    }
+  ],
+  "checks": [
+    {
+      "engine": "weighted",
+      "N": 54,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "54",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "097494459230\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":54,\"certified\":true,\"terms\":103,\"core_terms\":78,\"passes\":1,\"guard\":192,\"word_errors\":98,\"core_errors\":2,\"pre\":5.36e-05,\"word\":2.22e-05,\"core\":0.0001196,\"core5\":8.46e-05,\"core239\":3.5e-05,\"total\":0.0001969,\"block_length\":0,\"factor\":1.28e-05,\"coefficients\":9.7e-06,\"real\":3.92e-05,\"rational\":3.9e-06,\"assembly\":3.51e-05,\"blocks\":16,\"real_terms\":50,\"forests\":2,\"maximum_pending_bits\":4080}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.05545969994273037,
+      "digits": "097494459230",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 54,
+        "certified": true,
+        "terms": 103,
+        "core_terms": 78,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 98,
+        "core_errors": 2,
+        "pre": 5.36e-05,
+        "word": 2.22e-05,
+        "core": 0.0001196,
+        "core5": 8.46e-05,
+        "core239": 3.5e-05,
+        "total": 0.0001969,
+        "block_length": 0,
+        "factor": 1.28e-05,
+        "coefficients": 9.7e-06,
+        "real": 3.92e-05,
+        "rational": 3.9e-06,
+        "assembly": 3.51e-05,
+        "blocks": 16,
+        "real_terms": 50,
+        "forests": 2,
+        "maximum_pending_bits": 4080
+      },
+      "expected_digits": "097494459230",
+      "kernel_seconds": 0.0001969,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 54,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "54"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "097494459\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":0.0015307,\"position\":54,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.16121529997326434,
+      "digits": "097494459",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 0.0015307,
+        "position": 54,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "097494459",
+      "kernel_seconds": 0.0015307,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 54,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "54"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "097494459\n",
+      "stderr": "{\"kernel_seconds\":0.006195500,\"position\":54,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.23446080007124692,
+      "digits": "097494459",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0061955,
+        "position": 54,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "097494459",
+      "kernel_seconds": 0.0061955,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 54,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "54"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "097494459\n",
+      "stderr": "{\"kernel_seconds\":0.000027200,\"width\":9,\"position\":54}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.06778779998421669,
+      "digits": "097494459",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 2.72e-05,
+        "width": 9,
+        "position": 54
+      },
+      "expected_digits": "097494459",
+      "kernel_seconds": 2.72e-05,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 54,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "54"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "0\n",
+      "stderr": "{\"kernel_seconds\":0.000736200,\"width\":1,\"position\":54}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.058968500001356006,
+      "digits": "0",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 0.0007362,
+        "width": 1,
+        "position": 54
+      },
+      "expected_digits": "0",
+      "kernel_seconds": 0.0007362,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 54,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "54"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "097494459\n",
+      "stderr": "{\"kernel_seconds\":0.05852359999999862,\"width\":9,\"position\":54}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 8.809976799995638,
+      "digits": "097494459",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.05852359999999862,
+        "width": 9,
+        "position": 54
+      },
+      "expected_digits": "097494459",
+      "kernel_seconds": 0.05852359999999862,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 71,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "71",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "062862089986\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":71,\"certified\":true,\"terms\":119,\"core_terms\":85,\"passes\":1,\"guard\":192,\"word_errors\":114,\"core_errors\":2,\"pre\":4.73e-05,\"word\":2.46e-05,\"core\":0.0001101,\"core5\":7.66e-05,\"core239\":3.35e-05,\"total\":0.0001836,\"block_length\":0,\"factor\":1.11e-05,\"coefficients\":8.3e-06,\"real\":3.9e-05,\"rational\":2.7e-06,\"assembly\":3.53e-05,\"blocks\":15,\"real_terms\":58,\"forests\":2,\"maximum_pending_bits\":4666}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021424399921670556,
+      "digits": "062862089986",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 71,
+        "certified": true,
+        "terms": 119,
+        "core_terms": 85,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 114,
+        "core_errors": 2,
+        "pre": 4.73e-05,
+        "word": 2.46e-05,
+        "core": 0.0001101,
+        "core5": 7.66e-05,
+        "core239": 3.35e-05,
+        "total": 0.0001836,
+        "block_length": 0,
+        "factor": 1.11e-05,
+        "coefficients": 8.3e-06,
+        "real": 3.9e-05,
+        "rational": 2.7e-06,
+        "assembly": 3.53e-05,
+        "blocks": 15,
+        "real_terms": 58,
+        "forests": 2,
+        "maximum_pending_bits": 4666
+      },
+      "expected_digits": "062862089986",
+      "kernel_seconds": 0.0001836,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 71,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "71"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "062862089\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":0.0017923,\"position\":71,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.02123180008493364,
+      "digits": "062862089",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 0.0017923,
+        "position": 71,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "062862089",
+      "kernel_seconds": 0.0017923,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 71,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "71"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "062862089\n",
+      "stderr": "{\"kernel_seconds\":0.005534300,\"position\":71,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.14625140000134706,
+      "digits": "062862089",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0055343,
+        "position": 71,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "062862089",
+      "kernel_seconds": 0.0055343,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 71,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "71"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "0628620\n",
+      "stderr": "{\"kernel_seconds\":0.000024300,\"width\":7,\"position\":71}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.019921300001442432,
+      "digits": "0628620",
+      "computed_width": 7,
+      "stats": {
+        "kernel_seconds": 2.43e-05,
+        "width": 7,
+        "position": 71
+      },
+      "expected_digits": "0628620",
+      "kernel_seconds": 2.43e-05,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 71,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "71"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "0\n",
+      "stderr": "{\"kernel_seconds\":0.000974000,\"width\":1,\"position\":71}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021092299954034388,
+      "digits": "0",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 0.000974,
+        "width": 1,
+        "position": 71
+      },
+      "expected_digits": "0",
+      "kernel_seconds": 0.000974,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 71,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "71"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "062862089\n",
+      "stderr": "{\"kernel_seconds\":0.0843710999999994,\"width\":9,\"position\":71}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 8.297472200007178,
+      "digits": "062862089",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0843710999999994,
+        "width": 9,
+        "position": 71
+      },
+      "expected_digits": "062862089",
+      "kernel_seconds": 0.0843710999999994,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "1001",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "380952572010\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":1001,\"certified\":true,\"terms\":981,\"core_terms\":483,\"passes\":1,\"guard\":192,\"word_errors\":974,\"core_errors\":2,\"pre\":5.05e-05,\"word\":0.0001787,\"core\":0.0002579,\"core5\":0.0001418,\"core239\":0.0001161,\"total\":0.0004889,\"block_length\":0,\"factor\":3.46e-05,\"coefficients\":3.23e-05,\"real\":8.09e-05,\"rational\":1.06e-05,\"assembly\":8.36e-05,\"blocks\":16,\"real_terms\":298,\"forests\":2,\"maximum_pending_bits\":19054}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.028578999917954206,
+      "digits": "380952572010",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 1001,
+        "certified": true,
+        "terms": 981,
+        "core_terms": 483,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 974,
+        "core_errors": 2,
+        "pre": 5.05e-05,
+        "word": 0.0001787,
+        "core": 0.0002579,
+        "core5": 0.0001418,
+        "core239": 0.0001161,
+        "total": 0.0004889,
+        "block_length": 0,
+        "factor": 3.46e-05,
+        "coefficients": 3.23e-05,
+        "real": 8.09e-05,
+        "rational": 1.06e-05,
+        "assembly": 8.36e-05,
+        "blocks": 16,
+        "real_terms": 298,
+        "forests": 2,
+        "maximum_pending_bits": 19054
+      },
+      "expected_digits": "380952572010",
+      "kernel_seconds": 0.0004889,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "1001"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "380952572\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":0.0962538,\"position\":1001,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.11722759995609522,
+      "digits": "380952572",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 0.0962538,
+        "position": 1001,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "380952572",
+      "kernel_seconds": 0.0962538,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "1001"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "380952572\n",
+      "stderr": "{\"kernel_seconds\":0.060206300,\"position\":1001,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.20023660000879318,
+      "digits": "380952572",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0602063,
+        "position": 1001,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "380952572",
+      "kernel_seconds": 0.0602063,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "1001"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "38095257\n",
+      "stderr": "{\"kernel_seconds\":0.000833400,\"width\":8,\"position\":1001}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021227600052952766,
+      "digits": "38095257",
+      "computed_width": 8,
+      "stats": {
+        "kernel_seconds": 0.0008334,
+        "width": 8,
+        "position": 1001
+      },
+      "expected_digits": "38095257",
+      "kernel_seconds": 0.0008334,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "1001"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "3\n",
+      "stderr": "{\"kernel_seconds\":0.088997900,\"width\":1,\"position\":1001}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.10998549999203533,
+      "digits": "3",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 0.0889979,
+        "width": 1,
+        "position": 1001
+      },
+      "expected_digits": "3",
+      "kernel_seconds": 0.0889979,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 1001,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "1001"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "380952572\n",
+      "stderr": "{\"kernel_seconds\":8.117754399999999,\"width\":9,\"position\":1001}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 16.278212500037625,
+      "digits": "380952572",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 8.117754399999999,
+        "width": 9,
+        "position": 1001
+      },
+      "expected_digits": "380952572",
+      "kernel_seconds": 8.117754399999999,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 9999,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "9999",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "785667227966\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":9999,\"certified\":true,\"terms\":9308,\"core_terms\":4311,\"passes\":1,\"guard\":192,\"word_errors\":9300,\"core_errors\":2,\"pre\":0.0001086,\"word\":0.0017851,\"core\":0.0019572,\"core5\":0.0008044,\"core239\":0.0011528,\"total\":0.0038535,\"block_length\":0,\"factor\":0.0001826,\"coefficients\":0.0002695,\"real\":0.0004734,\"rational\":0.0001188,\"assembly\":0.0008817,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.024798800004646182,
+      "digits": "785667227966",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 9999,
+        "certified": true,
+        "terms": 9308,
+        "core_terms": 4311,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9300,
+        "core_errors": 2,
+        "pre": 0.0001086,
+        "word": 0.0017851,
+        "core": 0.0019572,
+        "core5": 0.0008044,
+        "core239": 0.0011528,
+        "total": 0.0038535,
+        "block_length": 0,
+        "factor": 0.0001826,
+        "coefficients": 0.0002695,
+        "real": 0.0004734,
+        "rational": 0.0001188,
+        "assembly": 0.0008817,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "expected_digits": "785667227966",
+      "kernel_seconds": 0.0038535,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 9999,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "9999"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "785667227\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":7.993858,\"position\":9999,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 8.012966999900527,
+      "digits": "785667227",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 7.993858,
+        "position": 9999,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "785667227",
+      "kernel_seconds": 7.993858,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 9999,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "9999"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "785667227\n",
+      "stderr": "{\"kernel_seconds\":3.672007100,\"position\":9999,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 3.831524300039746,
+      "digits": "785667227",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 3.6720071,
+        "position": 9999,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "785667227",
+      "kernel_seconds": 3.6720071,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 9999,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "9999"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "78566722\n",
+      "stderr": "{\"kernel_seconds\":0.044055800,\"width\":8,\"position\":9999}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.06611100002191961,
+      "digits": "78566722",
+      "computed_width": 8,
+      "stats": {
+        "kernel_seconds": 0.0440558,
+        "width": 8,
+        "position": 9999
+      },
+      "expected_digits": "78566722",
+      "kernel_seconds": 0.0440558,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 9999,
+      "repeat": null,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "9999"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "7\n",
+      "stderr": "{\"kernel_seconds\":7.387175600,\"width\":1,\"position\":9999}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.412469899980351,
+      "digits": "7",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 7.3871756,
+        "width": 1,
+        "position": 9999
+      },
+      "expected_digits": "7",
+      "kernel_seconds": 7.3871756,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 9999,
+      "repeat": null,
+      "verified": false,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "9999"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": null,
+      "timed_out": true,
+      "wall_seconds": 180.02037140005268,
+      "outcome": "timeout"
+    }
+  ],
+  "runs": [
+    {
+      "engine": "weighted",
+      "N": 1000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "1000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257201\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":1000,\"certified\":true,\"terms\":979,\"core_terms\":481,\"passes\":1,\"guard\":192,\"word_errors\":972,\"core_errors\":2,\"pre\":5.09e-05,\"word\":0.0001756,\"core\":0.0002569,\"core5\":0.0001423,\"core239\":0.0001146,\"total\":0.0004852,\"block_length\":0,\"factor\":3.35e-05,\"coefficients\":3.19e-05,\"real\":8.07e-05,\"rational\":1.07e-05,\"assembly\":8.28e-05,\"blocks\":16,\"real_terms\":297,\"forests\":2,\"maximum_pending_bits\":19054}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.022225999971851707,
+      "digits": "938095257201",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 1000,
+        "certified": true,
+        "terms": 979,
+        "core_terms": 481,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 972,
+        "core_errors": 2,
+        "pre": 5.09e-05,
+        "word": 0.0001756,
+        "core": 0.0002569,
+        "core5": 0.0001423,
+        "core239": 0.0001146,
+        "total": 0.0004852,
+        "block_length": 0,
+        "factor": 3.35e-05,
+        "coefficients": 3.19e-05,
+        "real": 8.07e-05,
+        "rational": 1.07e-05,
+        "assembly": 8.28e-05,
+        "blocks": 16,
+        "real_terms": 297,
+        "forests": 2,
+        "maximum_pending_bits": 19054
+      },
+      "expected_digits": "938095257201",
+      "kernel_seconds": 0.0004852,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 1000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":0.0982389,\"position\":1000,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.11821939994115382,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 0.0982389,
+        "position": 1000,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.0982389,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 1000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":0.059985000,\"position\":1000,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.20322470006067306,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.059985,
+        "position": 1000,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.059985,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 1000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":0.000877300,\"width\":9,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.020627900026738644,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0008773,
+        "width": 9,
+        "position": 1000
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.0008773,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 1000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "9\n",
+      "stderr": "{\"kernel_seconds\":0.088667000,\"width\":1,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.1088420000160113,
+      "digits": "9",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 0.088667,
+        "width": 1,
+        "position": 1000
+      },
+      "expected_digits": "9",
+      "kernel_seconds": 0.088667,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 1000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":7.3820645,\"width\":9,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 14.94580169999972,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 7.3820645,
+        "width": 9,
+        "position": 1000
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 7.3820645,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 1000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":0.0985988,\"position\":1000,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.11578150000423193,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 0.0985988,
+        "position": 1000,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.0985988,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 1000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":0.060657100,\"position\":1000,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.199693699949421,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0606571,
+        "position": 1000,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.0606571,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 1000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":0.000876000,\"width\":9,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.01836610003374517,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.000876,
+        "width": 9,
+        "position": 1000
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.000876,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 1000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "9\n",
+      "stderr": "{\"kernel_seconds\":0.089405400,\"width\":1,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.10704470006749034,
+      "digits": "9",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 0.0894054,
+        "width": 1,
+        "position": 1000
+      },
+      "expected_digits": "9",
+      "kernel_seconds": 0.0894054,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 1000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":7.0695025,\"width\":9,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 14.726199600030668,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 7.0695025,
+        "width": 9,
+        "position": 1000
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 7.0695025,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 1000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "1000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257201\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":1000,\"certified\":true,\"terms\":979,\"core_terms\":481,\"passes\":1,\"guard\":192,\"word_errors\":972,\"core_errors\":2,\"pre\":5.05e-05,\"word\":0.0001724,\"core\":0.000255,\"core5\":0.0001407,\"core239\":0.0001143,\"total\":0.0004797,\"block_length\":0,\"factor\":3.39e-05,\"coefficients\":3.18e-05,\"real\":8.07e-05,\"rational\":1.08e-05,\"assembly\":8.13e-05,\"blocks\":16,\"real_terms\":297,\"forests\":2,\"maximum_pending_bits\":19054}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.01755580003373325,
+      "digits": "938095257201",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 1000,
+        "certified": true,
+        "terms": 979,
+        "core_terms": 481,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 972,
+        "core_errors": 2,
+        "pre": 5.05e-05,
+        "word": 0.0001724,
+        "core": 0.000255,
+        "core5": 0.0001407,
+        "core239": 0.0001143,
+        "total": 0.0004797,
+        "block_length": 0,
+        "factor": 3.39e-05,
+        "coefficients": 3.18e-05,
+        "real": 8.07e-05,
+        "rational": 1.08e-05,
+        "assembly": 8.13e-05,
+        "blocks": 16,
+        "real_terms": 297,
+        "forests": 2,
+        "maximum_pending_bits": 19054
+      },
+      "expected_digits": "938095257201",
+      "kernel_seconds": 0.0004797,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 1000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":0.059836100,\"position\":1000,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.1943009999813512,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0598361,
+        "position": 1000,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.0598361,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 1000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":0.000872300,\"width\":9,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.017422999953851104,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0008723,
+        "width": 9,
+        "position": 1000
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.0008723,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 1000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "9\n",
+      "stderr": "{\"kernel_seconds\":0.088799900,\"width\":1,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.10515239997766912,
+      "digits": "9",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 0.0887999,
+        "width": 1,
+        "position": 1000
+      },
+      "expected_digits": "9",
+      "kernel_seconds": 0.0887999,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 1000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"kernel_seconds\":7.0274763,\"width\":9,\"position\":1000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 14.692242400022224,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 7.0274763,
+        "width": 9,
+        "position": 1000
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 7.0274763,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 1000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "1000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257201\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":1000,\"certified\":true,\"terms\":979,\"core_terms\":481,\"passes\":1,\"guard\":192,\"word_errors\":972,\"core_errors\":2,\"pre\":4.91e-05,\"word\":0.0001734,\"core\":0.0002572,\"core5\":0.0001431,\"core239\":0.0001141,\"total\":0.0004814,\"block_length\":0,\"factor\":3.49e-05,\"coefficients\":3.17e-05,\"real\":7.99e-05,\"rational\":1.05e-05,\"assembly\":8.24e-05,\"blocks\":16,\"real_terms\":297,\"forests\":2,\"maximum_pending_bits\":19054}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.018545800005085766,
+      "digits": "938095257201",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 1000,
+        "certified": true,
+        "terms": 979,
+        "core_terms": 481,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 972,
+        "core_errors": 2,
+        "pre": 4.91e-05,
+        "word": 0.0001734,
+        "core": 0.0002572,
+        "core5": 0.0001431,
+        "core239": 0.0001141,
+        "total": 0.0004814,
+        "block_length": 0,
+        "factor": 3.49e-05,
+        "coefficients": 3.17e-05,
+        "real": 7.99e-05,
+        "rational": 1.05e-05,
+        "assembly": 8.24e-05,
+        "blocks": 16,
+        "real_terms": 297,
+        "forests": 2,
+        "maximum_pending_bits": 19054
+      },
+      "expected_digits": "938095257201",
+      "kernel_seconds": 0.0004814,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 1000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "938095257\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":0.0965869,\"position\":1000,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.11403709999285638,
+      "digits": "938095257",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 0.0965869,
+        "position": 1000,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "938095257",
+      "kernel_seconds": 0.0965869,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":7.2624914,\"position\":10000,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.280194899998605,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 7.2624914,
+        "position": 10000,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 7.2624914,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":3.406176400,\"position\":10000,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 3.5440439000958577,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 3.4061764,
+        "position": 10000,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 3.4061764,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":0.041777400,\"width\":9,\"position\":10000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.06729250005446374,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0417774,
+        "width": 9,
+        "position": 10000
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 0.0417774,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "8\n",
+      "stderr": "{\"kernel_seconds\":7.076515200,\"width\":1,\"position\":10000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.094859499949962,
+      "digits": "8",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 7.0765152,
+        "width": 1,
+        "position": 10000
+      },
+      "expected_digits": "8",
+      "kernel_seconds": 7.0765152,
+      "outcome": "verified"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 10000,
+      "repeat": 0,
+      "verified": false,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": null,
+      "timed_out": true,
+      "wall_seconds": 180.01950809999835,
+      "outcome": "timeout"
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001079,\"word\":0.0017457,\"core\":0.0019441,\"core5\":0.0008062,\"core239\":0.0011379,\"total\":0.0038001,\"block_length\":0,\"factor\":0.0001836,\"coefficients\":0.000271,\"real\":0.0004725,\"rational\":0.0001186,\"assembly\":0.0008666,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.023186199949122965,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001079,
+        "word": 0.0017457,
+        "core": 0.0019441,
+        "core5": 0.0008062,
+        "core239": 0.0011379,
+        "total": 0.0038001,
+        "block_length": 0,
+        "factor": 0.0001836,
+        "coefficients": 0.000271,
+        "real": 0.0004725,
+        "rational": 0.0001186,
+        "assembly": 0.0008666,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "expected_digits": "856672279661",
+      "kernel_seconds": 0.0038001,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":3.403295500,\"position\":10000,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 3.543883000034839,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 3.4032955,
+        "position": 10000,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 3.4032955,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":0.041784600,\"width\":9,\"position\":10000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.057715000002644956,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0417846,
+        "width": 9,
+        "position": 10000
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 0.0417846,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "8\n",
+      "stderr": "{\"kernel_seconds\":7.085589500,\"width\":1,\"position\":10000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.102647599996999,
+      "digits": "8",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 7.0855895,
+        "width": 1,
+        "position": 10000
+      },
+      "expected_digits": "8",
+      "kernel_seconds": 7.0855895,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001079,\"word\":0.0017461,\"core\":0.0019395,\"core5\":0.000797,\"core239\":0.0011425,\"total\":0.003796,\"block_length\":0,\"factor\":0.0001836,\"coefficients\":0.0002691,\"real\":0.0004767,\"rational\":0.000113,\"assembly\":0.0008641,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.02156330004800111,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001079,
+        "word": 0.0017461,
+        "core": 0.0019395,
+        "core5": 0.000797,
+        "core239": 0.0011425,
+        "total": 0.003796,
+        "block_length": 0,
+        "factor": 0.0001836,
+        "coefficients": 0.0002691,
+        "real": 0.0004767,
+        "rational": 0.000113,
+        "assembly": 0.0008641,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "expected_digits": "856672279661",
+      "kernel_seconds": 0.003796,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 10000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":7.2947607,\"position\":10000,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.310994599945843,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 7.2947607,
+        "position": 10000,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 7.2947607,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":0.041790300,\"width\":9,\"position\":10000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.05814610002562404,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 0.0417903,
+        "width": 9,
+        "position": 10000
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 0.0417903,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "8\n",
+      "stderr": "{\"kernel_seconds\":7.092487500,\"width\":1,\"position\":10000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.108731199987233,
+      "digits": "8",
+      "computed_width": 1,
+      "stats": {
+        "kernel_seconds": 7.0924875,
+        "width": 1,
+        "position": 10000
+      },
+      "expected_digits": "8",
+      "kernel_seconds": 7.0924875,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "10000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279661\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":10000,\"certified\":true,\"terms\":9309,\"core_terms\":4312,\"passes\":1,\"guard\":192,\"word_errors\":9301,\"core_errors\":2,\"pre\":0.0001069,\"word\":0.0017459,\"core\":0.0019555,\"core5\":0.0008093,\"core239\":0.0011462,\"total\":0.0038106,\"block_length\":0,\"factor\":0.0001821,\"coefficients\":0.0002687,\"real\":0.0004792,\"rational\":0.0001123,\"assembly\":0.0008803,\"blocks\":32,\"real_terms\":2468,\"forests\":2,\"maximum_pending_bits\":145738}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.02089779998641461,
+      "digits": "856672279661",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 10000,
+        "certified": true,
+        "terms": 9309,
+        "core_terms": 4312,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 9301,
+        "core_errors": 2,
+        "pre": 0.0001069,
+        "word": 0.0017459,
+        "core": 0.0019555,
+        "core5": 0.0008093,
+        "core239": 0.0011462,
+        "total": 0.0038106,
+        "block_length": 0,
+        "factor": 0.0001821,
+        "coefficients": 0.0002687,
+        "real": 0.0004792,
+        "rational": 0.0001123,
+        "assembly": 0.0008803,
+        "blocks": 32,
+        "real_terms": 2468,
+        "forests": 2,
+        "maximum_pending_bits": 145738
+      },
+      "expected_digits": "856672279661",
+      "kernel_seconds": 0.0038106,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"computed_width\":9,\"gomaxprocs\":1,\"kernel_seconds\":7.2005949,\"position\":10000,\"warmup\":0,\"warmup_seconds\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.2170914999442175,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "computed_width": 9,
+        "gomaxprocs": 1,
+        "kernel_seconds": 7.2005949,
+        "position": 10000,
+        "warmup": 0,
+        "warmup_seconds": 0
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 7.2005949,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "856672279\n",
+      "stderr": "{\"kernel_seconds\":3.406440200,\"position\":10000,\"width\":9,\"warmup_count\":0,\"warmup_position\":1000,\"warmup_checksum\":0}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 3.5394143000012264,
+      "digits": "856672279",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 3.4064402,
+        "position": 10000,
+        "width": 9,
+        "warmup_count": 0,
+        "warmup_position": 1000,
+        "warmup_checksum": 0
+      },
+      "expected_digits": "856672279",
+      "kernel_seconds": 3.4064402,
+      "outcome": "verified"
+    },
+    {
+      "engine": "java_bellard",
+      "N": 100000,
+      "repeat": 0,
+      "verified": false,
+      "command": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        ".\\tmp\\remaining_extractors_dgl70q03/java_classes",
+        "BppCli",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": null,
+      "timed_out": true,
+      "wall_seconds": 180.01791319996119,
+      "outcome": "timeout"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 100000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "641260024\n",
+      "stderr": "{\"kernel_seconds\":2.378039100,\"width\":9,\"position\":100000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.3980749999172986,
+      "digits": "641260024",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 2.3780391,
+        "width": 9,
+        "position": 100000
+      },
+      "expected_digits": "641260024",
+      "kernel_seconds": 2.3780391,
+      "outcome": "verified"
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 100000,
+      "repeat": 0,
+      "verified": false,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/diy_bellard.exe",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": null,
+      "timed_out": true,
+      "wall_seconds": 180.00241069996264,
+      "outcome": "timeout"
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 100000,
+      "repeat": 0,
+      "verified": false,
+      "command": [
+        "./tmp/remaining_extractors/other/racket/Racket.exe",
+        "./validation/baselines/racket_pidec/cli.rkt",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": null,
+      "timed_out": true,
+      "wall_seconds": 180.01859320001677,
+      "outcome": "timeout"
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 0,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012034,\"word\":0.0198194,\"core\":0.0315311,\"core5\":0.0110466,\"core239\":0.0204845,\"total\":0.0525824,\"block_length\":0,\"factor\":0.0013249,\"coefficients\":0.0025215,\"real\":0.0061184,\"rational\":0.0018681,\"assembly\":0.0193046,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.07191840000450611,
+      "digits": "641260024379",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012034,
+        "word": 0.0198194,
+        "core": 0.0315311,
+        "core5": 0.0110466,
+        "core239": 0.0204845,
+        "total": 0.0525824,
+        "block_length": 0,
+        "factor": 0.0013249,
+        "coefficients": 0.0025215,
+        "real": 0.0061184,
+        "rational": 0.0018681,
+        "assembly": 0.0193046,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      },
+      "expected_digits": "641260024379",
+      "kernel_seconds": 0.0525824,
+      "outcome": "verified"
+    },
+    {
+      "engine": "memes_go",
+      "N": 100000,
+      "repeat": 0,
+      "verified": false,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/memes_go.exe",
+        "--warmup=0",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "",
+      "returncode": null,
+      "timed_out": true,
+      "wall_seconds": 180.0219272999093,
+      "outcome": "timeout"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 100000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "641260024\n",
+      "stderr": "{\"kernel_seconds\":2.375239400,\"width\":9,\"position\":100000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.391577300033532,
+      "digits": "641260024",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 2.3752394,
+        "width": 9,
+        "position": 100000
+      },
+      "expected_digits": "641260024",
+      "kernel_seconds": 2.3752394,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 1,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012066,\"word\":0.0198736,\"core\":0.0318268,\"core5\":0.0111293,\"core239\":0.0206975,\"total\":0.0529373,\"block_length\":0,\"factor\":0.0013387,\"coefficients\":0.00252,\"real\":0.0061202,\"rational\":0.0018922,\"assembly\":0.0195469,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.06968349998351187,
+      "digits": "641260024379",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012066,
+        "word": 0.0198736,
+        "core": 0.0318268,
+        "core5": 0.0111293,
+        "core239": 0.0206975,
+        "total": 0.0529373,
+        "block_length": 0,
+        "factor": 0.0013387,
+        "coefficients": 0.00252,
+        "real": 0.0061202,
+        "rational": 0.0018922,
+        "assembly": 0.0195469,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      },
+      "expected_digits": "641260024379",
+      "kernel_seconds": 0.0529373,
+      "outcome": "verified"
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/weighted.exe",
+        "100000",
+        "--timing",
+        "--guard=192"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "641260024379\n",
+      "stderr": "{\"engine\":\"weighted-machin\",\"N\":100000,\"certified\":true,\"terms\":92611,\"core_terms\":42615,\"passes\":1,\"guard\":192,\"word_errors\":92601,\"core_errors\":2,\"pre\":0.0012308,\"word\":0.0195986,\"core\":0.0318659,\"core5\":0.0111123,\"core239\":0.0207536,\"total\":0.0527245,\"block_length\":0,\"factor\":0.0014705,\"coefficients\":0.0025187,\"real\":0.0061435,\"rational\":0.0018698,\"assembly\":0.0194762,\"blocks\":32,\"real_terms\":24286,\"forests\":2,\"maximum_pending_bits\":1188018}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.06930560001637787,
+      "digits": "641260024379",
+      "computed_width": 12,
+      "stats": {
+        "engine": "weighted-machin",
+        "N": 100000,
+        "certified": true,
+        "terms": 92611,
+        "core_terms": 42615,
+        "passes": 1,
+        "guard": 192,
+        "word_errors": 92601,
+        "core_errors": 2,
+        "pre": 0.0012308,
+        "word": 0.0195986,
+        "core": 0.0318659,
+        "core5": 0.0111123,
+        "core239": 0.0207536,
+        "total": 0.0527245,
+        "block_length": 0,
+        "factor": 0.0014705,
+        "coefficients": 0.0025187,
+        "real": 0.0061435,
+        "rational": 0.0018698,
+        "assembly": 0.0194762,
+        "blocks": 32,
+        "real_terms": 24286,
+        "forests": 2,
+        "maximum_pending_bits": 1188018
+      },
+      "expected_digits": "641260024379",
+      "kernel_seconds": 0.0527245,
+      "outcome": "verified"
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 100000,
+      "repeat": 2,
+      "verified": true,
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/arduino_gourdon.exe",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "641260024\n",
+      "stderr": "{\"kernel_seconds\":2.377272300,\"width\":9,\"position\":100000}\n",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.392897899961099,
+      "digits": "641260024",
+      "computed_width": 9,
+      "stats": {
+        "kernel_seconds": 2.3772723,
+        "width": 9,
+        "position": 100000
+      },
+      "expected_digits": "641260024",
+      "kernel_seconds": 2.3772723,
+      "outcome": "verified"
+    }
+  ],
+  "references": {
+    "54": {
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe",
+        "54"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":54,\"digits\":\"097494459230\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.0454848000081256,
+      "interval": {
+        "N": 54,
+        "digits": "097494459230",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "71": {
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe",
+        "71"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":71,\"digits\":\"062862089986\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021528600016608834,
+      "interval": {
+        "N": 71,
+        "digits": "062862089986",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "1001": {
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe",
+        "1001"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":1001,\"digits\":\"380952572010\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.022784600034356117,
+      "interval": {
+        "N": 1001,
+        "digits": "380952572010",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "9999": {
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe",
+        "9999"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":9999,\"digits\":\"785667227966\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.02252470003440976,
+      "interval": {
+        "N": 9999,
+        "digits": "785667227966",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "1000": {
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe",
+        "1000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":1000,\"digits\":\"938095257201\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021196600049734116,
+      "interval": {
+        "N": 1000,
+        "digits": "938095257201",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "10000": {
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe",
+        "10000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":10000,\"digits\":\"856672279661\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021524600102566183,
+      "interval": {
+        "N": 10000,
+        "digits": "856672279661",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    },
+    "100000": {
+      "command": [
+        ".\\tmp\\remaining_extractors_dgl70q03/mpfr.exe",
+        "100000"
+      ],
+      "cwd": ".",
+      "stdin": null,
+      "stdout": "{\"N\":100000,\"digits\":\"641260024379\",\"guard_bits\":128,\"method\":\"MPFR directed-rounding enclosure\"}\n",
+      "stderr": "",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.05291540001053363,
+      "interval": {
+        "N": 100000,
+        "digits": "641260024379",
+        "guard_bits": 128,
+        "method": "MPFR directed-rounding enclosure"
+      }
+    }
+  },
+  "summary": [
+    {
+      "engine": "weighted",
+      "N": 1000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        12
+      ],
+      "wall_seconds": {
+        "median": 0.018545800005085766,
+        "min": 0.01755580003373325,
+        "max": 0.022225999971851707
+      },
+      "kernel_seconds": {
+        "median": 0.0004814,
+        "min": 0.0004797,
+        "max": 0.0004852
+      }
+    },
+    {
+      "engine": "memes_go",
+      "N": 1000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 0.11578150000423193,
+        "min": 0.11403709999285638,
+        "max": 0.11821939994115382
+      },
+      "kernel_seconds": {
+        "median": 0.0982389,
+        "min": 0.0965869,
+        "max": 0.0985988
+      }
+    },
+    {
+      "engine": "java_bellard",
+      "N": 1000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 0.199693699949421,
+        "min": 0.1943009999813512,
+        "max": 0.20322470006067306
+      },
+      "kernel_seconds": {
+        "median": 0.059985,
+        "min": 0.0598361,
+        "max": 0.0606571
+      }
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 1000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 0.01836610003374517,
+        "min": 0.017422999953851104,
+        "max": 0.020627900026738644
+      },
+      "kernel_seconds": {
+        "median": 0.000876,
+        "min": 0.0008723,
+        "max": 0.0008773
+      }
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 1000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        1
+      ],
+      "wall_seconds": {
+        "median": 0.10704470006749034,
+        "min": 0.10515239997766912,
+        "max": 0.1088420000160113
+      },
+      "kernel_seconds": {
+        "median": 0.0887999,
+        "min": 0.088667,
+        "max": 0.0894054
+      }
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 1000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 14.726199600030668,
+        "min": 14.692242400022224,
+        "max": 14.94580169999972
+      },
+      "kernel_seconds": {
+        "median": 7.0695025,
+        "min": 7.0274763,
+        "max": 7.3820645
+      }
+    },
+    {
+      "engine": "weighted",
+      "N": 10000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        12
+      ],
+      "wall_seconds": {
+        "median": 0.02156330004800111,
+        "min": 0.02089779998641461,
+        "max": 0.023186199949122965
+      },
+      "kernel_seconds": {
+        "median": 0.0038001,
+        "min": 0.003796,
+        "max": 0.0038106
+      }
+    },
+    {
+      "engine": "memes_go",
+      "N": 10000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 7.280194899998605,
+        "min": 7.2170914999442175,
+        "max": 7.310994599945843
+      },
+      "kernel_seconds": {
+        "median": 7.2624914,
+        "min": 7.2005949,
+        "max": 7.2947607
+      }
+    },
+    {
+      "engine": "java_bellard",
+      "N": 10000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 3.543883000034839,
+        "min": 3.5394143000012264,
+        "max": 3.5440439000958577
+      },
+      "kernel_seconds": {
+        "median": 3.4061764,
+        "min": 3.4032955,
+        "max": 3.4064402
+      }
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 10000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 0.05814610002562404,
+        "min": 0.057715000002644956,
+        "max": 0.06729250005446374
+      },
+      "kernel_seconds": {
+        "median": 0.0417846,
+        "min": 0.0417774,
+        "max": 0.0417903
+      }
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 10000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        1
+      ],
+      "wall_seconds": {
+        "median": 7.102647599996999,
+        "min": 7.094859499949962,
+        "max": 7.108731199987233
+      },
+      "kernel_seconds": {
+        "median": 7.0855895,
+        "min": 7.0765152,
+        "max": 7.0924875
+      }
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 10000,
+      "attempts": 1,
+      "verified_samples": 0,
+      "outcomes": [
+        "timeout"
+      ],
+      "computed_widths": []
+    },
+    {
+      "engine": "weighted",
+      "N": 100000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        12
+      ],
+      "wall_seconds": {
+        "median": 0.06968349998351187,
+        "min": 0.06930560001637787,
+        "max": 0.07191840000450611
+      },
+      "kernel_seconds": {
+        "median": 0.0527245,
+        "min": 0.0525824,
+        "max": 0.0529373
+      }
+    },
+    {
+      "engine": "memes_go",
+      "N": 100000,
+      "attempts": 1,
+      "verified_samples": 0,
+      "outcomes": [
+        "timeout"
+      ],
+      "computed_widths": []
+    },
+    {
+      "engine": "java_bellard",
+      "N": 100000,
+      "attempts": 1,
+      "verified_samples": 0,
+      "outcomes": [
+        "timeout"
+      ],
+      "computed_widths": []
+    },
+    {
+      "engine": "arduino_gourdon",
+      "N": 100000,
+      "attempts": 3,
+      "verified_samples": 3,
+      "outcomes": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "computed_widths": [
+        9
+      ],
+      "wall_seconds": {
+        "median": 2.392897899961099,
+        "min": 2.391577300033532,
+        "max": 2.3980749999172986
+      },
+      "kernel_seconds": {
+        "median": 2.3772723,
+        "min": 2.3752394,
+        "max": 2.3780391
+      }
+    },
+    {
+      "engine": "diy_bellard",
+      "N": 100000,
+      "attempts": 1,
+      "verified_samples": 0,
+      "outcomes": [
+        "timeout"
+      ],
+      "computed_widths": []
+    },
+    {
+      "engine": "racket_pidec",
+      "N": 100000,
+      "attempts": 1,
+      "verified_samples": 0,
+      "outcomes": [
+        "timeout"
+      ],
+      "computed_widths": []
+    }
+  ],
+  "method": "Sequential fresh child processes on one inherited logical-CPU affinity; rotating engine order. Wall time includes process/runtime startup and output. Kernel fields are separately labeled. Prechecks warm file caches but each runtime process is fresh. Every completed output checked against MPFR outside the extractor. Timeouts are censored observations, never fabricated medians.",
+  "environment": {
+    "GOMAXPROCS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "phase": "benchmark",
+  "current": {
+    "engine": "arduino_gourdon",
+    "N": 100000,
+    "repeat": 2
+  },
+  "updated_utc": "2026-10-26T02:32:28.775337+00:00",
+  "file_sha256_before": {
+    "C:\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "ff139cfe956709283f7b70a06af8bc8bb9d1c3bef60ec1bc8d363c91351cfeb2",
+    "C:\\msys64\\ucrt64\\bin\\libgmp-10.dll": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+    "C:\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "b563feecd50808924f93c9c2cb495bafa3b8ac50f5c9ca55f9f730afa002886c",
+    "C:\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "b881beb5ed7e3413283ab94f24ab25cd47ed27127774867ae105642ff2fc2e47",
+    "C:\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "d9a58184f6bb27936ef03c3a3286950e4aa61c66a9f74dfa94a532b1433b368d",
+    "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "c7844629395e7813508fc9bb58c068ca9240a04d6d8529db0a75b6efc53590e7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\java.exe": "f01cac9c21a57d4d630ec8cf4fbecc51c6eafdb18d55a4734c0791e5b068d833",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\javac.exe": "7d5164cf687c147e10e9c5621f480313b539fd0cf338a58efaee310a16ea25d7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\server\\jvm.dll": "a7f8bd63bfc24477fb3ee5aee0d25d1bb02cf1f79ad1b359d331ce8b903e093b",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\lib\\modules": "2a1f9cce4e3985b284b6aaa7205abe048879af56d2b523b9bb59f68557d73db9",
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\remaining_extractors\\go\\toolchain\\go\\bin\\go.exe": "83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d",
+    ".\\tmp\\remaining_extractors\\other\\racket\\Racket.exe": "f2a6b0965bd92507e94120ab2940f17729ce7094ba05fa3bf47d610c6a510336",
+    ".\\tmp\\remaining_extractors_dgl70q03\\arduino_gourdon.exe": "bc2aec44c931741e8b54efee79da52c33cea9b6ce3a35021e84ae74f2ed97cde",
+    ".\\tmp\\remaining_extractors_dgl70q03\\diy_bellard.exe": "2b3473ea275b8094d29532ffd4518fbf0961d45d926c55298e15c82ae28e13ec",
+    ".\\tmp\\remaining_extractors_dgl70q03\\java_classes\\Bpp.class": "1b3e89e3767611834f33757e65ca1bc5d20377f261c2b756d029237c1863266b",
+    ".\\tmp\\remaining_extractors_dgl70q03\\java_classes\\BppCli.class": "30b74191e78a3d25e3b039b81a8226b3d78db66752a57478ff8303a8bac173cb",
+    ".\\tmp\\remaining_extractors_dgl70q03\\memes_go.exe": "052f85af92003b36f30ed50152ad4628cfb1343d5432a296d99c8ca6333dcf93",
+    ".\\tmp\\remaining_extractors_dgl70q03\\mpfr.exe": "25c218b2d153689d985ecf76cefb539357ec91418ed7e5b68dd00814e6fe95c0",
+    ".\\tmp\\remaining_extractors_dgl70q03\\weighted.exe": "cfe5dc90e5f34f718cfe8df0c29f5f17d7ca663dc81a61ec87fd8aa32c481b3f",
+    ".\\validation\\baselines\\arduino_pidec\\desktop.cpp": "366b09614fae43a5e005859e967f7479e3d143e462360f4a9166867c7e8c5e4f",
+    ".\\validation\\baselines\\arduino_pidec\\prepare.py": "47ab137d4ca274bce969e6c18f28e79ce693b1b952a141f23d2b8a355495eb28",
+    ".\\validation\\baselines\\arduino_pidec\\provenance.json": "6eb55931f3441fbe0b56dde1a644547ee25796fdf0f0ef11eb54570ff6d93acd",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\LICENSE": "2cd4ee7efcc17326c1cf1813a65a0023c82f783d22cf92f02b0c1796e6142a5c",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\main.cpp": "625c7a755d01401665b49ac27543f7f15bf9ee29d464286308881f2660ca1ee8",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\README.md": "aee0fc37da763cf3a3bc48fb5b0de6e065dd2f3466d69e43bc70d79a6dc94d00",
+    ".\\validation\\baselines\\diy_bellard\\desktop.cpp": "0ce56dd5947dab48c85b7d02f3e1c2d02d418a1a789f1ab3efc38af1ffbc74de",
+    ".\\validation\\baselines\\diy_bellard\\prepare.py": "1f77efef64d589bdc649eee6ef7cae15952858f7b2c870da778c5fe20842762b",
+    ".\\validation\\baselines\\diy_bellard\\provenance.json": "6d48433af7af98beaaf247ceadfd27ee51dc8e7122c6285b1207de2c8539c94a",
+    ".\\validation\\baselines\\diy_bellard\\upstream\\LICENSE": "7a831473de787f4c2b962ae394be4ecfda617ab73a326f43b1d70b50c88ccf91",
+    ".\\validation\\baselines\\diy_bellard\\upstream\\PiDayMIDISequencer.ino": "148f4be4af82a934a482b7ebf805e60837c908f241d1fbf848208aee967bbe4d",
+    ".\\validation\\baselines\\java_bellard\\Bpp.java": "0a793f8c46eb6c01f43b6399e596bcf8c6fc6e239b7f9013bfb94b98f9d67fc9",
+    ".\\validation\\baselines\\java_bellard\\BppCli.java": "8d7860e88b7d8147f519fe87b2f379d9de6a093972b6d58dab199a16f6278a4d",
+    ".\\validation\\baselines\\java_bellard\\provenance.json": "c62c2e3678c4eed9dfde5ccdab945e8c81d89e68c34e97fb654e2b466d868d08",
+    ".\\validation\\baselines\\java_bellard\\README.md": "f2b0cbe62598d57930b42d4840919d6b13f4366f8a537789e0d803880c1facec",
+    ".\\validation\\baselines\\java_bellard\\README.upstream.md": "64bc5c32c61a4990ff5be28788af164c5994b4246af8710314eba31a1e738694",
+    ".\\validation\\baselines\\memes_pi\\cmd\\decimal-window\\main.go": "71b1a5f39bf6cb126aa3b8f7bcf19bad1d641e45cbf168daadba39734307ed36",
+    ".\\validation\\baselines\\memes_pi\\go.mod": "0bb1df039b1cb3b0a384feee6db6e9a2e8e0f62eacfe28993d62a14928a220e3",
+    ".\\validation\\baselines\\memes_pi\\go.mod.upstream": "3cbadd870e8d7a3440427a3566306b80b5af649c01fe12ee0e4ad2a9e8a34198",
+    ".\\validation\\baselines\\memes_pi\\go.sum": "ba551710c6d15856b97d4eac89a63df7aa1ff2a7bbf68430335e220d04ec6fee",
+    ".\\validation\\baselines\\memes_pi\\go.sum.upstream": "d5f118c644139467f5b24563bc9123d20435b99e6eefbadc83b39c581014a49b",
+    ".\\validation\\baselines\\memes_pi\\LICENSE": "96e9fe9d56fcdeeb7b1d31be56de3b090f4d0cad8f7c68c1dd619a84bcbe6761",
+    ".\\validation\\baselines\\memes_pi\\pi.go": "bb5985f1ccd8aea1adc1cb287d9958b1daee83891493bed4763e8599ba8520e7",
+    ".\\validation\\baselines\\memes_pi\\provenance.json": "83518b90db51a41e9cd424b1b57fcd69bca315eb210deea08cc8dd46dbc4303e",
+    ".\\validation\\baselines\\memes_pi\\README.md": "c9b72960c1313351a5a9c2c761f32ba83d472190cb4b69d18457ab6864f12f92",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\.golangci.yaml": "bc994eeea684dac8bad3b5b77b97f5be1da5fa634be280de446cd758deaf4181",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\CHANGELOG.md": "b42d6d5d5b223141009b572cc1dd85373f5173b466f624194ebec31e803e6005",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context.go": "f6cfef95b6e3a080551a40e2c24a9fb4577cbbf0362d42a9ccca1ef33cb19a1f",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context_noslog.go": "91d1498d8a84605f8f8e47099cf9c88b0ee83f56144490e0da7983fa600d9f5a",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context_slog.go": "82d65edb4fc6d9c364d663431e706c4fb45922c67b5cb8e6c653edd82234b9ee",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\CONTRIBUTING.md": "51d092b88ea1e94f7691d3af881838159cf7e5966b9d5fd13261c8b30775507f",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\discard.go": "720e772ee384154b4b3b4aef0d764332eeb731f8dac7a8e4175adc9a7bf63268",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\logr.go": "cce9b9499b3111c29e6cc9a816618b4af3a70fa6d44667134215477191f976bc",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\README.md": "4a180987c4e756ca00c842f1f1b474eb148bd07d47154e858d998d2dd1ccb9b4",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\SECURITY.md": "1caa1873a28c8c973d0726487b737fc0737c4ed79ac3df4b2963842e4d1785f6",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\sloghandler.go": "4c700ef7443140b8338df5a7463b40954bbeba1b8d1106d3c36abd126050f8f0",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\slogr.go": "b7094c50e8ebe87e6a4241d7efcd6de097520e4bab9a135e06305645c4b758db",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\slogsink.go": "a10143d1b668499a9a38f553849e3bc2e77aef51a9a136991e8d14581ecbef96",
+    ".\\validation\\baselines\\memes_pi\\vendor\\modules.txt": "ddc7f2345a77ab4ba4b8c921a5ccc7979e9ecefb641b48f1d73dcaddd63fad64",
+    ".\\validation\\baselines\\racket_pidec\\cli.rkt": "f29e423464c3f96e3fe40ca8dbeb7cf3aca18a5b1035e208d456dd3886ad6116",
+    ".\\validation\\baselines\\racket_pidec\\compiled\\cli_rkt.dep": "afaff2650445aa3fc184406c56064bce246a577d9889978b6f4a0538178fe1cd",
+    ".\\validation\\baselines\\racket_pidec\\compiled\\cli_rkt.zo": "eed451cce81e282dba48663ae709f734b80916a715406be3bb1a2e4a47e56def",
+    ".\\validation\\baselines\\racket_pidec\\prepare_provenance.py": "f598add9b791ba53d002b5de537df6b45a845e9043f9413f8d30fd67915e4d1e",
+    ".\\validation\\baselines\\racket_pidec\\provenance.json": "73d768d0537870a7dddf3ac8d6d5a44c78cfdafeee08cda6c4ba99ea5cd648ec",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\compiled\\main_rkt.dep": "d525f2ef42d972edd97d3964d0bd1c28cd0988d83e2de376fd38aff339ead0b5",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\compiled\\main_rkt.zo": "17a2d6a6b149f76f7872520d0af676e33bea22e81a6b86817dd9db4da7f5b99b",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\info.rkt": "167989ba6ab829f9090aeda692af7477c903f87dc90f168dca38ccbd98fcb791",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\LICENSE": "7a25a92c70d204a088a50a7a8d049b8f3b90278ec187125f5c20953c65cc817a",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\main.rkt": "24d2384d8a824276f3778454905ee219972384aa08a75b86e1c5b99b746a4b25",
+    ".\\validation\\compare_remaining_extractors.py": "cda8019ab24d55a921a9bc214074174bd734c884d6c9c3e914d6755c2bfebe5c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142",
+    ".\\validation\\remaining_extractors_manifest_2026-10-25.json": "62d3b71d13c9de7477e5e9ed2c513e3d797dc87e5bd0d374ec4834b843ec908e"
+  },
+  "affinity": {
+    "logical_processor": 2,
+    "previous_mask": 65535,
+    "mask": 4,
+    "method": "Windows parent process affinity, inherited by fresh child processes",
+    "parallel_execution_capacity": 1
+  },
+  "file_sha256_after": {
+    "C:\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "ff139cfe956709283f7b70a06af8bc8bb9d1c3bef60ec1bc8d363c91351cfeb2",
+    "C:\\msys64\\ucrt64\\bin\\libgmp-10.dll": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+    "C:\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "b563feecd50808924f93c9c2cb495bafa3b8ac50f5c9ca55f9f730afa002886c",
+    "C:\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "b881beb5ed7e3413283ab94f24ab25cd47ed27127774867ae105642ff2fc2e47",
+    "C:\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "d9a58184f6bb27936ef03c3a3286950e4aa61c66a9f74dfa94a532b1433b368d",
+    "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "c7844629395e7813508fc9bb58c068ca9240a04d6d8529db0a75b6efc53590e7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\java.exe": "f01cac9c21a57d4d630ec8cf4fbecc51c6eafdb18d55a4734c0791e5b068d833",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\javac.exe": "7d5164cf687c147e10e9c5621f480313b539fd0cf338a58efaee310a16ea25d7",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\bin\\server\\jvm.dll": "a7f8bd63bfc24477fb3ee5aee0d25d1bb02cf1f79ad1b359d331ce8b903e093b",
+    "C:\\Program Files\\Microsoft\\jdk-11.0.16.101-hotspot\\lib\\modules": "2a1f9cce4e3985b284b6aaa7205abe048879af56d2b523b9bb59f68557d73db9",
+    ".\\decimal_extract_weighted_machin.cpp": "7f84ecc227eff3cc012c0300fd06045591cb4c097986ad0b4bd071d52902c5b2",
+    ".\\tmp\\remaining_extractors\\go\\toolchain\\go\\bin\\go.exe": "83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d",
+    ".\\tmp\\remaining_extractors\\other\\racket\\Racket.exe": "f2a6b0965bd92507e94120ab2940f17729ce7094ba05fa3bf47d610c6a510336",
+    ".\\tmp\\remaining_extractors_dgl70q03\\arduino_gourdon.exe": "bc2aec44c931741e8b54efee79da52c33cea9b6ce3a35021e84ae74f2ed97cde",
+    ".\\tmp\\remaining_extractors_dgl70q03\\diy_bellard.exe": "2b3473ea275b8094d29532ffd4518fbf0961d45d926c55298e15c82ae28e13ec",
+    ".\\tmp\\remaining_extractors_dgl70q03\\java_classes\\Bpp.class": "1b3e89e3767611834f33757e65ca1bc5d20377f261c2b756d029237c1863266b",
+    ".\\tmp\\remaining_extractors_dgl70q03\\java_classes\\BppCli.class": "30b74191e78a3d25e3b039b81a8226b3d78db66752a57478ff8303a8bac173cb",
+    ".\\tmp\\remaining_extractors_dgl70q03\\memes_go.exe": "052f85af92003b36f30ed50152ad4628cfb1343d5432a296d99c8ca6333dcf93",
+    ".\\tmp\\remaining_extractors_dgl70q03\\mpfr.exe": "25c218b2d153689d985ecf76cefb539357ec91418ed7e5b68dd00814e6fe95c0",
+    ".\\tmp\\remaining_extractors_dgl70q03\\weighted.exe": "cfe5dc90e5f34f718cfe8df0c29f5f17d7ca663dc81a61ec87fd8aa32c481b3f",
+    ".\\validation\\baselines\\arduino_pidec\\desktop.cpp": "366b09614fae43a5e005859e967f7479e3d143e462360f4a9166867c7e8c5e4f",
+    ".\\validation\\baselines\\arduino_pidec\\prepare.py": "47ab137d4ca274bce969e6c18f28e79ce693b1b952a141f23d2b8a355495eb28",
+    ".\\validation\\baselines\\arduino_pidec\\provenance.json": "6eb55931f3441fbe0b56dde1a644547ee25796fdf0f0ef11eb54570ff6d93acd",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\LICENSE": "2cd4ee7efcc17326c1cf1813a65a0023c82f783d22cf92f02b0c1796e6142a5c",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\main.cpp": "625c7a755d01401665b49ac27543f7f15bf9ee29d464286308881f2660ca1ee8",
+    ".\\validation\\baselines\\arduino_pidec\\upstream\\README.md": "aee0fc37da763cf3a3bc48fb5b0de6e065dd2f3466d69e43bc70d79a6dc94d00",
+    ".\\validation\\baselines\\diy_bellard\\desktop.cpp": "0ce56dd5947dab48c85b7d02f3e1c2d02d418a1a789f1ab3efc38af1ffbc74de",
+    ".\\validation\\baselines\\diy_bellard\\prepare.py": "1f77efef64d589bdc649eee6ef7cae15952858f7b2c870da778c5fe20842762b",
+    ".\\validation\\baselines\\diy_bellard\\provenance.json": "6d48433af7af98beaaf247ceadfd27ee51dc8e7122c6285b1207de2c8539c94a",
+    ".\\validation\\baselines\\diy_bellard\\upstream\\LICENSE": "7a831473de787f4c2b962ae394be4ecfda617ab73a326f43b1d70b50c88ccf91",
+    ".\\validation\\baselines\\diy_bellard\\upstream\\PiDayMIDISequencer.ino": "148f4be4af82a934a482b7ebf805e60837c908f241d1fbf848208aee967bbe4d",
+    ".\\validation\\baselines\\java_bellard\\Bpp.java": "0a793f8c46eb6c01f43b6399e596bcf8c6fc6e239b7f9013bfb94b98f9d67fc9",
+    ".\\validation\\baselines\\java_bellard\\BppCli.java": "8d7860e88b7d8147f519fe87b2f379d9de6a093972b6d58dab199a16f6278a4d",
+    ".\\validation\\baselines\\java_bellard\\provenance.json": "c62c2e3678c4eed9dfde5ccdab945e8c81d89e68c34e97fb654e2b466d868d08",
+    ".\\validation\\baselines\\java_bellard\\README.md": "f2b0cbe62598d57930b42d4840919d6b13f4366f8a537789e0d803880c1facec",
+    ".\\validation\\baselines\\java_bellard\\README.upstream.md": "64bc5c32c61a4990ff5be28788af164c5994b4246af8710314eba31a1e738694",
+    ".\\validation\\baselines\\memes_pi\\cmd\\decimal-window\\main.go": "71b1a5f39bf6cb126aa3b8f7bcf19bad1d641e45cbf168daadba39734307ed36",
+    ".\\validation\\baselines\\memes_pi\\go.mod": "0bb1df039b1cb3b0a384feee6db6e9a2e8e0f62eacfe28993d62a14928a220e3",
+    ".\\validation\\baselines\\memes_pi\\go.mod.upstream": "3cbadd870e8d7a3440427a3566306b80b5af649c01fe12ee0e4ad2a9e8a34198",
+    ".\\validation\\baselines\\memes_pi\\go.sum": "ba551710c6d15856b97d4eac89a63df7aa1ff2a7bbf68430335e220d04ec6fee",
+    ".\\validation\\baselines\\memes_pi\\go.sum.upstream": "d5f118c644139467f5b24563bc9123d20435b99e6eefbadc83b39c581014a49b",
+    ".\\validation\\baselines\\memes_pi\\LICENSE": "96e9fe9d56fcdeeb7b1d31be56de3b090f4d0cad8f7c68c1dd619a84bcbe6761",
+    ".\\validation\\baselines\\memes_pi\\pi.go": "bb5985f1ccd8aea1adc1cb287d9958b1daee83891493bed4763e8599ba8520e7",
+    ".\\validation\\baselines\\memes_pi\\provenance.json": "83518b90db51a41e9cd424b1b57fcd69bca315eb210deea08cc8dd46dbc4303e",
+    ".\\validation\\baselines\\memes_pi\\README.md": "c9b72960c1313351a5a9c2c761f32ba83d472190cb4b69d18457ab6864f12f92",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\.golangci.yaml": "bc994eeea684dac8bad3b5b77b97f5be1da5fa634be280de446cd758deaf4181",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\CHANGELOG.md": "b42d6d5d5b223141009b572cc1dd85373f5173b466f624194ebec31e803e6005",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context.go": "f6cfef95b6e3a080551a40e2c24a9fb4577cbbf0362d42a9ccca1ef33cb19a1f",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context_noslog.go": "91d1498d8a84605f8f8e47099cf9c88b0ee83f56144490e0da7983fa600d9f5a",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\context_slog.go": "82d65edb4fc6d9c364d663431e706c4fb45922c67b5cb8e6c653edd82234b9ee",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\CONTRIBUTING.md": "51d092b88ea1e94f7691d3af881838159cf7e5966b9d5fd13261c8b30775507f",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\discard.go": "720e772ee384154b4b3b4aef0d764332eeb731f8dac7a8e4175adc9a7bf63268",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\logr.go": "cce9b9499b3111c29e6cc9a816618b4af3a70fa6d44667134215477191f976bc",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\README.md": "4a180987c4e756ca00c842f1f1b474eb148bd07d47154e858d998d2dd1ccb9b4",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\SECURITY.md": "1caa1873a28c8c973d0726487b737fc0737c4ed79ac3df4b2963842e4d1785f6",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\sloghandler.go": "4c700ef7443140b8338df5a7463b40954bbeba1b8d1106d3c36abd126050f8f0",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\slogr.go": "b7094c50e8ebe87e6a4241d7efcd6de097520e4bab9a135e06305645c4b758db",
+    ".\\validation\\baselines\\memes_pi\\vendor\\github.com\\go-logr\\logr\\slogsink.go": "a10143d1b668499a9a38f553849e3bc2e77aef51a9a136991e8d14581ecbef96",
+    ".\\validation\\baselines\\memes_pi\\vendor\\modules.txt": "ddc7f2345a77ab4ba4b8c921a5ccc7979e9ecefb641b48f1d73dcaddd63fad64",
+    ".\\validation\\baselines\\racket_pidec\\cli.rkt": "f29e423464c3f96e3fe40ca8dbeb7cf3aca18a5b1035e208d456dd3886ad6116",
+    ".\\validation\\baselines\\racket_pidec\\compiled\\cli_rkt.dep": "afaff2650445aa3fc184406c56064bce246a577d9889978b6f4a0538178fe1cd",
+    ".\\validation\\baselines\\racket_pidec\\compiled\\cli_rkt.zo": "eed451cce81e282dba48663ae709f734b80916a715406be3bb1a2e4a47e56def",
+    ".\\validation\\baselines\\racket_pidec\\prepare_provenance.py": "f598add9b791ba53d002b5de537df6b45a845e9043f9413f8d30fd67915e4d1e",
+    ".\\validation\\baselines\\racket_pidec\\provenance.json": "73d768d0537870a7dddf3ac8d6d5a44c78cfdafeee08cda6c4ba99ea5cd648ec",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\compiled\\main_rkt.dep": "d525f2ef42d972edd97d3964d0bd1c28cd0988d83e2de376fd38aff339ead0b5",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\compiled\\main_rkt.zo": "17a2d6a6b149f76f7872520d0af676e33bea22e81a6b86817dd9db4da7f5b99b",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\info.rkt": "167989ba6ab829f9090aeda692af7477c903f87dc90f168dca38ccbd98fcb791",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\LICENSE": "7a25a92c70d204a088a50a7a8d049b8f3b90278ec187125f5c20953c65cc817a",
+    ".\\validation\\baselines\\racket_pidec\\upstream\\main.rkt": "24d2384d8a824276f3778454905ee219972384aa08a75b86e1c5b99b746a4b25",
+    ".\\validation\\compare_remaining_extractors.py": "cda8019ab24d55a921a9bc214074174bd734c884d6c9c3e914d6755c2bfebe5c",
+    ".\\validation\\mpfr_window_interval.cpp": "6bab1b2677888dd70f12a0ca3f0b653326bab2b3b8c0b6efd64a274cc3c36142",
+    ".\\validation\\remaining_extractors_manifest_2026-10-25.json": "62d3b71d13c9de7477e5e9ed2c513e3d797dc87e5bd0d374ec4834b843ec908e"
+  },
+  "control_verified": true,
+  "completed_utc": "2026-10-26T02:32:31.315975+00:00"
+}

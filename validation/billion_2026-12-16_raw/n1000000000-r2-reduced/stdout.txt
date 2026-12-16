@@ -1,0 +1,122 @@
+Running from console...
+
+Checking processor/OS features...
+
+Required Features:
+    x64, ABM, BMI1, BMI2, ADX,
+    SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2,
+    AVX, FMA3, AVX2
+
+
+
+Reading Hardware Topology...
+
+Logical Cores:
+    0-15
+
+Physical Cores:
+    even{0-14}
+
+NUMA Node 0:
+    0-15
+
+Scheduling Group 0:
+    0-15
+
+
+
+
+
+Custom Compute a Constant
+
+  1     Constant:   Pi
+  2     Algorithm:  Chudnovsky (1988) (reduced memory)
+
+  3     Decimal Digits:         1,000,000,011
+  4     Hexadecimal Digits:     830,482,033 (Disabled)
+
+  5     Digit Output:           Digit Output Disabled
+  6     Verify Output:          Disabled
+
+  7     Computation Mode:       Ram Only
+  8     Multi-Threading:        Push Pool  ->  16 / ? / 16  (all cores)
+
+  9     Logical Memory Needed:  4.56 GiB     WinAPI VirtualAlloc()
+        Logical Disk Needed:     0 bytes  +   0 bytes for output
+
+ 20/21  Load/Save Configuration File
+
+  0     Start Computation!
+
+
+There is insufficient available physical memory.
+
+Insufficient memory may lead to virtual memory thrashing which can cause severe
+performance degradation and/or system unresponsiveness.
+
+Press any key to continue . . . 
+
+Unable to acquire the permission, "SeLockMemoryPrivilege".
+Large pages and page locking may not be possible.
+
+Expect larger performance penalties from Meltdown mitigation.
+
+
+Constant:   Pi
+Algorithm:  Chudnovsky (1988) (reduced memory)
+
+Decimal Digits:       1,000,000,011
+Hexadecimal Digits:   830,482,033 (Disabled)
+
+Computation Mode:     Ram Only
+Multi-Threading:      Push Pool  ->  16 / ? / 16  (all cores)
+
+Start Time: Wed Dec 16 02:12:58 2026
+
+Working Memory...  4.55 GiB  (locked, spread: 100%/1)
+Twiddle Tables...  13.9 MiB  (locked, spread: 100%/1)
+
+Begin Computation:
+
+Series CommonP2B3...  70,513,682 terms  (Expansion Factor = 2.699)
+Time:    48.167 seconds  ( 0.803 minutes )
+Large Division...
+Time:    2.537 seconds  ( 0.042 minutes )
+InvSqrt(10005)...
+Time:    1.586 seconds  ( 0.026 minutes )
+Large Multiply...
+Time:    1.224 seconds  ( 0.020 minutes )
+
+Pi:  53.607 seconds  ( 0.893 minutes )
+
+Processing Hexadecimal Digits:
+Time:    0.026 seconds  ( 0.000 minutes )
+Base Converting:
+Time:    3.934 seconds  ( 0.066 minutes )
+Processing Decimal Digits:
+Time:    0.034 seconds  ( 0.001 minutes )
+
+Start Time: Wed Dec 16 02:12:58 2026
+End Time:   Wed Dec 16 02:13:58 2026
+
+Total Computation Time:     57.541 seconds  ( 0.959 minutes )
+Start-to-End Wall Time:     59.811 seconds  ( 0.997 minutes )
+
+CPU Utilization:         1160.48 %  +   19.20 % kernel overhead
+Multi-core Efficiency:     72.53 %  +    1.20 % kernel overhead
+
+Last Decimal Digits:  Pi
+7139868209 3196353628 2046127557 1517139511 5275045519  :  1,000,000,000
+6438831196 4
+
+Spot Check: Good through 1,000,000,000
+
+Program:              y-cruncher v0.8.7 Build 9547-icx
+Tuning Profile:       Windows/19-ZN2 ~ Kagari => Kagari (20241028)
+Processor(s):         AMD Ryzen 7 5700 
+Topology:             16 threads / 8 cores / 1 socket / 1 NUMA node
+Physical Memory:      34,359,738,368 (32.0 GiB)
+Est. CPU Frequency:   4,442,915,983 Hz
+
+Validation File: Pi - 20261216-021359.txt
+

@@ -1,0 +1,382 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "physical_cores": 8.0,
+  "logical_processors": 16.0,
+  "affinity": "0xFFFF",
+  "system_mask": "0xFFFF",
+  "tasks": 1,
+  "rounds": 2,
+  "priority": "Normal",
+  "omp_num_threads": "1",
+  "rest_seconds_before_each": 0.75,
+  "pair_only": false,
+  "protocol": "Fresh processes, empty working directories and no cache flush. Shuffle positions each round. Every relative order occurs equally often at each position. Compare 12 digits from each engine. Kagari computes through N+11. Individual samples only.",
+  "files": {
+    "band": "extract_gaussian_bands.exe",
+    "shared": "extract_gaussian_shared.exe",
+    "decimal": "tmp\\ycruncher\\y-cruncher v0.8.7.9547b\\Binaries\\19-ZN2 ~ Kagari.exe",
+    "harness": "validation\\compare_gaussian_bands.ps1",
+    "decimal_extract_band.cpp": "decimal_extract_band.cpp",
+    "decimal_band_power.hpp": "decimal_band_power.hpp",
+    "decimal_band_fraction.hpp": "decimal_band_fraction.hpp",
+    "decimal_band_row.hpp": "decimal_band_row.hpp",
+    "decimal_band_euler.hpp": "decimal_band_euler.hpp",
+    "decimal_gaussian_class.hpp": "decimal_gaussian_class.hpp",
+    "decimal_gaussian_events.hpp": "decimal_gaussian_events.hpp",
+    "decimal_gaussian_packets.hpp": "decimal_gaussian_packets.hpp",
+    "build_gaussian_bands.ps1": "build_gaussian_bands.ps1"
+  },
+  "sha256": {
+    "band": "A3AAA96B2913A24AB4D8E22301D64E6AE4B2B0EF7E19A1E5D8768A6BF5418335",
+    "shared": "D6BBA2735F153098FA94F2992278E94C7818F1691C849D743D9A7EED6870ED58",
+    "decimal": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "harness": "B0F62AF06C7A47E0B42458801FF47AE69D7588611DD1A17C3154FB3E793F09D0",
+    "decimal_extract_band.cpp": "E2D5B4CE8DE794D4BE7BB352E7F430DC609CA3C52747F4E92C5F93407A220A7A",
+    "decimal_band_power.hpp": "55502377B11CA449A1F05FDF2B253F3E331E60BA2982274E11AD5A559DF46CE4",
+    "decimal_band_fraction.hpp": "B051EB5E597AF4D707EFD828D5D4CEC8786418CCA236AB73408F6544E22ED946",
+    "decimal_band_row.hpp": "9953C93BF2CEAB9A389B299DB423F9E3CB5ECB2C8B82AC29D7846631657A118E",
+    "decimal_band_euler.hpp": "EC86771A9A7D7DC8D97F37932C1BF19E41C03FCB4A6A38AC0E7F20EED32B0B8A",
+    "decimal_gaussian_class.hpp": "A3D6B28483D111CFDFAC4A1F4C1AE6EDED96701A1B309DC676C901013E7DD6D4",
+    "decimal_gaussian_events.hpp": "818F788099FA08416724DD0BB4D21C77A82E46F06C550C5F83DB8181C42B0F56",
+    "decimal_gaussian_packets.hpp": "1DE43E9CAB89303101CBF84148396E62C1954455603EDD606A373D4118FA9BE8",
+    "build_gaussian_bands.ps1": "B3F5CF01D114E18E4C204EAE5CCFCDFCBD30BD1ABAE9CA7F66109102369A556E"
+  },
+  "schedule": [
+    {
+      "N": 1000000,
+      "round": 1,
+      "order": [
+        "decimal",
+        "band",
+        "shared"
+      ]
+    },
+    {
+      "N": 1000000,
+      "round": 2,
+      "order": [
+        "shared",
+        "band",
+        "decimal"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "N": 1000000,
+      "digits": "130927562832",
+      "trials": [
+        {
+          "round": 1,
+          "order": [
+            "decimal",
+            "band",
+            "shared"
+          ],
+          "status": "matched",
+          "decimal": {
+            "binary_key": "decimal",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:1",
+              "-PF:none"
+            ],
+            "omp_num_threads": "1",
+            "raw_dir": "gaussian_final_2026-12-16_raw\\n1000000-r1-decimal",
+            "status": "ok",
+            "error": null,
+            "exit_code": 0,
+            "process_ms": 876.6233,
+            "affinity": "0xFFFF",
+            "system_mask": "0xFFFF",
+            "policy_samples": 8,
+            "priority": "Normal",
+            "started_utc": "2026-12-16T06:11:58.4055489Z",
+            "cpu_ms": 718.75,
+            "user_ms": 593.75,
+            "kernel_ms": 125.0,
+            "peak_MiB": 36.85546875,
+            "commit_MiB": 28.37109375,
+            "digits": "130927562832",
+            "displayed_seconds": "0.109",
+            "compute_ms": 109.0,
+            "pi_ms": 98.0,
+            "inside_wall_ms": 163.0,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "worker": "19-ZN2 ~ Kagari",
+            "decimal_places": 1000011,
+            "algorithm": "Chudnovsky",
+            "mode": "ram",
+            "hex_enabled": false,
+            "digit_files": false,
+            "output_verify": false,
+            "task_decomposition": 1,
+            "framework": "none",
+            "logical_cpus": null,
+            "threading_mode": "None (No Multi-threading)  ->  1 / ?",
+            "raw_sha256": {
+              "stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+              "stdout.txt": "AF8A837FDD3B5B8E9CC7AF598C3122EA3EEFA271E3BC3BF157B407AD7462EF32",
+              "work\\Pi - 20261216-011159.txt": "00039938C361E119E6D2C508EBDE80ED3310E8541A95145D35E654B5165BABAD"
+            }
+          },
+          "band": {
+            "binary_key": "band",
+            "args": [
+              "1000000"
+            ],
+            "omp_num_threads": "1",
+            "raw_dir": "gaussian_final_2026-12-16_raw\\n1000000-r1-band",
+            "status": "ok",
+            "error": null,
+            "exit_code": 0,
+            "process_ms": 4718.7203,
+            "affinity": "0xFFFF",
+            "system_mask": "0xFFFF",
+            "policy_samples": 44,
+            "priority": "Normal",
+            "started_utc": "2026-12-16T06:12:00.1423432Z",
+            "cpu_ms": 4671.875,
+            "user_ms": 4390.625,
+            "kernel_ms": 281.25,
+            "peak_MiB": 11.8828125,
+            "commit_MiB": 7.15234375,
+            "digits": "130927562832",
+            "compute_ms": 4676.8836,
+            "stats": {
+              "compute_ms": 4676.8836,
+              "passes": 1.0,
+              "magnifications": 0.0,
+              "last_guard": 96.0,
+              "block_width": 40008.0,
+              "power_bits": 800009.0,
+              "power_chunks": 3.0,
+              "packets": 45.0,
+              "shared_bands": 0.0,
+              "blocks": 175.0,
+              "restored": 126.0,
+              "cleared_rows": 32.0,
+              "max_packet_den_bits": 1282333.0
+            },
+            "raw_sha256": {
+              "stderr.txt": "F3E26D3C4A792A9F83898F851B262E5B0105973CE3992E1C592F37E2D7F7FBBD",
+              "stdout.txt": "64B274BFEF20EDD94C77BD0CFFB719B281D3DF6A91A5A27F02063AB4453C3088"
+            }
+          },
+          "shared": {
+            "binary_key": "shared",
+            "args": [
+              "1000000"
+            ],
+            "omp_num_threads": "1",
+            "raw_dir": "gaussian_final_2026-12-16_raw\\n1000000-r1-shared",
+            "status": "ok",
+            "error": null,
+            "exit_code": 0,
+            "process_ms": 7278.7868,
+            "affinity": "0xFFFF",
+            "system_mask": "0xFFFF",
+            "policy_samples": 66,
+            "priority": "Normal",
+            "started_utc": "2026-12-16T06:12:05.7805318Z",
+            "cpu_ms": 7093.75,
+            "user_ms": 6562.5,
+            "kernel_ms": 531.25,
+            "peak_MiB": 17.328125,
+            "commit_MiB": 13.69921875,
+            "digits": "130927562832",
+            "compute_ms": 7115.4625,
+            "stats": {
+              "compute_ms": 7115.4625,
+              "passes": 1.0,
+              "magnifications": 0.0,
+              "last_guard": 96.0,
+              "block_width": 40008.0,
+              "power_bits": 800009.0,
+              "power_chunks": 3.0,
+              "packets": 137.0,
+              "shared_bands": 4.0,
+              "blocks": 175.0,
+              "restored": 126.0,
+              "cleared_rows": 32.0,
+              "max_packet_den_bits": 737846.0
+            },
+            "raw_sha256": {
+              "stderr.txt": "45C4724CDCD7F894E81BCF287337CCA0133C05486176606493CB9BDA63DFB26E",
+              "stdout.txt": "64B274BFEF20EDD94C77BD0CFFB719B281D3DF6A91A5A27F02063AB4453C3088"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "order": [
+            "shared",
+            "band",
+            "decimal"
+          ],
+          "status": "matched",
+          "shared": {
+            "binary_key": "shared",
+            "args": [
+              "1000000"
+            ],
+            "omp_num_threads": "1",
+            "raw_dir": "gaussian_final_2026-12-16_raw\\n1000000-r2-shared",
+            "status": "ok",
+            "error": null,
+            "exit_code": 0,
+            "process_ms": 7138.6092,
+            "affinity": "0xFFFF",
+            "system_mask": "0xFFFF",
+            "policy_samples": 66,
+            "priority": "Normal",
+            "started_utc": "2026-12-16T06:12:13.7329328Z",
+            "cpu_ms": 7078.125,
+            "user_ms": 6875.0,
+            "kernel_ms": 203.125,
+            "peak_MiB": 17.32421875,
+            "commit_MiB": 13.69921875,
+            "digits": "130927562832",
+            "compute_ms": 7098.8153,
+            "stats": {
+              "compute_ms": 7098.8153,
+              "passes": 1.0,
+              "magnifications": 0.0,
+              "last_guard": 96.0,
+              "block_width": 40008.0,
+              "power_bits": 800009.0,
+              "power_chunks": 3.0,
+              "packets": 137.0,
+              "shared_bands": 4.0,
+              "blocks": 175.0,
+              "restored": 126.0,
+              "cleared_rows": 32.0,
+              "max_packet_den_bits": 737846.0
+            },
+            "raw_sha256": {
+              "stderr.txt": "5CD428C2CC8A3303337C6F9FFD8F7EA627502B88A3A217CC6E6D08DC9786839B",
+              "stdout.txt": "64B274BFEF20EDD94C77BD0CFFB719B281D3DF6A91A5A27F02063AB4453C3088"
+            }
+          },
+          "band": {
+            "binary_key": "band",
+            "args": [
+              "1000000"
+            ],
+            "omp_num_threads": "1",
+            "raw_dir": "gaussian_final_2026-12-16_raw\\n1000000-r2-band",
+            "status": "ok",
+            "error": null,
+            "exit_code": 0,
+            "process_ms": 5180.3351,
+            "affinity": "0xFFFF",
+            "system_mask": "0xFFFF",
+            "policy_samples": 48,
+            "priority": "Normal",
+            "started_utc": "2026-12-16T06:12:21.6648543Z",
+            "cpu_ms": 5125.0,
+            "user_ms": 4968.75,
+            "kernel_ms": 156.25,
+            "peak_MiB": 11.99609375,
+            "commit_MiB": 7.3671875,
+            "digits": "130927562832",
+            "compute_ms": 5141.1139,
+            "stats": {
+              "compute_ms": 5141.1139,
+              "passes": 1.0,
+              "magnifications": 0.0,
+              "last_guard": 96.0,
+              "block_width": 40008.0,
+              "power_bits": 800009.0,
+              "power_chunks": 3.0,
+              "packets": 45.0,
+              "shared_bands": 0.0,
+              "blocks": 175.0,
+              "restored": 126.0,
+              "cleared_rows": 32.0,
+              "max_packet_den_bits": 1282333.0
+            },
+            "raw_sha256": {
+              "stderr.txt": "4A94C1142A61888C66D252A800B522971C160B73DEBD9C6B82EA211D537D8F88",
+              "stdout.txt": "64B274BFEF20EDD94C77BD0CFFB719B281D3DF6A91A5A27F02063AB4453C3088"
+            }
+          },
+          "decimal": {
+            "binary_key": "decimal",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:1",
+              "-PF:none"
+            ],
+            "omp_num_threads": "1",
+            "raw_dir": "gaussian_final_2026-12-16_raw\\n1000000-r2-decimal",
+            "status": "ok",
+            "error": null,
+            "exit_code": 0,
+            "process_ms": 815.7597,
+            "affinity": "0xFFFF",
+            "system_mask": "0xFFFF",
+            "policy_samples": 8,
+            "priority": "Normal",
+            "started_utc": "2026-12-16T06:12:27.6359525Z",
+            "cpu_ms": 718.75,
+            "user_ms": 656.25,
+            "kernel_ms": 62.5,
+            "peak_MiB": 36.515625,
+            "commit_MiB": 27.83984375,
+            "digits": "130927562832",
+            "displayed_seconds": "0.109",
+            "compute_ms": 109.0,
+            "pi_ms": 98.0,
+            "inside_wall_ms": 161.0,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)",
+            "worker": "19-ZN2 ~ Kagari",
+            "decimal_places": 1000011,
+            "algorithm": "Chudnovsky",
+            "mode": "ram",
+            "hex_enabled": false,
+            "digit_files": false,
+            "output_verify": false,
+            "task_decomposition": 1,
+            "framework": "none",
+            "logical_cpus": null,
+            "threading_mode": "None (No Multi-threading)  ->  1 / ?",
+            "raw_sha256": {
+              "stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+              "stdout.txt": "1639B4299E02DDAED0B782FFB28A4E7CCFE872B57683377D1B074FDB0DA22BD1",
+              "work\\Pi - 20261216-011228.txt": "49E43FBE8211744037498399B32B10DB6CAF002573AA990998AEE48D234A899A"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "status": "complete",
+  "changed_inputs": []
+}

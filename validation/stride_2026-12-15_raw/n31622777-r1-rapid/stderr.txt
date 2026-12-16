@@ -1,0 +1,1 @@
+{"engine":"rapid","certified":true,"N":31622777,"threads":16,"guard":96,"passes":1,"paired":true,"K":2229889,"P":105048736,"tree":0.7075574,"root":0.5216365,"ratio":0.1820882,"product":0.0009896,"total":0.8941017}

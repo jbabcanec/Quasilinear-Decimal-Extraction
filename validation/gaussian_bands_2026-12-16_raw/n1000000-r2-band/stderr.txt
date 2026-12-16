@@ -1,0 +1,1 @@
+compute_ms=5949.6742 passes=1 magnifications=0 last_guard=96 block_width=40008 power_bits=800009 power_chunks=3 packets=45 blocks=175 restored=126 cleared_rows=32 max_packet_den_bits=1282333

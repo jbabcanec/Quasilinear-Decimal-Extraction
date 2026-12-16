@@ -1,0 +1,9 @@
+972 powers and 5768 digits passed
+9900 exact residue checks and overflow rejection passed
+21969 row checks and invalid-index rejection passed
+460 exact Euler fractions, 239 shared modular rows passed
+148 exact blocks, 140 restored, 11725 prime hits, 636 multi-prime classes, 5020 Gaussian updates, both block gaps checked
+1441 cases, 60401 bands, 340444 events, 20870 multi-prime events passed
+693 certified MPFR windows (0 grouped), 222 retries, 13 positive and 12 negative boundary cases, 504 integer recoveries, 756 projections, 8 general power windows passed
+693 certified MPFR windows (49 grouped), 223 retries, 13 positive and 13 negative boundary cases, 504 integer recoveries, 756 projections, 8 general power windows passed
+8 invalid requests rejected

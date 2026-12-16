@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "compiler_directory": "C:/msys64/ucrt64/bin",
+  "engines": {
+    "weighted": {
+      "sources": [
+        "decimal_extract_weighted_machin.cpp"
+      ],
+      "runtime_files": [
+        "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+        "C:/msys64/ucrt64/bin/libgmp-10.dll",
+        "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+        "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+        "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+        "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+      ],
+      "build": [
+        [
+          "C:/msys64/ucrt64/bin/g++.exe",
+          "-O3",
+          "-march=native",
+          "-fwrapv",
+          "-ffp-contract=off",
+          "-std=c++17",
+          "{root}/decimal_extract_weighted_machin.cpp",
+          "-lgmpxx",
+          "-lgmp",
+          "-o",
+          "{build_dir}/weighted.exe"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/weighted.exe"
+      ],
+      "run": [
+        "{build_dir}/weighted.exe",
+        "{N}",
+        "--timing",
+        "--guard=192"
+      ],
+      "width": 12,
+      "kernel_field": "total"
+    },
+    "java_bellard": {
+      "sources": [
+        "validation/baselines/java_bellard/Bpp.java",
+        "validation/baselines/java_bellard/BppCli.java",
+        "validation/baselines/java_bellard/provenance.json",
+        "validation/baselines/java_bellard/README.md",
+        "validation/baselines/java_bellard/README.upstream.md"
+      ],
+      "runtime_files": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/server/jvm.dll",
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/lib/modules"
+      ],
+      "directories": [
+        "{build_dir}/java_classes"
+      ],
+      "build": [
+        [
+          "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/javac.exe",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "{build_dir}/java_classes",
+          "{root}/validation/baselines/java_bellard/Bpp.java",
+          "{root}/validation/baselines/java_bellard/BppCli.java"
+        ]
+      ],
+      "artifacts": [
+        "{build_dir}/java_classes"
+      ],
+      "run": [
+        "C:/Program Files/Microsoft/jdk-11.0.16.101-hotspot/bin/java.exe",
+        "-XX:ActiveProcessorCount=1",
+        "-XX:+UseSerialGC",
+        "-Xbatch",
+        "-cp",
+        "{build_dir}/java_classes",
+        "BppCli",
+        "{N}",
+        "--warmup=1",
+        "--warmup-position={N}"
+      ],
+      "width": 9,
+      "kernel_field": "kernel_seconds"
+    }
+  },
+  "reference": {
+    "sources": [
+      "validation/mpfr_window_interval.cpp"
+    ],
+    "runtime_files": [
+      "C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+      "C:/msys64/ucrt64/bin/libgmp-10.dll",
+      "C:/msys64/ucrt64/bin/libgmpxx-4.dll",
+      "C:/msys64/ucrt64/bin/libmpfr-6.dll",
+      "C:/msys64/ucrt64/bin/libstdc++-6.dll",
+      "C:/msys64/ucrt64/bin/libwinpthread-1.dll"
+    ],
+    "build": [
+      [
+        "C:/msys64/ucrt64/bin/g++.exe",
+        "-O3",
+        "-march=native",
+        "-fwrapv",
+        "-ffp-contract=off",
+        "-std=c++17",
+        "{root}/validation/mpfr_window_interval.cpp",
+        "-lmpfr",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        "{build_dir}/mpfr.exe"
+      ]
+    ],
+    "artifacts": [
+      "{build_dir}/mpfr.exe"
+    ],
+    "run": [
+      "{build_dir}/mpfr.exe",
+      "{N}"
+    ]
+  },
+  "category": "Direct decimal window without precomputed digits or full-prefix approximation; all child execution confined to one logical CPU. Desktop adaptations labeled explicitly; returned widths preserved.",
+  "protocol_note": "Supplemental JIT check: each fresh Java process calls the unchanged extractor once at the target position as a discarded warmup, then repeats that same position for the reported kernel time. No earlier digit position is requested, no digits are reused, and no cache is added. Full-process wall time includes both computations and JVM startup. Compare Java kernel_seconds with weighted total only as an explicitly labeled kernel comparison; do not substitute this for the primary cold-process benchmark.",
+  "primary_manifest": "remaining_extractors_manifest_2026-10-25.json"
+}

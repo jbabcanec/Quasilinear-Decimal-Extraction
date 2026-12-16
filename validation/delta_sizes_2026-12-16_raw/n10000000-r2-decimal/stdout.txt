@@ -1,0 +1,115 @@
+Running from console...
+
+Checking processor/OS features...
+
+Required Features:
+    x64, ABM, BMI1, BMI2, ADX,
+    SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2,
+    AVX, FMA3, AVX2
+
+
+
+Reading Hardware Topology...
+
+Logical Cores:
+    0-15
+
+Physical Cores:
+    even{0-14}
+
+NUMA Node 0:
+    0-15
+
+Scheduling Group 0:
+    0-15
+
+
+
+
+
+Custom Compute a Constant
+
+  1     Constant:   Pi
+  2     Algorithm:  Chudnovsky (1988)
+
+  3     Decimal Digits:         10,000,011
+  4     Hexadecimal Digits:     8,304,830 (Disabled)
+
+  5     Digit Output:           Digit Output Disabled
+  6     Verify Output:          Disabled
+
+  7     Computation Mode:       Ram Only
+  8     Multi-Threading:        Push Pool  ->  16 / ? / 16  (all cores)
+
+  9     Logical Memory Needed:   120 MiB     WinAPI VirtualAlloc()
+        Logical Disk Needed:     0 bytes  +   0 bytes for output
+
+ 20/21  Load/Save Configuration File
+
+  0     Start Computation!
+
+
+Unable to acquire the permission, "SeLockMemoryPrivilege".
+Large pages and page locking may not be possible.
+
+Expect larger performance penalties from Meltdown mitigation.
+
+
+Constant:   Pi
+Algorithm:  Chudnovsky (1988)
+
+Decimal Digits:       10,000,011
+Hexadecimal Digits:   8,304,830 (Disabled)
+
+Computation Mode:     Ram Only
+Multi-Threading:      Push Pool  ->  16 / ? / 16  (all cores)
+
+Start Time: Wed Dec 16 01:56:18 2026
+
+Working Memory...   108 MiB  (locked, spread: 100%/1)
+Twiddle Tables...  13.9 MiB  (locked, spread: 100%/1)
+
+Begin Computation:
+
+Series CommonP2B3...  705,150 terms  (Expansion Factor = 2.276)
+Time:    0.211 seconds  ( 0.004 minutes )
+Large Division...
+Time:    0.020 seconds  ( 0.000 minutes )
+InvSqrt(10005)...
+Time:    0.013 seconds  ( 0.000 minutes )
+Large Multiply...
+Time:    0.008 seconds  ( 0.000 minutes )
+
+Pi:  0.252 seconds  ( 0.004 minutes )
+
+Processing Hexadecimal Digits:
+Time:    0.000 seconds  ( 0.000 minutes )
+Base Converting:
+Time:    0.021 seconds  ( 0.000 minutes )
+Processing Decimal Digits:
+Time:    0.001 seconds  ( 0.000 minutes )
+
+Start Time: Wed Dec 16 01:56:18 2026
+End Time:   Wed Dec 16 01:56:18 2026
+
+Total Computation Time:     0.273 seconds  ( 0.005 minutes )
+Start-to-End Wall Time:     0.341 seconds  ( 0.006 minutes )
+
+CPU Utilization:          790.49 %  +  315.05 % kernel overhead
+Multi-core Efficiency:     49.41 %  +   19.69 % kernel overhead
+
+Last Decimal Digits:  Pi
+6532655319 4060999469 7873338106 3171948173 5348955897  :  10,000,000
+2591513361 2
+
+Spot Check: Good through 10,000,000
+
+Program:              y-cruncher v0.8.7 Build 9547-icx
+Tuning Profile:       Windows/19-ZN2 ~ Kagari => Kagari (20241028)
+Processor(s):         AMD Ryzen 7 5700 
+Topology:             16 threads / 8 cores / 1 socket / 1 NUMA node
+Physical Memory:      34,359,738,368 (32.0 GiB)
+Est. CPU Frequency:   3,859,029,005 Hz
+
+Validation File: Pi - 20261216-015618.txt
+

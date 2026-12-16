@@ -1,0 +1,1005 @@
+{
+  "processor": "AMD Ryzen 7 5700",
+  "omp_num_threads": "1",
+  "rest_seconds_at_100M": 5,
+  "protocol": "Three-way rotation using separate new processes and empty working directories. No saved digits or prime tables, no OS cache flush. Each requests 16 threads. The y-cruncher Kagari worker computes through N+11 using Chudnovsky in RAM including conversion, optional verification off, no hex and no digit files. Verify all 12 digits. Compute and process times in ms, peak working set and private commit in MiB. For N>=100M rest before every timed program, outside the timer.",
+  "files": {
+    "candidate": "./extract_halves.exe",
+    "decimal": "tmp/ycruncher/y-cruncher v0.8.7.9547b/Binaries/19-ZN2 ~ Kagari.exe",
+    "harness": ".\\validation\\compare_cold.ps1",
+    "decimal_extract_three_term.cpp": "decimal_extract_three_term.cpp",
+    "decimal_extract_euler5.hpp": "decimal_extract_euler5.hpp",
+    "decimal_extract_fused_core.hpp": "decimal_extract_fused_core.hpp",
+    "decimal_extract_radix.hpp": "decimal_extract_radix.hpp",
+    "decimal_extract_workers.hpp": "decimal_extract_workers.hpp",
+    "decimal_extract_direct_words.hpp": "decimal_extract_direct_words.hpp",
+    "band": "./extract_window.exe",
+    "comparison": ".\\validation\\compare_halves.ps1",
+    "decimal_extract_window.cpp": "decimal_extract_window.cpp",
+    "decimal_window_split.hpp": "decimal_window_split.hpp",
+    "decimal_window_edges.hpp": "decimal_window_edges.hpp",
+    "decimal_window_band.hpp": "decimal_window_band.hpp",
+    "decimal_extract_halves.cpp": "decimal_extract_halves.cpp",
+    "decimal_halves_split.hpp": "decimal_halves_split.hpp",
+    "decimal_halves_factors.hpp": "decimal_halves_factors.hpp"
+  },
+  "sha256": {
+    "candidate": "998AD490E9ADB3856CD83E1A9C6A27B45536BD168D15081F18EC9AB574E38734",
+    "decimal": "6C245A9C26D269C5BA3F66D92E91B3ABEA41743727996C29FE5BEE07E290FE01",
+    "harness": "FE070FCB8B1190D737DD38C32098840EAF2B963AEC19F6966DDD3875D8AE1676",
+    "decimal_extract_three_term.cpp": "8ADC68C26D44D815C14E10AF1E7E5042D71D1432EB862B216919DBA092B07027",
+    "decimal_extract_euler5.hpp": "6C885EBF20F57A209D99CBA28CC58AC86EF7FB15B82AFBC04C1256B8D85A0C1A",
+    "decimal_extract_fused_core.hpp": "B77CE0A563B6ABDE3C9988C256271F657CC712C13F44DBAD0D05612B533FFE1B",
+    "decimal_extract_radix.hpp": "D561E187B9895ADBA6B22C6622D6CB3D9BD271AB5B5DBA7A39AF724D27020F1B",
+    "decimal_extract_workers.hpp": "AD18BBF279B1BD27853F992D5079427C5C718BEA4DB730DF87991A8F0179AA0F",
+    "decimal_extract_direct_words.hpp": "65ED789F7E6A0BF308E8736583266686C0117033A24421BF4192F479F5786E47",
+    "band": "2D87F7B1445B20EA5A651234DB68E825E8B3DC15C942EAA34E33A6A5FF87ABFB",
+    "comparison": "56062AFD8CAC0E171C9CDBD7B6A79D7AD234429BDDD3FC16220A58C2C53E155C",
+    "decimal_extract_window.cpp": "84649C4EE1462010E216BC92337F3436C8B3CD71850BD00F6FDAB9B0E19233F1",
+    "decimal_window_split.hpp": "8F2F48F0AAF1A425CC42518F4A792E47C3D413FA1EDE8C31BFB46A3A577B35A8",
+    "decimal_window_edges.hpp": "8D19CC47193E73AD09B4BB90588D944C22A457CD9ADF47880764E0852A777E99",
+    "decimal_window_band.hpp": "27C5B1E336164D5F7634AAF950C6165E8E85F1C97DDB5B88417704EB3EAFBBBB",
+    "decimal_extract_halves.cpp": "ED250D0529F7FF816A22DCD3EEBD275502895803CA985FEC9AC0743D5E46DBE7",
+    "decimal_halves_split.hpp": "D7C47E2BCB85C485AA987D7534E372E91AA6FB99C3C5A6C2B9037D47F042FB20",
+    "decimal_halves_factors.hpp": "291F5C2A6EBDBDA41CA3518982749F6E1116AF1A78A1197669CE15CA3C3E0C30"
+  },
+  "runs": [
+    {
+      "N": 1000000,
+      "digits": "130927562832",
+      "trials": [
+        {
+          "order": [
+            "halves",
+            "decimal",
+            "band"
+          ],
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 45.3708,
+            "process_ms": 105.4277,
+            "peak_MiB": 39.32421875,
+            "commit_MiB": 179.5078125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.02882,
+              "root": 0.0275945,
+              "ratio": 0.0120235,
+              "product": 0.0001844,
+              "total": 0.0453708
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 29.0,
+            "compute_ms": 34.0,
+            "inside_wall_ms": 106.0,
+            "process_ms": 862.0811,
+            "peak_MiB": 67.83984375,
+            "commit_MiB": 58.00390625,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "band": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 46.0984,
+            "process_ms": 106.4514,
+            "peak_MiB": 43.578125,
+            "commit_MiB": 183.92578125,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 1000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 70686,
+              "P": 3322144,
+              "den_bits": 4090165,
+              "tree": 0.0330156,
+              "root": 0.0317536,
+              "ratio": 0.0085253,
+              "product": 0.0002004,
+              "total": 0.0460984
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "band",
+            "halves"
+          ],
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 41.0,
+            "compute_ms": 45.0,
+            "inside_wall_ms": 118.0,
+            "process_ms": 777.7349,
+            "peak_MiB": 67.8359375,
+            "commit_MiB": 58.0078125,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "band": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 54.5094,
+            "process_ms": 107.7618,
+            "peak_MiB": 39.9140625,
+            "commit_MiB": 180.06640625,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 1000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 70686,
+              "P": 3322144,
+              "den_bits": 4090165,
+              "tree": 0.0379138,
+              "root": 0.0338082,
+              "ratio": 0.0117832,
+              "product": 0.0001853,
+              "total": 0.0545094
+            }
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 57.639,
+            "process_ms": 111.1093,
+            "peak_MiB": 40.2265625,
+            "commit_MiB": 180.7421875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0353607,
+              "root": 0.0338803,
+              "ratio": 0.0126099,
+              "product": 0.0001906,
+              "total": 0.057639
+            }
+          }
+        },
+        {
+          "order": [
+            "band",
+            "halves",
+            "decimal"
+          ],
+          "band": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 37.3628,
+            "process_ms": 82.9725,
+            "peak_MiB": 43.70703125,
+            "commit_MiB": 184.1640625,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 1000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 70686,
+              "P": 3322144,
+              "den_bits": 4090165,
+              "tree": 0.0282952,
+              "root": 0.0276365,
+              "ratio": 0.0055245,
+              "product": 0.0001128,
+              "total": 0.0373628
+            }
+          },
+          "halves": {
+            "digits": "130927562832",
+            "args": [
+              "1000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 45.260099999999994,
+            "process_ms": 89.2999,
+            "peak_MiB": 39.9375,
+            "commit_MiB": 180.1484375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 1000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 70785,
+              "P": 3322144,
+              "tree": 0.0274254,
+              "root": 0.0297595,
+              "ratio": 0.0135352,
+              "product": 0.0001866,
+              "total": 0.0452601
+            }
+          },
+          "decimal": {
+            "digits": "130927562832",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:1000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 34.0,
+            "compute_ms": 38.0,
+            "inside_wall_ms": 110.0,
+            "process_ms": 822.5354,
+            "peak_MiB": 67.8359375,
+            "commit_MiB": 58.02734375,
+            "spot_check_to": 1000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        }
+      ],
+      "summary": {
+        "halves": {
+          "samples": 3,
+          "median_compute_ms": 45.3708,
+          "median_process_ms": 105.4277,
+          "median_peak_MiB": 39.9375,
+          "max_peak_MiB": 40.2265625,
+          "median_commit_MiB": 180.1484375,
+          "max_commit_MiB": 180.7421875
+        },
+        "decimal": {
+          "samples": 3,
+          "median_compute_ms": 38.0,
+          "median_process_ms": 822.5354,
+          "median_peak_MiB": 67.8359375,
+          "max_peak_MiB": 67.83984375,
+          "median_commit_MiB": 58.0078125,
+          "max_commit_MiB": 58.02734375,
+          "median_inside_wall_ms": 110.0,
+          "median_pi_ms": 34.0
+        },
+        "band": {
+          "samples": 3,
+          "median_compute_ms": 46.0984,
+          "median_process_ms": 106.4514,
+          "median_peak_MiB": 43.578125,
+          "max_peak_MiB": 43.70703125,
+          "median_commit_MiB": 183.92578125,
+          "max_commit_MiB": 184.1640625
+        }
+      }
+    },
+    {
+      "N": 10000000,
+      "digits": "725915133612",
+      "trials": [
+        {
+          "order": [
+            "halves",
+            "decimal",
+            "band"
+          ],
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 414.8451,
+            "process_ms": 473.775,
+            "peak_MiB": 221.2734375,
+            "commit_MiB": 355.84375,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.2968231,
+              "root": 0.3304333,
+              "ratio": 0.1126545,
+              "product": 0.0004946,
+              "total": 0.4148451
+            }
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 317.0,
+            "compute_ms": 338.0,
+            "inside_wall_ms": 433.0,
+            "process_ms": 1123.5231,
+            "peak_MiB": 136.3046875,
+            "commit_MiB": 126.3671875,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "band": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 395.435,
+            "process_ms": 449.3216,
+            "peak_MiB": 250.078125,
+            "commit_MiB": 383.89453125,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 10000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 706799,
+              "P": 33219488,
+              "den_bits": 40899021,
+              "tree": 0.2998497,
+              "root": 0.3308314,
+              "ratio": 0.0918937,
+              "product": 0.0004005,
+              "total": 0.395435
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "band",
+            "halves"
+          ],
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 325.0,
+            "compute_ms": 360.0,
+            "inside_wall_ms": 445.0,
+            "process_ms": 1097.5827,
+            "peak_MiB": 136.4609375,
+            "commit_MiB": 126.4296875,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "band": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 419.9401,
+            "process_ms": 485.0128,
+            "peak_MiB": 258.24609375,
+            "commit_MiB": 430.23046875,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 10000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 706799,
+              "P": 33219488,
+              "den_bits": 40899021,
+              "tree": 0.3271593,
+              "root": 0.3892307,
+              "ratio": 0.0870958,
+              "product": 0.0005531,
+              "total": 0.4199401
+            }
+          },
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 422.933,
+            "process_ms": 493.8004,
+            "peak_MiB": 202.953125,
+            "commit_MiB": 337.07421875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.3117479,
+              "root": 0.2817044,
+              "ratio": 0.1045592,
+              "product": 0.0005928,
+              "total": 0.422933
+            }
+          }
+        },
+        {
+          "order": [
+            "band",
+            "halves",
+            "decimal"
+          ],
+          "band": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 459.1839,
+            "process_ms": 534.6616,
+            "peak_MiB": 246.109375,
+            "commit_MiB": 386.65234375,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 10000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 706799,
+              "P": 33219488,
+              "den_bits": 40899021,
+              "tree": 0.3408529,
+              "root": 0.3575893,
+              "ratio": 0.1115172,
+              "product": 0.0005242,
+              "total": 0.4591839
+            }
+          },
+          "halves": {
+            "digits": "725915133612",
+            "args": [
+              "10000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 407.51169999999996,
+            "process_ms": 469.1945,
+            "peak_MiB": 218.7890625,
+            "commit_MiB": 353.703125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 10000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 706817,
+              "P": 33219488,
+              "tree": 0.2987613,
+              "root": 0.2945715,
+              "ratio": 0.1046259,
+              "product": 0.0006475,
+              "total": 0.4075117
+            }
+          },
+          "decimal": {
+            "digits": "725915133612",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:10000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 354.0,
+            "compute_ms": 381.0,
+            "inside_wall_ms": 480.0,
+            "process_ms": 1188.6157,
+            "peak_MiB": 136.3828125,
+            "commit_MiB": 126.40625,
+            "spot_check_to": 10000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        }
+      ],
+      "summary": {
+        "halves": {
+          "samples": 3,
+          "median_compute_ms": 414.8451,
+          "median_process_ms": 473.775,
+          "median_peak_MiB": 218.7890625,
+          "max_peak_MiB": 221.2734375,
+          "median_commit_MiB": 353.703125,
+          "max_commit_MiB": 355.84375
+        },
+        "decimal": {
+          "samples": 3,
+          "median_compute_ms": 360.0,
+          "median_process_ms": 1123.5231,
+          "median_peak_MiB": 136.3828125,
+          "max_peak_MiB": 136.4609375,
+          "median_commit_MiB": 126.40625,
+          "max_commit_MiB": 126.4296875,
+          "median_inside_wall_ms": 445.0,
+          "median_pi_ms": 325.0
+        },
+        "band": {
+          "samples": 3,
+          "median_compute_ms": 419.9401,
+          "median_process_ms": 485.0128,
+          "median_peak_MiB": 250.078125,
+          "max_peak_MiB": 258.24609375,
+          "median_commit_MiB": 386.65234375,
+          "max_commit_MiB": 430.23046875
+        }
+      }
+    },
+    {
+      "N": 100000000,
+      "digits": "221505880957",
+      "trials": [
+        {
+          "order": [
+            "halves",
+            "decimal",
+            "band"
+          ],
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4964.4222,
+            "process_ms": 5108.5702,
+            "peak_MiB": 1707.0546875,
+            "commit_MiB": 1852.81640625,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.9966804,
+              "root": 3.144062,
+              "ratio": 0.9609105,
+              "product": 0.0033402,
+              "total": 4.9644222
+            }
+          },
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 4420.0,
+            "compute_ms": 4794.0,
+            "inside_wall_ms": 5008.0,
+            "process_ms": 5720.6044,
+            "peak_MiB": 513.07421875,
+            "commit_MiB": 503.68359375,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "band": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 5607.4262,
+            "process_ms": 5739.5723,
+            "peak_MiB": 2109.796875,
+            "commit_MiB": 2256.07421875,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 100000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 7067939,
+              "P": 332193056,
+              "den_bits": 408988300,
+              "tree": 4.7870462,
+              "root": 4.3960361,
+              "ratio": 0.8136926,
+              "product": 0.0026383,
+              "total": 5.6074262
+            }
+          }
+        },
+        {
+          "order": [
+            "decimal",
+            "band",
+            "halves"
+          ],
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3531.0,
+            "compute_ms": 3821.0,
+            "inside_wall_ms": 3975.0,
+            "process_ms": 4580.6479,
+            "peak_MiB": 513.0390625,
+            "commit_MiB": 503.6640625,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          },
+          "band": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 5472.2651000000005,
+            "process_ms": 5565.33,
+            "peak_MiB": 2071.90625,
+            "commit_MiB": 2212.3671875,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 100000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 7067939,
+              "P": 332193056,
+              "den_bits": 408988300,
+              "tree": 4.6668467,
+              "root": 3.3723708,
+              "ratio": 0.7994721,
+              "product": 0.0032661,
+              "total": 5.4722651
+            }
+          },
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4640.954,
+            "process_ms": 4742.4087,
+            "peak_MiB": 1757.2265625,
+            "commit_MiB": 1903.51171875,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.7737903,
+              "root": 3.1560678,
+              "ratio": 0.8613672,
+              "product": 0.0025866,
+              "total": 4.640954
+            }
+          }
+        },
+        {
+          "order": [
+            "band",
+            "halves",
+            "decimal"
+          ],
+          "band": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--edges",
+              "--band",
+              "--timing"
+            ],
+            "compute_ms": 5319.0377,
+            "process_ms": 5445.0831,
+            "peak_MiB": 2085.96484375,
+            "commit_MiB": 2227.078125,
+            "stats": {
+              "engine": "low-product-edges",
+              "certified": true,
+              "N": 100000000,
+              "steps": 0,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "band": true,
+              "K": 7067939,
+              "P": 332193056,
+              "den_bits": 408988300,
+              "tree": 4.419385,
+              "root": 3.5503874,
+              "ratio": 0.8935288,
+              "product": 0.0030663,
+              "total": 5.3190377
+            }
+          },
+          "halves": {
+            "digits": "221505880957",
+            "args": [
+              "100000000",
+              "--threads=16",
+              "--timing"
+            ],
+            "compute_ms": 4154.8101,
+            "process_ms": 4243.1358,
+            "peak_MiB": 1736.12890625,
+            "commit_MiB": 1881.328125,
+            "stats": {
+              "engine": "halves",
+              "certified": true,
+              "N": 100000000,
+              "threads": 16,
+              "guard": 96,
+              "passes": 1,
+              "paired": true,
+              "K": 7068033,
+              "P": 332193056,
+              "tree": 3.3799209,
+              "root": 2.2775131,
+              "ratio": 0.7690475,
+              "product": 0.0027874,
+              "total": 4.1548101
+            }
+          },
+          "decimal": {
+            "digits": "221505880957",
+            "args": [
+              "pause:-2",
+              "priority:0",
+              "PII:-1",
+              "status:none",
+              "custom",
+              "pi",
+              "-dec:100000011",
+              "-hex:0",
+              "-od:0",
+              "-compress:0",
+              "-verify:0",
+              "-mode:ram",
+              "-TD:16"
+            ],
+            "pi_ms": 3281.0,
+            "compute_ms": 3554.0,
+            "inside_wall_ms": 3705.0,
+            "process_ms": 4366.1001,
+            "peak_MiB": 512.98046875,
+            "commit_MiB": 503.60546875,
+            "spot_check_to": 100000000,
+            "program": "y-cruncher v0.8.7 Build 9547-icx",
+            "profile": "Windows/19-ZN2 ~ Kagari => Kagari (20241028)"
+          }
+        }
+      ],
+      "summary": {
+        "halves": {
+          "samples": 3,
+          "median_compute_ms": 4640.954,
+          "median_process_ms": 4742.4087,
+          "median_peak_MiB": 1736.12890625,
+          "max_peak_MiB": 1757.2265625,
+          "median_commit_MiB": 1881.328125,
+          "max_commit_MiB": 1903.51171875
+        },
+        "decimal": {
+          "samples": 3,
+          "median_compute_ms": 3821.0,
+          "median_process_ms": 4580.6479,
+          "median_peak_MiB": 513.0390625,
+          "max_peak_MiB": 513.07421875,
+          "median_commit_MiB": 503.6640625,
+          "max_commit_MiB": 503.68359375,
+          "median_inside_wall_ms": 3975.0,
+          "median_pi_ms": 3531.0
+        },
+        "band": {
+          "samples": 3,
+          "median_compute_ms": 5472.2651000000005,
+          "median_process_ms": 5565.33,
+          "median_peak_MiB": 2085.96484375,
+          "max_peak_MiB": 2109.796875,
+          "median_commit_MiB": 2227.078125,
+          "max_commit_MiB": 2256.07421875
+        }
+      }
+    }
+  ]
+}
