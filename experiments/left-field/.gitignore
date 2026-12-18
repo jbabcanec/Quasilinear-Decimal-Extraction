@@ -1,0 +1,14 @@
+# compiled binaries (rebuild from the .c/.cpp sources in each folder)
+gaussian-coreless-search/sieve
+coreless-harness/coreless
+coreless-harness/flint_pi_window
+other-fields-coreless/oksieve
+other-fields-coreless/reldfs
+tail-and-exponent/sunit_sieve
+tail-and-exponent/coreless
+tail-and-exponent/pi_ref
+*.o
+__pycache__/
+# regenerable candidate pools (other-fields-coreless/candidates.py rebuilds them)
+other-fields-coreless/data/*.jsonl
+other-fields-coreless/data/*.jsonl.gz

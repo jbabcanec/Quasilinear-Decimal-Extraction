@@ -1,0 +1,10 @@
+# metric=h cap=2.0 jmax=4 umax=3: 5594 members after pruning
+# 4 relations, 1883 states, timeout=False, 0.1s
+ 1.3265 J=3 sum_alpha=1.2007 tailcost=8.081 kappa=0.9936 (x4.73=4.70 Chud) exact=True | +2*arg(990+10i) -1*arg(1025+25i) +4*arg(10+2i) = 1*pi/4 | [b=3 d=10-10i a=0.384] [b=3 d=-25-25i a=0.516] [b=1 d=0-2i a=0.301]
+ 1.4627 J=4 sum_alpha=1.6201 tailcost=9.670 kappa=1.1381 (x4.73=5.38 Chud) exact=True | +2*arg(990+10i) +1*arg(100000+125i) -1*arg(975+25i) +4*arg(10+2i) = 1*pi/4 | [b=3 d=10-10i a=0.384] [b=5 d=0-125i a=0.419] [b=3 d=25-25i a=0.516] [b=1 d=0-2i a=0.301]
+ 1.8458 J=3 sum_alpha=1.0204 tailcost=5.820 kappa=0.6898 (x4.73=3.26 Chud) exact=True | -1*arg(1000+5i) +1*arg(1000144+816i) +4*arg(10+2i) = 1*pi/4 | [b=3 d=0-5i a=0.233] [b=6 d=-144-816i a=0.486] [b=1 d=0-2i a=0.301]
+ 1.9385 J=2 sum_alpha=0.7393 tailcost=4.965 kappa=0.6257 (x4.73=2.96 Chud) exact=True | +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4 | [b=1 d=0-2i a=0.301] [b=4 d=-38-42i a=0.438]
+# best by max number of terms:
+#  J<=2: 1.9385  +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4
+#  J<=3: 1.3265  +2*arg(990+10i) -1*arg(1025+25i) +4*arg(10+2i) = 1*pi/4
+#  J<=4: 1.3265  +2*arg(990+10i) -1*arg(1025+25i) +4*arg(10+2i) = 1*pi/4

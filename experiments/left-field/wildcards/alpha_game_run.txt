@@ -1,0 +1,22 @@
+identity residual: 0.0
+N=1000: window=938095257201 ref=938095257201 match=True certified=True total=0.005s
+   c= 16 X=  10 d=(0, -2): head terms=999 (0.003s) tail terms=472 tail digits=298 (alpha=0.299) (0.001s)
+   c= -4 X=  40 d=(-1, -1): head terms=333 (0.001s) tail terms=375 tail digits=512 (alpha=0.513) (0.000s)
+   c=  8 X= 100 d=(1, -1): head terms=499 (0.001s) tail terms=57 tail digits=72 (alpha=0.073) (0.000s)
+   same-code Chudnovsky full pi: window=938095257201 match=True 0.000s
+N=10000: window=856672279661 ref=856672279661 match=True certified=True total=0.030s
+   c= 16 X=  10 d=(0, -2): head terms=9999 (0.010s) tail terms=4347 tail digits=3007 (alpha=0.301) (0.006s)
+   c= -4 X=  40 d=(-1, -1): head terms=3333 (0.003s) tail terms=3575 tail digits=5157 (alpha=0.516) (0.005s)
+   c=  8 X= 100 d=(1, -1): head terms=4999 (0.005s) tail terms=422 tail digits=749 (alpha=0.075) (0.001s)
+   same-code Chudnovsky full pi: window=856672279661 match=True 0.001s
+N=100000: window=641260024379 ref=641260024379 match=True certified=True total=0.430s
+   c= 16 X=  10 d=(0, -2): head terms=99999 (0.156s) tail terms=43107 tail digits=30098 (alpha=0.301) (0.097s)
+   c= -4 X=  40 d=(-1, -1): head terms=33333 (0.041s) tail terms=35577 tail digits=51609 (alpha=0.516) (0.069s)
+   c=  8 X= 100 d=(1, -1): head terms=49999 (0.061s) tail terms=4084 tail digits=7521 (alpha=0.075) (0.006s)
+   same-code Chudnovsky full pi: window=641260024379 match=True 0.023s
+N=1000000: window=130927562832 ref=130927562832 match=True certified=True total=6.865s
+   c= 16 X=  10 d=(0, -2): head terms=999999 (2.113s) tail terms=430714 tail digits=301024 (alpha=0.301) (1.339s)
+   c= -4 X=  40 d=(-1, -1): head terms=333333 (0.657s) tail terms=355605 tail digits=516145 (alpha=0.516) (1.628s)
+   c=  8 X= 100 d=(1, -1): head terms=499999 (1.039s) tail terms=40706 tail digits=75252 (alpha=0.075) (0.089s)
+   same-code Chudnovsky full pi: window=130927562832 match=True 0.569s
+done

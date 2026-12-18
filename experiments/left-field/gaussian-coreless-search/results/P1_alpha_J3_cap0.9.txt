@@ -1,0 +1,14 @@
+# metric=alpha cap=0.9 jmax=3 umax=2: 13213 members after pruning
+# 9 relations, 1325 states, timeout=False, 0.1s
+ 0.7393 J=2 sum_alpha=0.7393 tailcost=4.965 kappa=0.6257 (x4.73=2.96 Chud) exact=True | +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4 | [b=1 d=0-2i a=0.301] [b=4 d=-38-42i a=0.438]
+ 0.8053 J=2 sum_alpha=0.8053 tailcost=7.953 kappa=1.0970 (x4.73=5.19 Chud) exact=True | +1*arg(99+5i) +3*arg(8+2i) = 1*pi/4 | [b=2 d=1-5i a=0.354] [b=1 d=2-2i a=0.452]
+ 0.8388 J=3 sum_alpha=0.8388 tailcost=5.922 kappa=0.7582 (x4.73=3.59 Chud) exact=True | +1*arg(99+1i) -1*arg(980+14i) +4*arg(10+2i) = 1*pi/4 | [b=2 d=1-1i a=0.075] [b=3 d=20-14i a=0.463] [b=1 d=0-2i a=0.301]
+ 0.8495 J=3 sum_alpha=0.8495 tailcost=7.150 kappa=0.9830 (x4.73=4.65 Chud) exact=True | +3*arg(9+1i) +3*arg(96+3i) +2*arg(11+2i) = 1*pi/4 | [b=1 d=1-1i a=0.151] [b=2 d=4-3i a=0.349] [b=1 d=-1-2i a=0.349]
+ 0.8495 J=2 sum_alpha=0.8495 tailcost=10.761 kappa=1.5372 (x4.73=7.27 Chud) exact=True | -1*arg(11+2i) +3*arg(9+3i) = 1*pi/4 | [b=1 d=-1-2i a=0.349] [b=1 d=1-3i a=0.500]
+ 0.8495 J=2 sum_alpha=0.8495 tailcost=10.761 kappa=1.5372 (x4.73=7.27 Chud) exact=True | +2*arg(11+2i) +3*arg(7+1i) = 1*pi/4 | [b=1 d=-1-2i a=0.349] [b=1 d=3-1i a=0.500]
+ 0.8630 J=3 sum_alpha=0.8630 tailcost=6.185 kappa=0.7874 (x4.73=3.72 Chud) exact=True | +2*arg(99+1i) -1*arg(984+24i) +4*arg(10+2i) = 1*pi/4 | [b=2 d=1-1i a=0.075] [b=3 d=16-24i a=0.487] [b=1 d=0-2i a=0.301]
+ 0.8864 J=3 sum_alpha=0.8864 tailcost=6.121 kappa=0.7131 (x4.73=3.37 Chud) exact=True | +2*arg(10+1i) -1*arg(99414+609i) +3*arg(10+2i) = 1*pi/4 | [b=1 d=0-1i a=0.000] [b=5 d=586-609i a=0.585] [b=1 d=0-2i a=0.301]
+ 0.8920 J=3 sum_alpha=0.8920 tailcost=7.319 kappa=0.9326 (x4.73=4.41 Chud) exact=True | +3*arg(10+1i) +3*arg(994+42i) +2*arg(11+2i) = 1*pi/4 | [b=1 d=0-1i a=0.000] [b=3 d=6-42i a=0.543] [b=1 d=-1-2i a=0.349]
+# best by max number of terms:
+#  J<=2: 0.7393  +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4
+#  J<=3: 0.7393  +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4

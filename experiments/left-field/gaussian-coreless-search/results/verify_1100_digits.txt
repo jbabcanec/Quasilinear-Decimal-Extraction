@@ -1,0 +1,7 @@
++4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4 exact: True 1100 digits: True
++1*arg(99+5i) +3*arg(8+2i) = 1*pi/4 exact: True 1100 digits: True
++1*arg(99+1i) -1*arg(980+14i) +4*arg(10+2i) = 1*pi/4 exact: True 1100 digits: True
++3*arg(9+1i) +3*arg(96+3i) +2*arg(11+2i) = 1*pi/4 exact: True 1100 digits: True
++2*arg(11+2i) +3*arg(7+1i) = 1*pi/4 exact: True 1100 digits: True
++2*arg(990+10i) -1*arg(1025+25i) +4*arg(10+2i) = 1*pi/4 exact: True 1100 digits: True
++2*arg(990+10i) +1*arg(100000+125i) -1*arg(975+25i) +4*arg(10+2i) = 1*pi/4 exact: True 1100 digits: True

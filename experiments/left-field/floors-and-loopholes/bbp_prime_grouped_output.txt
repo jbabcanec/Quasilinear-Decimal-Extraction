@@ -1,0 +1,5 @@
+n         std modexp grp modexp   ratio      incidences   inc/n        lnln(8n)   grouped hex    MPFR hex       ok
+1000      3998       4791         1.198      7717         7.717        2.196      49f1c09b0753   49f1c09b0753   OK (std agrees: True; grouped 0.0s)
+10000     39998      36430        0.911      86507        8.651        2.424      8ac8fcfb8016   8ac8fcfb8016   OK (std agrees: True; grouped 0.1s)
+100000    399998     292519       0.731      940822       9.408        2.610      35ea16c40636   35ea16c40636   OK (std agrees: True; grouped 0.8s)
+1000000   4000000    2441167      0.610      10045307     10.045       2.766      6c65e52cb459   6c65e52cb459   OK (std agrees: None; grouped 6.1s)

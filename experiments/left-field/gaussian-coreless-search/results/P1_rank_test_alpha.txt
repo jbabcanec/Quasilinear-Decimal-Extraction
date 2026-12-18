@@ -1,0 +1,7 @@
+alpha <= 0.1: 0 members after pruning -> no relation
+alpha <= 0.15: 0 members after pruning -> no relation
+alpha <= 0.2: 7 members, 7 primes, rank 5, kernel dim 2, pi-isolating relation exists: False
+alpha <= 0.25: 7 members, 7 primes, rank 5, kernel dim 2, pi-isolating relation exists: False
+alpha <= 0.3: 112 members, 67 primes, rank 67, kernel dim 45, pi-isolating relation exists: True
+alpha <= 0.35: 426 members, 80 primes, rank 80, kernel dim 346, pi-isolating relation exists: True
+alpha <= 0.4: 1669 members, 80 primes, rank 80, kernel dim 1589, pi-isolating relation exists: True

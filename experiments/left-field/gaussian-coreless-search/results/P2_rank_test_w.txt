@@ -1,0 +1,10 @@
+$ python3 rank_test.py hpool_B1e5_w1.0.pkl h w 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4
+  (pool P2, harness weight w at N=1e7, classes with w <= 1 and support <= 5 split primes)
+w <= 0.05: 0 members after pruning -> no relation
+w <= 0.1: 3 members, 5 primes, rank 2, kernel dim 1, pi-isolating relation exists: False
+w <= 0.15: 6 members, 8 primes, rank 4, kernel dim 2, pi-isolating relation exists: False
+w <= 0.2: 16 members, 18 primes, rank 11, kernel dim 5, pi-isolating relation exists: False
+w <= 0.25: 16 members, 18 primes, rank 11, kernel dim 5, pi-isolating relation exists: False
+w <= 0.3: 25 members, 28 primes, rank 17, kernel dim 8, pi-isolating relation exists: False
+w <= 0.35: 3333 members, 2826 primes, rank 2826, kernel dim 507, pi-isolating relation exists: True
+w <= 0.4: 13858 members, 4707 primes, rank 4707, kernel dim 9151, pi-isolating relation exists: True

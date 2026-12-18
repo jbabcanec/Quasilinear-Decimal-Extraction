@@ -1,0 +1,2 @@
+pool 899628 candidates alpha<=0.600
+done; best: None count 0

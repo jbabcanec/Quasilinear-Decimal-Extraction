@@ -1,0 +1,25 @@
+three_term  grouped   84 positions up to 1999988: all checked
+three_term  plain     78 positions up to 198542: all checked
+three_term  pfaff     78 positions up to 163524: all checked
+three_term  complex   78 positions up to 185069: all checked
+three_term  hyp       78 positions up to 183505: all checked
+three_term  forced-retry (start at 22 bits) tries [2, 2, 2, 2, 2, 2, 2, 2]
+machin      grouped   80 positions up to 1999988: all checked
+machin      plain     78 positions up to 178539: all checked
+machin      pfaff     78 positions up to 183486: all checked
+machin      complex   78 positions up to 158110: all checked
+machin      hyp       78 positions up to 166039: all checked
+machin      forced-retry (start at 22 bits) tries [2, 2, 2, 2, 2, 2, 2, 2]
+euler       grouped   84 positions up to 1999988: all checked
+euler       plain     78 positions up to 188306: all checked
+euler       pfaff     78 positions up to 179839: all checked
+euler       complex   78 positions up to 198405: all checked
+euler       hyp       78 positions up to 179202: all checked
+euler       forced-retry (start at 22 bits) tries [2, 2, 2, 2, 2, 2, 2, 2]
+hutton      grouped   80 positions up to 1999988: all checked
+hutton      plain     78 positions up to 192084: all checked
+hutton      pfaff     78 positions up to 167983: all checked
+hutton      complex   78 positions up to 166822: all checked
+hutton      hyp       78 positions up to 197087: all checked
+hutton      forced-retry (start at 22 bits) tries [2, 2, 2, 2, 2, 2, 2, 2]
+TOTAL 1608 windows, 0 mismatches

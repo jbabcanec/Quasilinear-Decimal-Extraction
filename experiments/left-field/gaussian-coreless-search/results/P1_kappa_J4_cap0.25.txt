@@ -1,0 +1,3 @@
+# metric=kappa cap=0.25 jmax=4 umax=3: 6416 members after pruning
+# 0 relations, 655 states, timeout=False, 0.0s
+# best by max number of terms:

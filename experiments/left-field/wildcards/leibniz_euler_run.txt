@@ -1,0 +1,22 @@
+N=1000 c=4 K=5000 head=0.001s  j-range=[125,277) Euler(2J=554) build=0.020s corr=0.001s  boundary low-digit data=74120 digits, largest Euler needed exactly=1087 digits, small terms=16 bound10=-43.1
+  window=938095257201 ref=938095257201 match=True certified=True total=0.022s
+N=1000 c=5 K=50000 head=0.008s  j-range=[100,168) Euler(2J=336) build=0.007s corr=0.000s  boundary low-digit data=18060 digits, largest Euler needed exactly=598 digits, small terms=8 bound10=-43.1
+  window=938095257201 ref=938095257201 match=True certified=True total=0.015s
+N=1000 c=6 K=500000 head=0.079s  j-range=[83,123) Euler(2J=246) build=0.003s corr=0.000s  boundary low-digit data=6834 digits, largest Euler needed exactly=405 digits, small terms=6 bound10=-44.7
+  window=938095257201 ref=938095257201 match=True certified=True total=0.082s
+N=2000 c=4 K=5000 head=0.001s  j-range=[250,687) Euler(2J=1374) build=0.262s corr=0.009s  boundary low-digit data=682689 digits, largest Euler needed exactly=3302 digits, small terms=24 bound10=-43.5
+  window=994657640789 ref=994657640789 match=True certified=True total=0.271s
+N=2000 c=5 K=50000 head=0.005s  j-range=[200,371) Euler(2J=742) build=0.035s corr=0.002s  boundary low-digit data=128160 digits, largest Euler needed exactly=1601 digits, small terms=11 bound10=-45.6
+  window=994657640789 ref=994657640789 match=True certified=True total=0.042s
+N=2000 c=6 K=500000 head=0.078s  j-range=[167,261) Euler(2J=522) build=0.017s corr=0.001s  boundary low-digit data=46904 digits, largest Euler needed exactly=1057 digits, small terms=6 bound10=-42.5
+  window=994657640789 ref=994657640789 match=True certified=True total=0.096s
+N=5000 c=5 K=50000 head=0.007s  j-range=[500,1106) Euler(2J=2212) build=0.943s corr=0.034s  boundary low-digit data=1746996 digits, largest Euler needed exactly=5907 digits, small terms=15 bound10=-44.7
+  window=156951623965 ref=156951623965 match=True certified=True total=0.985s
+N=5000 c=6 K=500000 head=0.081s  j-range=[417,728) Euler(2J=1456) build=0.304s corr=0.012s  boundary low-digit data=552369 digits, largest Euler needed exactly=3637 digits, small terms=8 bound10=-42.7
+  window=156951623965 ref=156951623965 match=True certified=True total=0.397s
+N=5000 c=7 K=5000000 head=1.258s  j-range=[357,550) Euler(2J=1100) build=0.110s corr=0.004s  boundary low-digit data=244596 digits, largest Euler needed exactly=2615 digits, small terms=6 bound10=-45.4
+  window=156951623965 ref=156951623965 match=True certified=True total=1.371s
+N=10000 c=6 K=500000 head=0.080s  j-range=[833,1611) Euler(2J=3222) build=2.809s corr=0.102s  boundary low-digit data=3527433 digits, largest Euler needed exactly=9196 digits, small terms=11 bound10=-44.0
+  window=856672279661 ref=856672279661 match=True certified=True total=2.991s
+N=10000 c=7 K=5000000 head=1.366s  j-range=[714,1181) Euler(2J=2362) build=1.077s corr=0.032s  boundary low-digit data=1479820 digits, largest Euler needed exactly=6431 digits, small terms=7 bound10=-45.4
+  window=856672279661 ref=856672279661 match=True certified=True total=2.476s

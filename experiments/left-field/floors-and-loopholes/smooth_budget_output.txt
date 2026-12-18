@@ -1,0 +1,15 @@
+ACAP = 0.30; S = Gaussian primes of norm <= B; split rational primes s = #{p=1 mod 4, p<=B}
+B     s   b=1           b=2           b=3           b=4           b=5           b=6           b=7           b=8          
+5     1     0/  -         0/  -         0/  -         0/  -         0/  -         0/  -         0/  -         0/  -      
+13    2     0/  -         0/  -         0/  -         0/  -         0/  -         0/  -         0/  -         0/  -      
+29    4     0/  -         2/0.075       0/  -         0/  -         0/  -         0/  -         0/  -         0/  -      
+61    8     0/  -         6/0.075       0/  -         0/  -         0/  -         0/  -         0/  -         0/  -      
+101   12    2/0.000       6/0.075       2/0.100       0/  -         0/  -         0/  -         0/  -         0/  -      
+(cell = count of smooth z with alpha<=ACAP / min alpha; conjugate pairs counted twice)
+
+ACAP = 0.40; S = Gaussian primes of norm <= B; split rational primes s = #{p=1 mod 4, p<=B}
+B     s   b=1           b=2           b=3           b=4           b=5           b=6          
+101   12    8/0.000      20/0.075      26/0.100      22/0.325      10/0.333       2/0.365    
+401   38    8/0.000      42/0.000     108/0.050     150/0.175     176/0.169     186/0.249    
+1009  81    8/0.000      64/0.000     178/0.050     334/0.125     538/0.169     732/0.217    
+(cell = count of smooth z with alpha<=ACAP / min alpha; conjugate pairs counted twice)

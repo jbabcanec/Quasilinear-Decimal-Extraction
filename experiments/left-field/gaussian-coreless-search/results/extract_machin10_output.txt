@@ -1,0 +1,16 @@
+machin10 1000 938095257201 0.01s head 0.00s tail 0.00s guard 8
+    {'b': 1, 'd': (0, -2), 'head_terms': 999, 'tail_terms': 468, 'tail_digits': 300, 'tail_frac': 0.3003}
+    {'b': 4, 'd': (-38, -42), 'head_terms': 249, 'tail_terms': 208, 'tail_digits': 437, 'tail_frac': 0.4374}
+ref 938095257201
+machin10 10000 856672279661 0.06s head 0.05s tail 0.01s guard 8
+    {'b': 1, 'd': (0, -2), 'head_terms': 9999, 'tail_terms': 4344, 'tail_digits': 3009, 'tail_frac': 0.3009}
+    {'b': 4, 'd': (-38, -42), 'head_terms': 2499, 'tail_terms': 1963, 'tail_digits': 4382, 'tail_frac': 0.4382}
+ref 856672279661
+machin10 31415 139639163576 0.23s head 0.19s tail 0.04s guard 8
+    {'b': 1, 'd': (0, -2), 'head_terms': 31414, 'tail_terms': 13567, 'tail_digits': 9456, 'tail_frac': 0.301}
+    {'b': 4, 'd': (-38, -42), 'head_terms': 7853, 'tail_terms': 6140, 'tail_digits': 13767, 'tail_frac': 0.4382}
+ref 139639163576
+machin10 100000 641260024379 0.86s head 0.72s tail 0.14s guard 8
+    {'b': 1, 'd': (0, -2), 'head_terms': 99999, 'tail_terms': 43105, 'tail_digits': 30102, 'tail_frac': 0.301}
+    {'b': 4, 'd': (-38, -42), 'head_terms': 24999, 'tail_terms': 19519, 'tail_digits': 43827, 'tail_frac': 0.4383}
+ref 641260024379

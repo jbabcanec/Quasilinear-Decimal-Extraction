@@ -1,0 +1,12 @@
+tail a=2 c=2 d=1-1i n=100000 method=direct alpha(nominal)=0.0753 terms=4088 topbits=91185 (0.91 bits/digit-of-n) G=0.001s bs=0.003s finish=0.000s total=0.004s  acc=25110 bits
+tail a=4 c=4 d=3+2i n=100000 method=direct alpha(nominal)=0.1392 terms=4054 topbits=113521 (1.14 bits/digit-of-n) G=0.000s bs=0.002s finish=0.000s total=0.004s  acc=46363 bits
+tail a=2 c=2 d=1-1i n=100000 method=factorial alpha(nominal)=0.0753 terms=2059 topbits=45851 (0.46 bits/digit-of-n) G=0.000s bs=0.001s finish=0.000s total=0.002s  acc=25114 bits
+tail a=4 c=4 d=3+2i n=100000 method=factorial alpha(nominal)=0.1392 terms=2885 topbits=80715 (0.81 bits/digit-of-n) G=0.001s bs=0.003s finish=0.000s total=0.005s  acc=46366 bits
+tail a=2 c=2 d=1-1i n=1000000 method=direct alpha(nominal)=0.0753 terms=40709 topbits=1043453 (1.04 bits/digit-of-n) G=0.002s bs=0.049s finish=0.000s total=0.056s  acc=250105 bits
+tail a=4 c=4 d=3+2i n=1000000 method=direct alpha(nominal)=0.1392 terms=40452 topbits=1267339 (1.27 bits/digit-of-n) G=0.004s bs=0.070s finish=0.005s total=0.087s  acc=462663 bits
+tail a=2 c=2 d=1-1i n=1000000 method=factorial alpha(nominal)=0.0753 terms=20484 topbits=524189 (0.52 bits/digit-of-n) G=0.001s bs=0.029s finish=0.000s total=0.039s  acc=250109 bits
+tail a=4 c=4 d=3+2i n=1000000 method=factorial alpha(nominal)=0.1392 terms=28775 topbits=900625 (0.90 bits/digit-of-n) G=0.005s bs=0.057s finish=0.004s total=0.083s  acc=462652 bits
+tail a=2 c=2 d=1-1i n=10000000 method=direct alpha(nominal)=0.0753 terms=406928 topbits=11782380 (1.18 bits/digit-of-n) G=0.022s bs=1.043s finish=0.000s total=1.138s  acc=2500102 bits
+tail a=4 c=4 d=3+2i n=10000000 method=direct alpha(nominal)=0.1392 terms=404429 topbits=14014271 (1.40 bits/digit-of-n) G=0.066s bs=1.169s finish=0.055s total=1.405s  acc=4625649 bits
+tail a=2 c=2 d=1-1i n=10000000 method=factorial alpha(nominal)=0.0753 terms=204738 topbits=5919399 (0.59 bits/digit-of-n) G=0.020s bs=0.546s finish=0.000s total=0.654s  acc=2500111 bits
+tail a=4 c=4 d=3+2i n=10000000 method=factorial alpha(nominal)=0.1392 terms=287681 topbits=9959738 (1.00 bits/digit-of-n) G=0.059s bs=1.010s finish=0.057s total=1.333s  acc=4625647 bits

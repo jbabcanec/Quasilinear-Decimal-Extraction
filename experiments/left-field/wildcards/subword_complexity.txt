@@ -1,0 +1,4 @@
+k=4: distinct 4-blocks in 2M digits = 10000  (random-model expectation 10000; automatic sequences: O(k))
+k=5: distinct 5-blocks in 2M digits = 100000  (random-model expectation 100000; automatic sequences: O(k))
+k=6: distinct 6-blocks in 2M digits = 864799  (random-model expectation 864664; automatic sequences: O(k))
+k=7: distinct 7-blocks in 2M digits = 1812393  (random-model expectation 1812688; automatic sequences: O(k))

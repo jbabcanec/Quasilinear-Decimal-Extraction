@@ -1,0 +1,14 @@
+b=1 points 11 survivors 11 printed 11
+b=2 points 90 survivors 90 printed 90
+b=3 points 803 survivors 604 printed 604
+b=4 points 6362 survivors 3090 printed 3090
+b=5 points 49560 survivors 13354 printed 13354
+b=6 points 395298 survivors 54143 printed 54143
+b=7 points 3134751 survivors 198141 printed 198141
+b=8 points 24903012 survivors 673450 printed 673432
+b=9 points 157069526 survivors 1704553 printed 1703594
+b=10 points 157069526 survivors 643819 printed 640793
+b=11 points 157069526 survivors 230811 printed 225505
+b=12 points 157069526 survivors 79008 printed 72954
+b=13 points 157069526 survivors 25928 printed 20925
+b=14 points 157069526 survivors 8237 printed 5218

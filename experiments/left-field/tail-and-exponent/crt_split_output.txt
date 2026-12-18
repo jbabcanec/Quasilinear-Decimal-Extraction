@@ -1,0 +1,4 @@
+n=400 b=2 d=1-1i  m0=200 J=38  frac(tail) == frac(word+10adic): True   10-adic modulus 2^77 5^76 = 76 digits (alpha n/(1-alpha) = 33)
+n=1000 b=2 d=1-1i  m0=500 J=63  frac(tail) == frac(word+10adic): True   10-adic modulus 2^126 5^126 = 126 digits (alpha n/(1-alpha) = 81)
+n=1000 b=4 d=3+2i  m0=250 J=53  frac(tail) == frac(word+10adic): True   10-adic modulus 2^212 5^212 = 212 digits (alpha n/(1-alpha) = 162)
+n=3000 b=4 d=3+2i  m0=750 J=133  frac(tail) == frac(word+10adic): True   10-adic modulus 2^532 5^532 = 532 digits (alpha n/(1-alpha) = 485)

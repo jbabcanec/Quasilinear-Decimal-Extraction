@@ -1,0 +1,8 @@
+# metric=alpha cap=0.74 jmax=5 umax=4: 235851 members after pruning
+# 1 relations, 38622 states, timeout=False, 115.5s
+ 0.7393 J=2 sum_alpha=0.7393 tailcost=4.965 kappa=0.6257 (x4.73=2.96 Chud) exact=True | +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4 | [b=1 d=0-2i a=0.301] [b=4 d=-38-42i a=0.438]
+# best by max number of terms:
+#  J<=2: 0.7393  +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4
+#  J<=3: 0.7393  +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4
+#  J<=4: 0.7393  +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4
+#  J<=5: 0.7393  +4*arg(10+2i) -1*arg(10038+42i) = 1*pi/4

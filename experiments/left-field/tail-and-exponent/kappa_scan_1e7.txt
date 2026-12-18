@@ -1,0 +1,20 @@
+tail a=1 c=1 d=0-2i n=10000000 method=direct alpha(nominal)=0.3010 terms=4306813 topbits=115634306 (11.56 bits/digit-of-n) G=0.379s bs=20.106s finish=0.006s total=21.200s  acc=10000105 bits
+tail a=1 c=1 d=0-2i n=10000000 method=factorial alpha(nominal)=0.3010 terms=1509566 topbits=40316748 (4.03 bits/digit-of-n) G=0.268s bs=8.936s finish=0.001s total=9.877s  acc=10000106 bits
+tail a=2 c=2 d=0+2i n=10000000 method=direct alpha(nominal)=0.1505 terms=885938 topbits=25708319 (2.57 bits/digit-of-n) G=0.123s bs=3.306s finish=0.001s total=3.579s  acc=5000102 bits
+tail a=2 c=2 d=0+2i n=10000000 method=factorial alpha(nominal)=0.1505 terms=473827 topbits=13723896 (1.37 bits/digit-of-n) G=0.128s bs=2.341s finish=0.001s total=2.797s  acc=5000107 bits
+tail a=2 c=2 d=2+1i n=10000000 method=direct alpha(nominal)=0.1747 terms=1058735 topbits=30745986 (3.07 bits/digit-of-n) G=0.078s bs=4.903s finish=0.077s total=5.401s  acc=5804924 bits
+tail a=2 c=2 d=2+1i n=10000000 method=factorial alpha(nominal)=0.1747 terms=574921 topbits=16642938 (1.66 bits/digit-of-n) G=0.097s bs=2.501s finish=0.062s total=2.901s  acc=5804929 bits
+tail a=3 c=3 d=1-1i n=10000000 method=direct alpha(nominal)=0.0502 terms=176084 topbits=5576861 (0.56 bits/digit-of-n) G=0.010s bs=0.354s finish=0.000s total=0.400s  acc=1666769 bits
+tail a=3 c=3 d=1-1i n=10000000 method=factorial alpha(nominal)=0.0502 terms=104682 topbits=3313740 (0.33 bits/digit-of-n) G=0.010s bs=0.261s finish=0.000s total=0.342s  acc=1666768 bits
+tail a=6 c=6 d=1-1i n=10000000 method=direct alpha(nominal)=0.0251 terms=42892 topbits=1742169 (0.17 bits/digit-of-n) G=0.005s bs=0.076s finish=0.000s total=0.097s  acc=833453 bits
+tail a=6 c=6 d=1-1i n=10000000 method=factorial alpha(nominal)=0.0251 terms=31307 topbits=1271489 (0.13 bits/digit-of-n) G=0.005s bs=0.078s finish=0.000s total=0.117s  acc=833443 bits
+tail a=6 c=6 d=0+30i n=10000000 method=direct alpha(nominal)=0.2462 terms=544322 topbits=22215681 (2.22 bits/digit-of-n) G=0.073s bs=1.752s finish=0.054s total=2.104s  acc=8178258 bits
+tail a=6 c=6 d=0+30i n=10000000 method=factorial alpha(nominal)=0.2462 terms=440576 topbits=17964886 (1.80 bits/digit-of-n) G=0.075s bs=2.007s finish=0.050s total=2.542s  acc=8178256 bits
+tail a=8 c=8 d=3+2i n=10000000 method=direct alpha(nominal)=0.0696 terms=93543 topbits=4385401 (0.44 bits/digit-of-n) G=0.027s bs=0.241s finish=0.027s total=0.345s  acc=2312860 bits
+tail a=8 c=8 d=3+2i n=10000000 method=factorial alpha(nominal)=0.0696 terms=76480 topbits=3584785 (0.36 bits/digit-of-n) G=0.066s bs=0.279s finish=0.031s total=0.480s  acc=2312879 bits
+tail a=1 c=1 d=1-1i n=10000000 method=direct alpha(nominal)=0.1505 terms=1771877 topbits=47302525 (4.73 bits/digit-of-n) G=0.050s bs=5.287s finish=0.001s total=5.575s  
+tail a=1 c=1 d=1-1i n=10000000 method=factorial alpha(nominal)=0.1505 terms=609755 topbits=16143502 (1.61 bits/digit-of-n) G=0.054s bs=1.987s finish=0.000s total=2.251s  
+tail a=4 c=4 d=1-1i n=10000000 method=direct alpha(nominal)=0.0376 terms=97758 topbits=3379368 (0.34 bits/digit-of-n) G=0.011s bs=0.206s finish=0.000s total=0.245s  
+tail a=4 c=4 d=1-1i n=10000000 method=factorial alpha(nominal)=0.0376 terms=63989 topbits=2211420 (0.22 bits/digit-of-n) G=0.012s bs=0.173s finish=0.000s total=0.234s  
+tail a=8 c=8 d=1-1i n=10000000 method=direct alpha(nominal)=0.0188 terms=23973 topbits=1122913 (0.11 bits/digit-of-n) G=0.005s bs=0.034s finish=0.000s total=0.051s  
+tail a=8 c=8 d=1-1i n=10000000 method=factorial alpha(nominal)=0.0188 terms=18605 topbits=871451 (0.09 bits/digit-of-n) G=0.005s bs=0.045s finish=0.000s total=0.075s  

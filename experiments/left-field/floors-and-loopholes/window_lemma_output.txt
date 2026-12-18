@@ -1,0 +1,46 @@
+(b) Lemma A: binary pi + low-half product finish, full window L = p - n bits
+    N         p bits    window         reference      ok
+    1         82        141592653589   141592653589   OK
+    2         85        415926535897   415926535897   OK
+    50        244       058209749445   058209749445   OK
+    1000      3400      938095257201   938095257201   OK
+    12345     41087     624053460372   624053460372   OK
+    99999     332268    464126002437   464126002437   OK
+    100000    332271    641260024379   641260024379   OK
+    314159    1043692   733282236418   733282236418   OK
+    777777    2583798   432460163741   432460163741   OK
+    1000000   3322006   130927562832   130927562832   OK
+    1999988   6643895   519145729790   519145729790   OK
+    MPFR pi at 6644019 bits: 2.05 s; all finishes together: 0.064 s; all ok: True
+
+(a) threshold: window length L = ceil(n log2 5 + w log2 10) + g bits after position n
+    (certified window requires g >= ~2; g < 0 cannot be certified: the 5^n-fold map
+     spreads any 2^-L interval over 2^-g decimal cells)
+    N         g      L          certified      midpoint       midpoint correct
+    1000      -24    2336       None           938093897629   False
+    1000      -8     2352       None           938095257173   False
+    1000      -2     2358       None           938095257200   False
+    1000      0      2360       None           938095257200   False
+    1000      2      2362       None           938095257200   False
+    1000      4      2364       None           938095257201   True
+    1000      8      2368       938095257201   938095257201   True
+    1000      24     2384       938095257201   938095257201   True
+    ratio L/n at g=0: 2.3624  (log2 5 = 2.3219); binary bits of pi in [n, n+L] vs full p: 0.703
+    100000    -24    232207     None           641251542344   False
+    100000    -8     232223     None           641260024374   False
+    100000    -2     232229     None           641260024379   True
+    100000    0      232231     None           641260024379   True
+    100000    2      232233     641260024379   641260024379   True
+    100000    4      232235     641260024379   641260024379   True
+    100000    8      232239     641260024379   641260024379   True
+    100000    24     232255     641260024379   641260024379   True
+    ratio L/n at g=0: 2.3223  (log2 5 = 2.3219); binary bits of pi in [n, n+L] vs full p: 0.699
+    1000000   -24    2321942    None           130918019583   False
+    1000000   -8     2321958    None           130927562716   False
+    1000000   -2     2321964    None           130927562831   False
+    1000000   0      2321966    None           130927562831   False
+    1000000   2      2321968    None           130927562832   True
+    1000000   4      2321970    None           130927562832   True
+    1000000   8      2321974    130927562832   130927562832   True
+    1000000   24     2321990    130927562832   130927562832   True
+    ratio L/n at g=0: 2.3220  (log2 5 = 2.3219); binary bits of pi in [n, n+L] vs full p: 0.699

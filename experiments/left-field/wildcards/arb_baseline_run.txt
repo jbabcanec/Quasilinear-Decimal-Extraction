@@ -1,0 +1,4 @@
+N=    1000 arb window=938095257201 ref=938095257201 ok=True t_pi=0.0048s t_total=0.0058s
+N=   10000 arb window=856672279661 ref=856672279661 ok=True t_pi=0.0227s t_total=0.0249s
+N=  100000 arb window=641260024379 ref=641260024379 ok=True t_pi=0.0258s t_total=0.0270s
+N= 1000000 arb window=130927562832 ref=130927562832 ok=True t_pi=0.3915s t_total=0.4248s

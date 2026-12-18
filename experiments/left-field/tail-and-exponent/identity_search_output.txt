@@ -1,0 +1,13 @@
+theta=0.7393 k=-1  -4*arg(2*(5+1i))[b=1,a=0.301]  +1*arg(42*(239+1i))[b=4,a=0.438]
+theta=0.8053 k=1  +1*arg(1*(99+5i))[b=2,a=0.354]  +3*arg(2*(4+1i))[b=1,a=0.452]
+pairs with theta<=1.00: 2
+theta=0.7393 s=2 k=-1  -4*arg(2*(5+1i))[b=1,a=0.301]  +1*arg(42*(239+1i))[b=4,a=0.438]
+pool 899628 candidates alpha<=0.800
+
+[exited with code 0]
+alpha<=0.150: 13 candidates after pruning, 20 primes
+alpha<=0.200: 55 candidates after pruning, 59 primes
+alpha<=0.250: 322 candidates after pruning, 267 primes
+alpha<=0.300: 8938 candidates after pruning, 3500 primes
+alpha<=0.350: 63844 candidates after pruning, 4783 primes
+alpha<=0.400: 232878 candidates after pruning, 4783 primes

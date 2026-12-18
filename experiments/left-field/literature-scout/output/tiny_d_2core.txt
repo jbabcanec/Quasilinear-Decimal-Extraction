@@ -1,0 +1,6 @@
+### python3 tiny_d.py 40 1.5   (d in {i,1+i,-1+i}, b<=40)
+initial candidates: 120
+survivors of 2-core: 0
+### python3 tiny_d.py 30 3.2   (|d|<=3.2, b<=30): 2-core survivors are necessary-condition only
+initial candidates: 450
+survivors of 2-core: 62

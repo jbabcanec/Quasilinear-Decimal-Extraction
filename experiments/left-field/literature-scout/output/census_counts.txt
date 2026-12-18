@@ -1,0 +1,4 @@
+B = 100  bmax = 16  Dcap = 120  hits = 157
+B = 500  bmax = 16  Dcap = 120  hits = 1132
+B = 1000  bmax = 16  Dcap = 120  hits = 2096
+B = 10000  bmax = 14  Dcap = 120  hits = 8750

@@ -1,0 +1,19 @@
+N=  1000000 arctan(1/5) at 5                 form=pfaffx1 alpha=0.3010 kappa=  7.89 tail=  0.098s head= 0.019s us/tail-digit=  0.324 rel-to-pi= 1.07
+N=  1000000 arctan(1/41) at 40               form=plainx3 alpha=0.4194 kappa=  8.92 tail=  0.232s head= 0.013s us/tail-digit=  0.554 rel-to-pi= 1.83
+N=  1000000 arctan(1/99) at 100              form=plainx3 alpha=0.0753 kappa=  7.64 tail=  0.021s head= 0.013s us/tail-digit=  0.283 rel-to-pi= 0.93
+N=  1000000 arctan(1/239) at 250 (complex)   form=cplx x1 alpha=0.5484 kappa= 16.20 tail=  1.042s head= 0.035s us/tail-digit=  1.899 rel-to-pi= 6.27
+N=  1000000 X=10^3, d=1+i                    form=plainx3 alpha=0.0502 kappa=  5.92 tail=  0.010s head= 0.009s us/tail-digit=  0.191 rel-to-pi= 0.63
+N=  1000000 X=10^4, d=1+i                    form=plainx3 alpha=0.0376 kappa=  5.11 tail=  0.006s head= 0.007s us/tail-digit=  0.170 rel-to-pi= 0.56
+N=  1000000 X=10^6, d=1+i                    form=plainx3 alpha=0.0251 kappa=  4.34 tail=  0.003s head= 0.005s us/tail-digit=  0.116 rel-to-pi= 0.38
+N=  1000000 X=10^3, d=2+i (complex)          form=cplx x1 alpha=0.1165 kappa=  8.55 tail=  0.071s head= 0.035s us/tail-digit=  0.607 rel-to-pi= 2.00
+N=  1000000 X=10^6, d=7+3i (complex)         form=cplx x1 alpha=0.1470 kappa=  5.43 tail=  0.054s head= 0.017s us/tail-digit=  0.371 rel-to-pi= 1.22
+N=  1000000 X=10^6, d=300+200i (complex)     form=cplx x1 alpha=0.1392 kappa=  8.22 tail=  0.088s head= 0.022s us/tail-digit=  0.633 rel-to-pi= 2.09
+N= 10000000 arctan(1/5) at 5                 form=pfaffx1 alpha=0.3010 kappa=  9.08 tail=  2.176s head= 0.254s us/tail-digit=  0.723 rel-to-pi= 1.33
+N= 10000000 arctan(1/41) at 40               form=plainx3 alpha=0.4194 kappa=  9.96 tail=  4.735s head= 0.145s us/tail-digit=  1.129 rel-to-pi= 2.08
+N= 10000000 arctan(1/99) at 100              form=plainx3 alpha=0.0753 kappa=  8.45 tail=  0.474s head= 0.164s us/tail-digit=  0.630 rel-to-pi= 1.16
+N= 10000000 X=10^3, d=1+i                    form=plainx3 alpha=0.0502 kappa=  6.44 tail=  0.295s head= 0.109s us/tail-digit=  0.588 rel-to-pi= 1.08
+N= 10000000 X=10^4, d=1+i                    form=plainx3 alpha=0.0376 kappa=  5.50 tail=  0.137s head= 0.086s us/tail-digit=  0.365 rel-to-pi= 0.67
+N= 10000000 X=10^6, d=1+i                    form=plainx3 alpha=0.0251 kappa=  4.60 tail=  0.073s head= 0.059s us/tail-digit=  0.293 rel-to-pi= 0.54
+N= 10000000 X=10^3, d=2+i (complex)          form=cplx x1 alpha=0.1165 kappa=  9.68 tail=  1.321s head= 0.368s us/tail-digit=  1.134 rel-to-pi= 2.08
+N= 10000000 X=10^6, d=7+3i (complex)         form=cplx x1 alpha=0.1470 kappa=  6.01 tail=  1.079s head= 0.219s us/tail-digit=  0.734 rel-to-pi= 1.35
+N= 10000000 X=10^6, d=300+200i (complex)     form=cplx x1 alpha=0.1392 kappa=  9.09 tail=  1.530s head= 0.280s us/tail-digit=  1.099 rel-to-pi= 2.02

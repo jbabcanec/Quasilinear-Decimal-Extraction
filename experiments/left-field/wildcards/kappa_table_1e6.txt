@@ -1,0 +1,15 @@
+chud n=999999 cpu_min=0.3419
+X=        10 d=( 1,-1) alpha=0.151 digits/term=0.85 tail_cpu=0.320s tail/chud=0.936 kappa=6.22
+X=       100 d=( 1,-1) alpha=0.075 digits/term=1.85 tail_cpu=0.066s tail/chud=0.193 kappa=2.56
+X=      1000 d=( 1,-1) alpha=0.050 digits/term=2.85 tail_cpu=0.024s tail/chud=0.069 kappa=1.37
+X=     10000 d=( 1,-1) alpha=0.038 digits/term=3.85 tail_cpu=0.013s tail/chud=0.038 kappa=1.02
+X=   1000000 d=( 1,-1) alpha=0.025 digits/term=5.85 tail_cpu=0.006s tail/chud=0.018 kappa=0.71
+X= 100000000 d=( 1,-1) alpha=0.019 digits/term=7.85 tail_cpu=0.003s tail/chud=0.009 kappa=0.48
+X=       100 d=( 7, 4) alpha=0.453 digits/term=1.09 tail_cpu=1.311s tail/chud=3.836 kappa=8.46
+X=      1000 d=( 7, 4) alpha=0.302 digits/term=2.09 tail_cpu=0.442s tail/chud=1.292 kappa=4.28
+X=     10000 d=( 7, 4) alpha=0.227 digits/term=3.09 tail_cpu=0.207s tail/chud=0.605 kappa=2.67
+X=   1000000 d=( 7, 4) alpha=0.151 digits/term=5.09 tail_cpu=0.088s tail/chud=0.258 kappa=1.71
+X= 100000000 d=( 7, 4) alpha=0.113 digits/term=7.09 tail_cpu=0.049s tail/chud=0.142 kappa=1.26
+X=        10 d=( 0,-2) alpha=0.301 digits/term=0.70 tail_cpu=1.009s tail/chud=2.952 kappa=9.81
+X=        40 d=(-1,-1) alpha=0.516 digits/term=1.45 tail_cpu=0.879s tail/chud=2.570 kappa=4.98
+X=       100 d=( 1,-1) alpha=0.075 digits/term=1.85 tail_cpu=0.068s tail/chud=0.199 kappa=2.65

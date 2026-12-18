@@ -1,0 +1,13 @@
+three_term  grouped  107 positions (max 100000) OK=107 time 2.2s
+three_term  complex   38 positions (max 59270) OK=38 time 1.0s
+three_term  forced-retry 10 positions, tries per position [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+machin      grouped  107 positions (max 100000) OK=107 time 3.1s
+machin      complex   38 positions (max 49930) OK=38 time 0.8s
+machin      forced-retry 10 positions, tries per position [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+euler       grouped  107 positions (max 100000) OK=107 time 4.3s
+euler       complex   38 positions (max 96317) OK=38 time 4.6s
+euler       forced-retry 10 positions, tries per position [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+hutton      grouped  107 positions (max 100000) OK=107 time 15.2s
+hutton      complex   38 positions (max 74281) OK=38 time 4.8s
+hutton      forced-retry 10 positions, tries per position [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+TOTAL 620 windows, 0 mismatches
